@@ -2,25 +2,25 @@
    Brand blues kept from the logo. Display: Barlow Condensed (echoes the
    logo's condensed caps). Text: Figtree. Mobile first. */
 :root{
-  --navy:#0A2B66;--blue-900:#0A3880;--blue:#0D47A1;--blue-600:#1E88E5;--blue-300:#90C2F5;
-  --sky:#E8F2FD;--sky-50:#F4F9FF;--ink:#0B1B33;--ink-2:#34445F;--line:#D5E2F1;--white:#fff;
+  --navy:#0B2350;--blue-900:#0A3373;--blue:#0D47A1;--blue-600:#2384E3;--blue-300:#9CC8F2;
+  --sky:#E6EFF9;--sky-50:#F5F8FC;--paper:#FBFCFE;--ink:#0C1A30;--ink-2:#3A4A63;--line:#D9E3EF;--white:#fff;
   --ok:#11734F;--warn:#9A5B00;--bad:#B3261E;
   --r:14px;--r-sm:10px;--shadow:0 1px 2px rgba(10,43,102,.06),0 8px 24px rgba(10,43,102,.08);
   --wrap:1200px;--gut:max(20px,4vw);
-  --display:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
-  --text:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --text:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
-body{margin:0;font:17px/1.6 var(--text);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;font:17px/1.62 var(--text);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
 a:hover{color:var(--blue-900)}
 :focus-visible{outline:3px solid var(--blue-600);outline-offset:2px;border-radius:4px}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance;color:var(--navy)}
-h1{font-size:clamp(44px,6.2vw,76px)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(46px,6.4vw,84px)}
 h2{font-size:clamp(34px,4.2vw,52px)}
-h3{font-size:clamp(23px,2.2vw,28px);line-height:1.1}
+h3{font-size:clamp(22px,2vw,27px);line-height:1.12}
 p{margin:0 0 14px}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:60ch}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
@@ -61,7 +61,7 @@ p{margin:0 0 14px}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);flex:none}
 .brand img{width:48px;height:48px}
-.brand b{font:800 25px/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.brand b{font:400 30px/1 var(--display);letter-spacing:-.01em}
 .nav{display:none;gap:4px;margin-left:12px}
 .nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px}
 .nav a:hover,.nav a[aria-current=page]{background:var(--sky);color:var(--blue-900)}
@@ -271,3 +271,11 @@ textarea.input{min-height:110px;resize:vertical}
 .wt .in{padding:clamp(28px,4vw,48px)}
 .wt .photo{border-radius:0;min-height:240px}
 @media(min-width:860px){.wt{grid-template-columns:1.1fr .9fr}}
+
+/* rebrand: no decorative icons; text controls */
+.ico:empty{display:none}
+.menu-btn{width:auto;padding:0 14px;font:700 15px var(--text)}
+.faq summary::after{content:"+";font:400 28px/1 var(--text);color:var(--blue);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.ocard .ttl b,.disp .p,.wcard .price,.ptable td.p,.stepper output{font-family:var(--display);font-weight:400}
+.facts li{padding:20px}

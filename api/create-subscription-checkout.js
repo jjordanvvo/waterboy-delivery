@@ -49,14 +49,21 @@ module.exports = async (req, res) => {
       firstDate, deliveryDay, asap: v.asap ? '1' : '0',
       plan: planId, planName: m(productName),
       items: m(quote.lines.map((l) => l.label).join('; ')),
-      miles: miles.toFixed(1), fee: String(quote.fee), notes: m(v.notes),
+      miles: miles.toFixed(1), fee: String(quote.fee), notes: m(v.notes), firstCredit: quote.firstCredit ? String(quote.firstCredit) : '',
       utm_source: v.utm.source, utm_medium: v.utm.medium, utm_campaign: v.utm.campaign
     };
 
     const origin = safeOrigin(req);
     const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
+    // First delivery of a new plan: credit the delivery fee once (prices.js firstOrderFreeOnPlans).
+    let discounts;
+    if (quote.firstCredit) {
+      const coupon = await stripe.coupons.create({ amount_off: Math.round(quote.firstCredit * 100), currency: 'usd', duration: 'once', name: 'First delivery free', max_redemptions: 1 });
+      discounts = [{ coupon: coupon.id }];
+    }
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
+      ...(discounts ? { discounts } : {}),
       payment_method_types: ['card'],
       customer_email: v.email,
       phone_number_collection: { enabled: false },
@@ -65,7 +72,7 @@ module.exports = async (req, res) => {
           currency: 'usd',
           product_data: {
             name: productName,
-            description: isRent ? 'Water Boy Delivery. Billed monthly, delivery and setup included.' : 'Water Boy Delivery. Billed each delivery, cancel anytime.'
+            description: isRent ? 'Waterboy. Billed monthly, delivery and setup included.' : 'Waterboy. Billed each delivery, cancel anytime.'
           },
           unit_amount: Math.round(quote.total * 100),
           recurring: { interval: quote.interval, interval_count: quote.count }
@@ -74,7 +81,7 @@ module.exports = async (req, res) => {
       }],
       subscription_data: { metadata: meta },
       metadata: meta,
-      allow_promotion_codes: false,
+      ...(discounts ? {} : { allow_promotion_codes: false }),
       success_url: origin + '/thanks?type=sub&v=' + quote.total + '&session_id={CHECKOUT_SESSION_ID}',
       cancel_url: origin + '/order'
     });

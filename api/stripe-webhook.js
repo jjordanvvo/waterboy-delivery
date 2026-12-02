@@ -126,6 +126,9 @@ async function handleInvoice(invoice, redis, stripe) {
     if (!calRes.ok && calRes.reason !== 'not_configured') throw new Error('Calendar: ' + calRes.reason);
   }
 
+  if (isFirst && meta.firstCredit && redis && meta.phone) {
+    try { await redis.set('wb_firstfree:' + String(meta.phone).replace(/\D/g, ''), '1'); } catch (_) { /* ignore */ }
+  }
   if (isFirst) {
     const win = cal.windowLabel(cal.windowById(meta.window));
     await Promise.all([

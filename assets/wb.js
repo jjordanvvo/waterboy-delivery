@@ -1,4 +1,4 @@
-/* Water Boy Delivery: shared site script. Needs /prices.js (window.WB). */
+/* Waterboy Delivery: shared site script. Needs /prices.js (window.WB). */
 (function () {
   'use strict';
   var WB = window.WB;
@@ -149,4 +149,56 @@
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });
   });
+
+  /* ---- GHL chat widget (id in assets/config.js) + "Questions" links ---- */
+  var CFG = window.WB_CONFIG || {};
+  if (CFG.ghlChatWidgetId) {
+    var gs = document.createElement('script');
+    gs.src = 'https://widgets.leadconnectorhq.com/loader.js';
+    gs.setAttribute('data-resources-url', 'https://widgets.leadconnectorhq.com/chat-widget/loader.js');
+    gs.setAttribute('data-widget-id', CFG.ghlChatWidgetId);
+    gs.async = true; document.body.appendChild(gs);
+  }
+  function openChat() {
+    try {
+      var lc = window.leadConnector && window.leadConnector.chatWidget;
+      if (lc && typeof lc.openWidget === 'function') { lc.openWidget(); return true; }
+    } catch (e) {}
+    return false;
+  }
+  window.wbOpenChat = openChat;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-chat]');
+    if (!a) return;
+    if (openChat()) { e.preventDefault(); setDrawer(false); }
+  });
+
+  /* ---- Google map with the 9-mile ring (key in assets/config.js) ---- */
+  var gmapEl = $('#gmap');
+  if (gmapEl && CFG.mapsBrowserKey) {
+    window.wbInitMap = function () {
+      var g = window.google.maps, c = { lat: WB.store.lat, lng: WB.store.lng };
+      var map = new g.Map(gmapEl, {
+        center: c, zoom: 11, disableDefaultUI: true, zoomControl: true, gestureHandling: 'cooperative', clickableIcons: false,
+        styles: [
+          { elementType: 'geometry', stylers: [{ color: '#eef3f9' }] },
+          { elementType: 'labels.text.fill', stylers: [{ color: '#3a4a63' }] },
+          { elementType: 'labels.text.stroke', stylers: [{ color: '#ffffff' }] },
+          { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#b9d6f2' }] },
+          { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] },
+          { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#d6e2ef' }] },
+          { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+          { featureType: 'transit', stylers: [{ visibility: 'off' }] }
+        ]
+      });
+      new g.Circle({ map: map, center: c, radius: WB.delivery.maxMiles * 1609.34, strokeColor: '#0D47A1', strokeOpacity: .9, strokeWeight: 2, fillColor: '#2384E3', fillOpacity: .12 });
+      new g.Marker({ map: map, position: c, title: 'Waterboy, ' + WB.store.street,
+        icon: { path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#0B2350', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 3 } });
+      gmapEl.classList.add('live');
+    };
+    var ms = document.createElement('script');
+    ms.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(CFG.mapsBrowserKey) + '&callback=wbInitMap&loading=async';
+    ms.async = true; ms.onerror = function () { gmapEl.classList.add('failed'); };
+    document.head.appendChild(ms);
+  }
 })();

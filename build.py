@@ -41,8 +41,10 @@ def lookup(path):
 
 def render(text):
     text = re.sub(r'\{\{part:([a-z0-9-]+)\}\}', lambda m: PART[m.group(1)], text)
+    # Rebrand rule: no decorative icons. Only real controls keep a glyph.
+    KEEP = {'minus', 'plus', 'x'}
     text = re.sub(r'\{\{i:([a-z0-9-]+)\}\}',
-                  lambda m: '<span class="ico" aria-hidden="true">' + ICONS[m.group(1)] + '</span>', text)
+                  lambda m: ('<span class="ico" aria-hidden="true">' + ICONS[m.group(1)] + '</span>') if m.group(1) in KEEP else '', text)
     def price(m, wrap):
         v = lookup(m.group(1))
         fmt = money2(v) if ('.price' in m.group(1) or 'tiers' in m.group(1) or 'lostFee' in m.group(1)) else money(v)
@@ -56,13 +58,12 @@ def render(text):
 
 
 PART = {p.stem: p.read_text(encoding='utf-8') for p in (SRC / 'partials').glob('*.html')}
-NAV = [('pricing', '/pricing', 'Pricing'), ('dispensers', '/dispensers', 'Dispensers'),
-       ('area', '/delivery-areas', 'Delivery area'), ('water-test', '/water-test', 'Free water test'),
-       ('faq', '/faq', 'FAQ')]
+NAV = [('pricing', '/pricing', 'Pricing'), ('services', '/#services', 'Services'),
+       ('area', '/delivery-areas', 'Delivery area'), ('faq', '/faq" data-chat="1', 'Questions')]
 
 LOCAL_BUSINESS = {
     "@context": "https://schema.org", "@type": "LocalBusiness", "@id": SITE + "/#business",
-    "name": "Water Boy Delivery", "url": SITE + "/", "telephone": "+1-916-753-3866",
+    "name": "Waterboy", "url": SITE + "/", "telephone": "+1-916-753-3866",
     "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo-512.webp",
     "description": "5-gallon and 3-gallon RO, alkaline and hydrogen water delivered in Elk Grove, CA and nearby south Sacramento, Mon to Sat. Brio dispensers to buy or rent.",
     "address": {"@type": "PostalAddress", "streetAddress": WB['store']['street'], "addressLocality": "Elk Grove",
@@ -100,7 +101,7 @@ def build_page(src):
     sbar = PART['sbar'] if meta.get('sbar') else ''
     html = (head + f'<body class="{meta.get("body", "")}">' + header + '<main id="main">' + body + '</main>'
             + footer + sbar + PART['drawer'] * (not meta.get('lander')) +
-            '<script src="/prices.js" defer></script><script src="/assets/wb.js" defer></script>' + scripts +
+            '<script src="/assets/config.js" defer></script><script src="/prices.js" defer></script><script src="/assets/wb.js" defer></script>' + scripts +
             '</body></html>\n')
     out = ROOT / (src.stem + '.html')
     out.write_text(render(html), encoding='utf-8')
@@ -123,7 +124,7 @@ def main():
     disp_lines = '\n'.join(f'- {v["name"]}: buy {money(v["buy"])}, or rent {money(v["rent"])}/month (delivery and setup included)' for v in d.values())
     fee_lines = '\n'.join(f'- Up to {t[0]} mile{"s" if t[0] > 1 else ""}: {money2(t[1])}' for t in tiers)
     lost = WB['bottles']['lostFee']
-    pricing_md = f"""# Water Boy Delivery prices (Elk Grove, CA)
+    pricing_md = f"""# Waterboy prices (Elk Grove, CA)
 
 Updated {today}. Source of truth: {SITE}/pricing
 
@@ -148,7 +149,7 @@ First order includes the bottles. Leave your empties out and we swap them on the
 Delivery {s['hours']}. Same-day orders until 2 PM. Closed Sunday.
 """
     (ROOT / 'pricing.md').write_text(pricing_md, encoding='utf-8')
-    llms = f"""# Water Boy Delivery
+    llms = f"""# Waterboy
 
 > Local 5-gallon and 3-gallon water delivery in Elk Grove, CA and nearby south Sacramento (within 9 miles of {s['street']}). Reverse osmosis (RO), alkaline and hydrogen water. One-time or every 1, 2 or 4 weeks. Brio water dispensers to buy or rent. Owner: Tallen Cornejo. Phone {s['phone']}. {s['hours']}.
 

@@ -1,189 +1,175 @@
-<!--{"title":"5-Gallon Water Delivery in Elk Grove, CA | Water Boy Delivery","desc":"RO and alkaline water delivered to your door in Elk Grove, Mon to Sat. 5-gallon bottles $8.99, no contract, first delivery free. Order online in minutes.","path":"/","nav":"home","sbar":true}-->
-<section class="hero hero-home">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>5-gallon water, delivered in Elk Grove</h1>
-      <p class="lead">RO and alkaline water brought to your door Monday to Saturday. {{$water.ro5.price}} a bottle, no contract, and your first delivery is free.</p>
-      <ul class="hero-facts">
-        <li>{{i:clock}}Same day if you order by 2 PM</li>
-        <li>{{i:repeat}}We swap your empties</li>
-        <li>{{i:shield-check}}No deposit</li>
-      </ul>
-      <div class="cta-btns" style="margin-top:28px"><a class="btn btn-white btn-lg" href="#start">Start an order</a><a class="btn btn-line-white btn-lg" href="/pricing">See prices</a></div>
+<!--{"title":"Waterboy | 5-Gallon Water Delivery on a Schedule in Elk Grove, CA","desc":"RO and alkaline water delivered to your door in Elk Grove every week, two weeks or four. $8.99 a 5-gallon bottle, no deposit, no contract, first delivery free.","path":"/","nav":"home","body":"page-home","head":"<link rel=\"stylesheet\" href=\"/assets/home.css\">","scripts":["/assets/home.js"],"schema":[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a delivery plan work?","acceptedAnswer":{"@type":"Answer","text":"Pick your water, how many bottles and how often: every week, every 2 weeks or every 4 weeks. We deliver the same order on the same weekday and in the same window each time, and you're charged once per delivery."}},{"@type":"Question","name":"Is there a bottle deposit?","acceptedAnswer":{"@type":"Answer","text":"No. Your first order includes the bottles. Leave the empties out on your next delivery and we swap them."}},{"@type":"Question","name":"How much is delivery?","acceptedAnswer":{"@type":"Answer","text":"{{$$delivery.tiers.0.1}} close to the store, up to {{$$delivery.tiers.8.1}} at 9 miles. Your first delivery is free."}},{"@type":"Question","name":"Where do you deliver?","acceptedAnswer":{"@type":"Answer","text":"Within 9 miles of 7119 Elk Grove Blvd: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton."}}]}]}-->
+<section class="h-hero" aria-labelledby="h1">
+  <div class="h-grain" aria-hidden="true"></div>
+  <div class="wrap h-grid">
+    <div class="h-copy">
+      <h1 id="h1"><span>Clean water,</span><br><em><span>on a schedule.</span></em></h1>
+      <p class="lead">5-gallon RO and alkaline water, delivered to your door in Elk Grove every week, two weeks or four. {{$water.ro5.price}} a bottle, and your first delivery is free.</p>
+      <ul class="h-proof"><li>Locally owned</li><li>Mon to Sat, 8 to 6</li><li>No deposit, no contract</li></ul>
     </div>
-    <figure class="hero-photo"><img src="/img/tallen-1400.webp" srcset="/img/tallen-800.webp 800w, /img/tallen-1400.webp 1400w" sizes="(min-width:960px) 45vw, 100vw" width="1400" height="1052" fetchpriority="high" alt="Tallen Cornejo, owner of Water Boy, filling a 5-gallon jug at the water station"><figcaption>Tallen Cornejo, owner</figcaption></figure>
-  </div>
-</section>
-<section class="ostart" id="start">
-  <div class="wrap">
-    <div class="ocard ocard-wide" data-ocard data-qty="2" aria-label="Quick order">
-      <div class="ttl"><b>Start your order</b><span>First delivery free</span></div>
-      <div class="oc-cols"><div class="oc-col">
-      <div class="seg" role="group" aria-label="Water">
-        <button type="button" data-set="type:ro">RO water<small>{{$water.ro5.price}} / 5 gal</small></button>
-        <button type="button" data-set="type:alkaline">Alkaline<small>{{$water.alk5.price}} / 5 gal</small></button>
+
+    <div class="h-stage">
+      <div class="jug" id="jug" aria-hidden="true">
+        <img class="jug-empty" src="/img/jug-empty.webp" width="720" height="964" alt="" fetchpriority="high">
+        <div class="jug-water" id="jugWater"><img src="/img/jug-full.webp" width="720" height="964" alt=""></div>
+        <div class="jug-bubbles" id="jugBubbles"></div>
+        <div class="jug-shadow"></div>
       </div>
-      <div class="ocard-row">
-        <div class="seg" role="group" aria-label="Bottle size" style="flex:1">
-          <button type="button" data-set="size:5">5 gallon</button>
-          <button type="button" data-set="size:3">3 gallon</button>
+
+      <form class="h-panel" id="heroOrder" aria-label="Start your delivery">
+        <fieldset class="hp-row"><legend class="sr">Water</legend>
+          <div class="seg hp-water">
+            <button type="button" data-hw="ro" aria-pressed="true">RO water<small>{{$water.ro5.price}} / bottle</small></button>
+            <button type="button" data-hw="alkaline" aria-pressed="false">Alkaline<small>{{$water.alk5.price}} / bottle</small></button>
+          </div>
+        </fieldset>
+        <div class="hp-row hp-split">
+          <span class="flabel" id="hpqty">5-gallon bottles</span>
+          <div class="stepper" aria-labelledby="hpqty"><button type="button" data-hq="-1" aria-label="One fewer bottle">{{i:minus}}</button><output id="hpQty" aria-live="polite">2</output><button type="button" data-hq="1" aria-label="One more bottle">{{i:plus}}</button></div>
         </div>
-        <div class="stepper" aria-label="Bottles"><button type="button" data-step="-1" aria-label="One fewer bottle">{{i:minus}}</button><output data-o="qty" aria-live="polite">2</output><button type="button" data-step="1" aria-label="One more bottle">{{i:plus}}</button></div>
-      </div>
-      </div><div class="oc-col">
-      <div class="seg" role="group" aria-label="How often">
-        <button type="button" data-set="plan:once">One time</button>
-        <button type="button" data-set="plan:biweekly">Every 2 weeks</button>
-        <button type="button" data-set="plan:every4">Every 4 weeks</button>
-      </div>
-      <div class="field"><label for="hz">Your ZIP code</label><input class="input" id="hz" data-o="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="95758"><div class="zipmsg" data-o="zipmsg" aria-live="polite"></div></div>
-      </div><div class="oc-col">
-      <div class="totals">
-        <div><span data-o="line">2 × 5-gallon RO water</span><span data-o="sub" class="num">$17.98</span></div>
-        <div><span>Delivery</span><span data-o="fee"></span></div>
-        <div class="grand"><span>Total</span><span data-o="total" class="num">$17.98</span></div>
-      </div>
-      <a class="btn btn-primary btn-lg btn-block go" data-o="go" href="/order">Continue {{i:arrow-right}}</a>
-      <div class="muted" style="text-align:center">Pick your day and time on the next step. Free first delivery applies to one-time orders.</div>
-      </div></div>
+        <fieldset class="hp-row"><legend class="flabel">How often</legend>
+          <div class="hp-plans">
+            <button type="button" data-hp="biweekly" aria-pressed="true">Every 2 weeks</button>
+            <button type="button" data-hp="weekly" aria-pressed="false">Every week</button>
+            <button type="button" data-hp="every4" aria-pressed="false">Every 4 weeks</button>
+            <button type="button" data-hp="once" aria-pressed="false">Just once</button>
+          </div>
+        </fieldset>
+        <div class="hp-total" aria-live="polite"><span id="hpLine">2 bottles, every 2 weeks</span><b id="hpPrice">$17.98</b></div>
+        <p class="hp-note" id="hpNote">Plus delivery from {{$delivery.tiers.0.1}}. Your first delivery is free.</p>
+        <a class="btn btn-primary btn-lg btn-block" id="hpGo" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly">Start delivery</a>
+      </form>
     </div>
   </div>
 </section>
 
-<section class="band tight">
-  <div class="wrap">
-    <ul class="facts">
-      <li>{{i:truck}}<div><b>First delivery free</b><span>The delivery fee comes off your first one-time order.</span></div></li>
-      <li>{{i:calendar-days}}<div><b>Mon to Sat, 8 to 6</b><span>Pick a morning, afternoon or evening window.</span></div></li>
-      <li>{{i:recycle}}<div><b>Empties swapped</b><span>Leave them out. No deposit, nothing to schedule.</span></div></li>
-      <li>{{i:badge-dollar-sign}}<div><b>No contract</b><span>Order once, or every 1, 2 or 4 weeks. Cancel online.</span></div></li>
-    </ul>
+<section class="h-local" aria-labelledby="local">
+  <div class="wrap h-local-grid">
+    <h2 id="local">Locally owned in Elk Grove by Tallen&nbsp;Cornejo.</h2>
+    <div>
+      <p class="lead">Waterboy is a local business, not a national route. We fill your jugs, bring them on the day you choose and take the empties back.</p>
+      <p>When you call or text <a href="tel:{{store.phoneHref}}">{{store.phone}}</a>, you reach the people who deliver your water.</p>
+    </div>
   </div>
 </section>
 
-<section class="band sky" id="how">
+<section class="h-why" aria-labelledby="why">
   <div class="wrap">
-    <div class="sec-head"><h2>How delivery works</h2><p class="lead">Three steps, and the second one is ours.</p></div>
-    <ol class="steps">
-      <li class="rv"><div class="photo"><img src="/img/kitchen-800.webp" width="800" height="1000" loading="lazy" alt="A full Water Boy jug on a dispenser in a bright kitchen" style="aspect-ratio:3/2;object-fit:cover"></div><h3>Order online</h3><p>Choose RO or alkaline, how many bottles, and a delivery day with a morning, afternoon or evening window.</p></li>
-      <li class="rv"><div class="photo"><img src="/img/carry-800.webp" width="800" height="1000" loading="lazy" alt="A Water Boy jug being carried up a front walkway" style="aspect-ratio:3/2;object-fit:cover;object-position:50% 40%"></div><h3>We bring it</h3><p>We carry the full jugs to your door in the window you picked. You don't have to be home.</p></li>
-      <li class="rv"><div class="photo"><img src="/img/swap-800.webp" width="800" height="531" loading="lazy" alt="Two empty jugs and two full Water Boy jugs on a doorstep" style="aspect-ratio:3/2;object-fit:cover"></div><h3>Swap your empties</h3><p>Your first order includes the bottles. Next time, leave the empties out and we take them back.</p></li>
-    </ol>
+    <h2 id="why" class="h-center">Why people switch to Waterboy</h2>
+    <div class="zz" id="zz">
+      <svg class="zz-svg" id="zzSvg" aria-hidden="true"><path class="zz-base" id="zzBase"/><path class="zz-water" id="zzWater"/></svg>
+      <article class="zz-item"><span class="zz-node"></span><div class="zz-card"><h3>Delivery that runs itself</h3><p>Pick every week, two weeks or four. Your water shows up on the same day and in the same window, without you remembering to order.</p></div></article>
+      <article class="zz-item"><span class="zz-node"></span><div class="zz-card"><h3>Your first delivery is free</h3><p>We take the delivery fee off your first order, plan or one-time. You only pay for the water.</p></div></article>
+      <article class="zz-item"><span class="zz-node"></span><div class="zz-card"><h3>Empties swapped, no deposit</h3><p>Your first order includes the bottles. Leave the empties out and we take them back on the next trip.</p></div></article>
+      <article class="zz-item"><span class="zz-node"></span><div class="zz-card"><h3>No contract</h3><p>Change your plan or cancel online whenever you like. Need a different day? Call or text us.</p></div></article>
+    </div>
   </div>
 </section>
 
-<section class="band" id="water">
+<section class="h-route" id="how" aria-labelledby="howh">
+  <div class="route-pin">
+    <div class="wrap">
+      <h2 id="howh">How delivery works</h2>
+      <div class="road" id="road">
+        <div class="road-line"><span class="road-done" id="roadDone"></span></div>
+        <span class="stop" style="--x:0%"></span><span class="stop" style="--x:33.333%"></span><span class="stop" style="--x:66.666%"></span><span class="stop" style="--x:100%"></span>
+        <div class="truck" id="truck"><img src="/img/truck.webp" width="640" height="424" alt="Waterboy delivery van loaded with water jugs"><span class="truck-word">Waterboy</span></div>
+      </div>
+      <ol class="route-steps" id="routeSteps">
+        <li class="on"><h3>Pick your plan</h3><p>Choose your water, how many bottles and how often.</p></li>
+        <li><h3>We load up</h3><p>Your jugs are filled and on the van for your delivery day.</p></li>
+        <li><h3>At your door</h3><p>In the morning, afternoon or evening window you picked. You don't need to be home.</p></li>
+        <li><h3>Swap and repeat</h3><p>Leave the empties out. Your next delivery is already on the calendar.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="h-plans" aria-labelledby="plansh">
+  <div class="wrap h-plans-grid">
+    <div>
+      <h2 id="plansh">Set it once. We keep you stocked.</h2>
+      <p class="lead">A plan repeats the same order on the same weekday and window: every week, every two weeks or every four. You're charged once per delivery, at the same bottle price as a one-time order.</p>
+      <p>Change or cancel online, or call or text us to move your day.</p>
+    </div>
+    <div class="plan-cards">
+      <a class="plan-card" href="/order?sku=ro5&amp;qty=2&amp;plan=weekly"><b>Every week</b><span>Two jugs last you a week or less</span></a>
+      <a class="plan-card is-main" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly"><b>Every 2 weeks</b><span>Two jugs last you about two weeks</span></a>
+      <a class="plan-card" href="/order?sku=ro5&amp;qty=2&amp;plan=every4"><b>Every 4 weeks</b><span>Two jugs last you about a month</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="h-services" id="services" aria-labelledby="servh">
   <div class="wrap">
-    <div class="sec-head"><h2>Pick your water</h2><p class="lead">Every price is on this page and on the <a href="/pricing">pricing page</a>. Delivery is {{$delivery.tiers.0.1}} to {{$delivery.tiers.8.1}} depending on distance, and free on your first order.</p></div>
-    <div class="grid g3">
-      <article class="card wcard rv">
-        <span class="tag">Most orders</span>
-        <h3>RO water</h3>
-        <div class="price">{{$water.ro5.price}} <small>per 5-gallon bottle</small></div>
-        <p>Water run through reverse osmosis filtration, so it tastes clean and plain. The everyday pick for drinking, coffee and cooking.</p>
-        <ul><li>3-gallon bottle {{$water.ro3.price}}</li><li>One time or on a schedule</li></ul>
-        <div class="btns"><a class="btn btn-primary btn-sm" href="/order?sku=ro5&amp;qty=2">Order RO</a><a class="link-arrow" href="/reverse-osmosis-water">About RO {{i:arrow-right}}</a></div>
+    <h2 id="servh">More from Waterboy</h2>
+    <div class="svc-grid">
+      <article class="svc" id="svc-test">
+        <div class="svc-img"><img src="/img/water-test-800.webp" width="800" height="531" loading="lazy" alt="Testing a glass of tap water with a digital meter at a kitchen sink"></div>
+        <div class="svc-body">
+          <h3>Free in-home water test</h3>
+          <p>We test your tap water at your kitchen sink in about 15 minutes and explain what the numbers mean. Nothing to buy.</p>
+          <button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svc-test-more">How it works</button>
+          <div class="svc-more" id="svc-test-more" hidden>
+            <p><b>What we check:</b> dissolved solids (TDS), hardness, pH and chlorine.</p>
+            <p><b>How to book:</b> leave your name and number, and we call to pick a time. Available within 9 miles of Elk Grove Blvd.</p>
+            <div class="cta-btns"><a class="btn btn-primary" href="/water-test">Book a free test</a><a class="btn btn-ghost" href="sms:{{store.phoneHref}}">Text us</a></div>
+          </div>
+        </div>
       </article>
-      <article class="card wcard rv">
-        <span class="tag">pH 8.5+</span>
-        <h3>Alkaline water</h3>
-        <div class="price">{{$water.alk5.price}} <small>per 5-gallon bottle</small></div>
-        <p>Filtered water with minerals added back, for a pH of 8.5 or higher. Some people prefer its softer taste.</p>
-        <ul><li>3-gallon bottle {{$water.alk3.price}}</li><li>One time or on a schedule</li></ul>
-        <div class="btns"><a class="btn btn-primary btn-sm" href="/order?sku=alk5&amp;qty=2">Order alkaline</a><a class="link-arrow" href="/alkaline-water">About alkaline {{i:arrow-right}}</a></div>
-      </article>
-      <article class="card wcard rv">
-        <span class="tag">By the gallon</span>
-        <h3>Hydrogen water</h3>
-        <div class="price">{{$water.hyd1.price}} <small>per gallon</small></div>
-        <p>Water with hydrogen gas dissolved in it, filled to order. Sold in 1-gallon or 3-gallon amounts as a one-time order.</p>
-        <ul><li>3 gallons {{$water.hyd3.price}}</li><li>One-time orders only</li></ul>
-        <div class="btns"><a class="btn btn-primary btn-sm" href="/order?sku=hyd1&amp;qty=1">Order hydrogen</a><a class="link-arrow" href="/hydrogen-water">About hydrogen {{i:arrow-right}}</a></div>
+      <article class="svc" id="svc-disp">
+        <div class="svc-img"><img src="/img/dispenser-kitchen-800.webp" width="800" height="1000" loading="lazy" alt="A stainless bottom-load water dispenser in a kitchen"></div>
+        <div class="svc-body">
+          <h3>Water dispensers</h3>
+          <p>Brio hot-and-cold dispensers to buy or rent, delivered and set up in your home or office.</p>
+          <button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svc-disp-more">Prices and options</button>
+          <div class="svc-more" id="svc-disp-more" hidden>
+            <p><b>Bottom-load:</b> {{$dispensers.brioBottom.buy}}, or {{$dispensers.brioBottom.rent}} a month. The jug loads into the base.</p>
+            <p><b>Top-load:</b> {{$dispensers.brioTop.buy}}, or {{$dispensers.brioTop.rent}} a month. The jug sits on top.</p>
+            <p>Rentals are month to month and include delivery and setup.</p>
+            <div class="cta-btns"><a class="btn btn-primary" href="/order?product=dispenser&amp;model=brioBottom">Choose a dispenser</a><a class="btn btn-ghost" href="/dispensers">Compare models</a></div>
+          </div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band navy">
-  <div class="wrap split">
+<section class="h-area" id="area" aria-labelledby="areah">
+  <div class="wrap h-area-grid">
+    <div class="mapbox"><div id="gmap" class="gmap" role="img" aria-label="Map of the 9-mile delivery area around 7119 Elk Grove Blvd"></div><div class="map map-fallback">{{part:map}}</div></div>
     <div>
-      <h2>Put it on a schedule</h2>
-      <p class="lead">Choose every week, every 2 weeks or every 4 weeks. You pay the same bottle price plus the delivery fee, charged once each cycle. Change or cancel online whenever you want.</p>
-      <ul class="badge-row" style="margin-bottom:24px"><li>Homes</li><li>Offices and break rooms</li><li>Gyms and shops</li></ul>
-      <div class="cta-btns"><a class="btn btn-white" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly">Set up a plan</a><a class="btn btn-line-white" href="/pricing#plans">See plan prices</a></div>
-    </div>
-    <div class="photo r32 rv"><img src="/img/office-800.webp" srcset="/img/office-800.webp 800w, /img/office-1600.webp 1600w" sizes="(min-width:900px) 50vw, 100vw" width="800" height="531" loading="lazy" alt="An office break room water dispenser with spare Water Boy jugs on a rack"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap split rev">
-    <div>
-      <h2>Need a dispenser?</h2>
-      <p class="lead">Buy a Brio dispenser once, or rent one by the month. We deliver it and set it up.</p>
-      <div class="disp" style="margin:22px 0">
-        <div class="card"><img src="/img/dispenser-bottom.webp" width="96" height="202" loading="lazy" alt="Brio bottom-load dispenser"><div><b>Bottom-load</b><div class="p">{{$dispensers.brioBottom.buy}}</div><span class="muted">or {{$dispensers.brioBottom.rent}}/month</span></div></div>
-        <div class="card"><img src="/img/dispenser-top.webp" width="96" height="202" loading="lazy" alt="Brio top-load dispenser"><div><b>Top-load</b><div class="p">{{$dispensers.brioTop.buy}}</div><span class="muted">or {{$dispensers.brioTop.rent}}/month</span></div></div>
-      </div>
-      <a class="btn btn-ghost" href="/dispensers">Compare dispensers</a>
-    </div>
-    <div class="photo r45 rv"><img src="/img/dispenser-kitchen-800.webp" width="800" height="1000" loading="lazy" alt="A stainless bottom-load water dispenser in a kitchen"></div>
-  </div>
-</section>
-
-<section class="band sky" id="area">
-  <div class="wrap split">
-    <div class="map rv">{{part:map}}</div>
-    <div>
-      <h2>Delivering within 9 miles of Elk Grove Blvd</h2>
-      <p class="lead">That covers Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. Delivery is {{$delivery.tiers.0.1}} close by and up to {{$delivery.tiers.8.1}} at 9 miles.</p>
-      <form class="zipline" data-zipcheck style="margin-top:20px;flex-wrap:wrap"><label class="sr" for="zz">ZIP code</label><input class="input" id="zz" inputmode="numeric" maxlength="5" placeholder="Check your ZIP" autocomplete="postal-code"><button class="btn btn-primary" type="submit">Check</button><div class="zipmsg" aria-live="polite" style="flex-basis:100%"></div></form>
-      <p style="margin-top:12px"><a class="link-arrow" href="/delivery-areas">Fees by distance {{i:arrow-right}}</a></p>
+      <h2 id="areah">Within 9 miles of Elk Grove&nbsp;Blvd</h2>
+      <p class="lead">Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. Delivery runs {{$delivery.tiers.0.1}} to {{$delivery.tiers.8.1}} depending on distance.</p>
+      <form class="zipline" data-zipcheck><label class="sr" for="zz-zip">ZIP code</label><input class="input" id="zz-zip" inputmode="numeric" maxlength="5" placeholder="Your ZIP" autocomplete="postal-code"><button class="btn btn-primary" type="submit">Check</button><div class="zipmsg" aria-live="polite"></div></form>
+      <a class="link-arrow" href="/delivery-areas">Fees by distance</a>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap tallen">
-    <div class="photo r43"><img src="/img/tallen-800.webp" width="800" height="601" loading="lazy" alt="Tallen Cornejo at the water fill station"></div>
-    <div>
-      <h2>Run by Tallen, in Elk Grove</h2>
-      <p class="lead">Water Boy is owned and run by Tallen Cornejo. When you call or text {{store.phone}}, you reach the business that delivers your water, not a national call center.</p>
-      <p>Orders go out from {{store.street}}, Monday to Saturday, 8 AM to 6 PM.</p>
-      <a class="link-arrow" href="/about">More about Water Boy {{i:arrow-right}}</a>
-    </div>
-  </div>
-</section>
-
-<section class="band tight">
+<section class="h-faq" id="questions" aria-labelledby="faqh">
   <div class="wrap">
-    <div class="wt">
-      <div class="in">
-        <h2>Free in-home water test</h2>
-        <p class="lead" style="color:#D9E7FA">Wondering what's in your tap water? We come to your kitchen, test it in about 15 minutes while you watch, and explain the numbers. Nothing to buy.</p>
-        <a class="btn btn-white" href="/water-test">Book a free test</a>
-      </div>
-      <div class="photo"><img src="/img/water-test-800.webp" width="800" height="531" loading="lazy" alt="A hand testing a glass of tap water with a digital meter at a kitchen sink" style="height:100%"></div>
+    <div class="h-faq-head"><h2 id="faqh">Questions</h2><p class="lead">Ask us anything in the chat, or call or text {{store.phone}}.</p><a class="btn btn-ghost" href="sms:{{store.phoneHref}}" data-chat="1">Chat with us</a></div>
+    <div class="faq faq-2">
+      <details><summary>How does a delivery plan work?</summary><div class="a"><p>Pick your water, how many bottles and how often: every week, every 2 weeks or every 4 weeks. We deliver the same order on the same weekday and window each time, and you're charged once per delivery.</p></div></details>
+      <details><summary>When am I charged?</summary><div class="a"><p>One-time orders are charged when you order. Plans are charged at the start of each delivery cycle. Payments go through Stripe, and we never see your full card number.</p></div></details>
+      <details><summary>Do I need to be home?</summary><div class="a"><p>No. We leave the jugs at your door or wherever you tell us at checkout. Leave your empties in the same spot.</p></div></details>
+      <details><summary>Is there a bottle deposit?</summary><div class="a"><p>No. Your first order includes the bottles. Bottles not returned within 30 days are {{$bottles.lostFee.5}} each for 5-gallon.</p></div></details>
+      <details><summary>How much is delivery?</summary><div class="a"><p>{{$delivery.tiers.0.1}} close to the store, rising with distance to {{$delivery.tiers.8.1}} at 9 miles. Your first delivery is free, plan or one-time.</p></div></details>
+      <details><summary>Can I get same-day delivery?</summary><div class="a"><p>Yes, Monday to Saturday if you order by 2 PM and a window is still open.</p></div></details>
+      <details><summary>Where do you deliver?</summary><div class="a"><p>Within 9 miles of {{store.street}}. Check your ZIP above, or see the <a href="/delivery-areas">delivery area</a>.</p></div></details>
+      <details><summary>How do I change or cancel a plan?</summary><div class="a"><p>On <a href="/manage-subscription">Manage my plan</a> with your email and phone, or call or text {{store.phone}}.</p></div></details>
+      <details><summary>What's the difference between RO and alkaline?</summary><div class="a"><p>RO is filtered through reverse osmosis and tastes clean and plain. Alkaline is filtered water with minerals added back for a pH of 8.5 or higher, which some people prefer for its softer taste.</p></div></details>
+      <details><summary>Do I need a dispenser?</summary><div class="a"><p>A 5-gallon jug needs a dispenser or a pump. You can <a href="/dispensers">buy or rent one from us</a> or use your own.</p></div></details>
     </div>
   </div>
 </section>
 
-<section class="band sky">
-  <div class="wrap split" style="align-items:start">
-    <div><h2>Questions people ask first</h2><p class="lead">The rest are on the <a href="/faq">FAQ page</a>, or call {{store.phone}}.</p></div>
-    <div class="faq">
-      <details><summary>Do I need to be home?{{i:chevron-down}}</summary><div class="a"><p>No. We leave the jugs at your door, or wherever you tell us in the order notes. Leave your empties in the same spot.</p></div></details>
-      <details><summary>Is there a bottle deposit?{{i:chevron-down}}</summary><div class="a"><p>No deposit. Your first order includes the bottles, and we swap your empties on the next delivery. Bottles not returned within 30 days are {{$bottles.lostFee.5}} each for 5-gallon and {{$bottles.lostFee.3}} for 3-gallon.</p></div></details>
-      <details><summary>How much is delivery?{{i:chevron-down}}</summary><div class="a"><p>{{$delivery.tiers.0.1}} within a mile of the store, rising by distance to {{$delivery.tiers.8.1}} at 9 miles. Your first one-time order ships free. Plans pay the delivery fee each cycle.</p></div></details>
-      <details><summary>Can I get same-day delivery?{{i:chevron-down}}</summary><div class="a"><p>Yes, Monday to Saturday when you order by 2 PM, as long as a window is still open that day.</p></div></details>
-      <details><summary>Do I need a dispenser?{{i:chevron-down}}</summary><div class="a"><p>A 5-gallon jug needs a dispenser or a pump. You can <a href="/dispensers">buy or rent one from us</a>, or use one you already own.</p></div></details>
-    </div>
+<section class="h-final">
+  <div class="wrap h-final-in">
+    <h2>Your first delivery is on us.</h2>
+    <div class="cta-btns"><a class="btn btn-white btn-lg" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly">Start delivery</a><a class="btn btn-line-white btn-lg" href="tel:{{store.phoneHref}}">Call {{store.phone}}</a></div>
   </div>
 </section>
 
-<section class="band navy">
-  <div class="wrap cta">
-    <div><h2>Order your first delivery</h2><p class="lead">{{$water.ro5.price}} a bottle, free first delivery, and you pick the day.</p></div>
-    <div class="cta-btns"><a class="btn btn-white btn-lg" href="/order">Order water</a><a class="btn btn-line-white btn-lg" href="tel:{{store.phoneHref}}">Call {{store.phone}}</a></div>
-  </div>
-</section>
+<div class="h-sticky" id="hSticky" aria-hidden="true"><span id="hsText">2 × 5-gal RO, every 2 weeks</span><a class="btn btn-primary" id="hsGo" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly" tabindex="-1">Start delivery</a></div>

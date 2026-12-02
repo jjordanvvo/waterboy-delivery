@@ -1,102 +1,136 @@
-<!--{"title":"Order Water Delivery | Water Boy Delivery, Elk Grove","desc":"Order 5-gallon RO or alkaline water, hydrogen water or a Brio dispenser for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free.","path":"/order","robots":"index,follow","body":"page-order","head":"<link rel=\"stylesheet\" href=\"/assets/order.css\"><script src=\"https://js.stripe.com/v3/\" async></script>","scripts":["/assets/order.js"]}-->
-<section class="ohead"><div class="wrap"><h1>Your order</h1><p class="lead">Three short steps. Prices update as you go, and nothing is charged until you press pay.</p></div></section>
+<!--{"title":"Order Water Delivery | Waterboy Delivery, Elk Grove","desc":"Order 5-gallon RO or alkaline water, hydrogen water or a Brio dispenser for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free.","path":"/order","robots":"index,follow","body":"page-order","head":"<link rel=\"stylesheet\" href=\"/assets/order.css\"><script src=\"https://js.stripe.com/v3/\" async></script>","scripts":["/assets/order.js"]}-->
+<div class="ogrid wrap">
+  <div class="oflow">
+    <h1 class="otitle">Order water delivery</h1>
 
-<div class="wrap ogrid">
-  <div class="osteps">
+    <nav class="oprog" aria-label="Checkout progress">
+      <div class="oprog-bar" aria-hidden="true"><span id="pfill"></span></div>
+      <ol class="oprog-steps">
+        <li><button type="button" data-goto="1">Your water</button></li>
+        <li><button type="button" data-goto="2">Where</button></li>
+        <li><button type="button" data-goto="3">When</button></li>
+        <li><button type="button" data-goto="4">You</button></li>
+      </ol>
+      <p class="oprog-sum" id="psum" hidden><span id="psumtxt"></span> <button type="button" class="tlink" data-goto="1">Change</button></p>
+    </nav>
 
-    <!-- STEP 1 -->
-    <section class="ostep" id="s1" data-step="1" aria-labelledby="s1h">
-      <header class="ostep-h"><span class="n">1</span><h2 id="s1h">What do you need?</h2><button type="button" class="edit" data-edit="1">Change</button></header>
-      <div class="ostep-sum" data-sum="1"></div>
-      <div class="ostep-b">
-        <div class="seg kind" role="group" aria-label="Product">
-          <button type="button" data-kind="water" aria-pressed="true">Water</button>
-          <button type="button" data-kind="dispenser" aria-pressed="false">Dispenser</button>
-        </div>
+    <!-- SCREEN 1 -->
+    <section class="oscreen" id="s1" data-step="1" aria-labelledby="s1h">
+      <h2 id="s1h" tabindex="-1">Your water</h2>
 
-        <div data-pane="water">
-          <fieldset class="choices" id="wtype"><legend class="flabel">Water</legend>
-            <label class="choice"><input type="radio" name="wtype" value="ro" checked><span><b>RO water</b><small>{{$water.ro5.price}} per 5-gal · {{$water.ro3.price}} per 3-gal</small></span></label>
-            <label class="choice"><input type="radio" name="wtype" value="alkaline"><span><b>Alkaline water, pH 8.5+</b><small>{{$water.alk5.price}} per 5-gal · {{$water.alk3.price}} per 3-gal</small></span></label>
-            <label class="choice"><input type="radio" name="wtype" value="hydrogen"><span><b>Hydrogen water</b><small>{{$water.hyd1.price}} per gallon · one-time only</small></span></label>
-          </fieldset>
-          <div class="orow">
-            <div class="field"><span class="flabel" id="szl">Size</span><div class="seg" role="group" aria-labelledby="szl" id="sizes"></div></div>
-            <div class="field"><span class="flabel" id="qtl">Bottles</span><div class="stepper" aria-labelledby="qtl"><button type="button" data-q="-1" aria-label="One fewer">{{i:minus}}</button><output id="qty" aria-live="polite">2</output><button type="button" data-q="1" aria-label="One more">{{i:plus}}</button></div></div>
-          </div>
-          <fieldset class="choices plans" id="plans"><legend class="flabel">How often?</legend>
-            <label class="choice"><input type="radio" name="plan" value="once" checked><span><b>One time</b><small>First delivery free</small></span></label>
-            <label class="choice"><input type="radio" name="plan" value="weekly"><span><b>Every week</b><small>Billed weekly</small></span></label>
-            <label class="choice"><input type="radio" name="plan" value="biweekly"><span><b>Every 2 weeks</b><small>Billed every 2 weeks</small></span></label>
-            <label class="choice"><input type="radio" name="plan" value="every4"><span><b>Every 4 weeks</b><small>Billed every 4 weeks</small></span></label>
-          </fieldset>
-          <p class="hint" id="planhint" hidden>Hydrogen water is sold as one-time orders only.</p>
-          <details class="addons" id="addons"><summary>Add drinks to this order <span class="muted">(optional)</span>{{i:chevron-down}}</summary><div class="addon-list" id="addonlist"></div></details>
-        </div>
-
-        <div data-pane="dispenser" hidden>
-          <fieldset class="choices disp-choices" id="dmodel"><legend class="flabel">Dispenser</legend>
-            <label class="choice img"><input type="radio" name="dmodel" value="brioBottom" checked><img src="/img/dispenser-bottom.webp" width="60" height="126" alt=""><span><b>Bottom-load</b><small>The jug loads into a cabinet at the bottom, so you lift it less. Buy {{$dispensers.brioBottom.buy}} or rent {{$dispensers.brioBottom.rent}}/mo</small></span></label>
-            <label class="choice img"><input type="radio" name="dmodel" value="brioTop"><img src="/img/dispenser-top.webp" width="60" height="126" alt=""><span><b>Top-load</b><small>The classic: the jug sits upside down on top. Buy {{$dispensers.brioTop.buy}} or rent {{$dispensers.brioTop.rent}}/mo</small></span></label>
-          </fieldset>
-          <div class="field"><span class="flabel" id="dml">Buy or rent?</span>
-            <div class="seg" role="group" aria-labelledby="dml"><button type="button" data-dmode="buy" aria-pressed="true">Buy<small>one payment</small></button><button type="button" data-dmode="rent" aria-pressed="false">Rent<small>monthly, cancel any time</small></button></div>
-          </div>
-          <p class="hint">Delivery and setup included with a rental. Purchases pay the normal delivery fee. You'll still need water: add it as a separate order after this one.</p>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-lg next" data-next="2">Continue to delivery {{i:arrow-right}}</button>
+      <div data-pane="water">
+        <fieldset class="wcards" id="wtype"><legend class="sr">Water type</legend>
+          <label class="wcard"><input type="radio" name="wtype" value="ro" checked><b>RO water</b><span>Reverse osmosis, filtered clean</span><em>{{$water.ro5.price}} per 5-gallon bottle</em></label>
+          <label class="wcard"><input type="radio" name="wtype" value="alkaline"><b>Alkaline water</b><span>pH 8.5 or higher</span><em>{{$water.alk5.price}} per 5-gallon bottle</em></label>
+        </fieldset>
       </div>
+
+      <div class="morewrap">
+        <button type="button" class="tlink" id="morebtn" aria-expanded="false" aria-controls="more">Hydrogen water or a dispenser?</button>
+        <div class="more" id="more" hidden>
+          <div class="seg" role="group" aria-label="Other products">
+            <button type="button" data-pick="hydrogen" aria-pressed="false">Hydrogen water<small>one-time only</small></button>
+            <button type="button" data-pick="dispenser" aria-pressed="false">Dispenser<small>buy or rent</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div data-pane="water" class="wbox">
+        <div class="orow">
+          <div class="field"><span class="flabel" id="szl">Size</span><div class="seg" role="group" aria-labelledby="szl" id="sizes"></div></div>
+          <div class="field"><span class="flabel" id="qtl">Bottles</span><div class="stepper" role="group" aria-labelledby="qtl"><button type="button" data-q="-1" aria-label="One fewer">{{i:minus}}</button><output id="qty" aria-live="polite">2</output><button type="button" data-q="1" aria-label="One more">{{i:plus}}</button></div></div>
+        </div>
+
+        <div id="plansbox">
+          <fieldset class="pseg" id="plans"><legend class="flabel">How often?</legend>
+            <div class="pgrid">
+              <label class="pill"><input type="radio" name="plan" value="biweekly" checked><b>Every 2 weeks</b></label>
+              <label class="pill"><input type="radio" name="plan" value="weekly"><b>Every week</b></label>
+              <label class="pill"><input type="radio" name="plan" value="every4"><b>Every 4 weeks</b></label>
+              <label class="pill"><input type="radio" name="plan" value="once"><b>Just once</b></label>
+            </div>
+          </fieldset>
+          <p class="hint" id="planline" aria-live="polite"></p>
+        </div>
+        <p class="hint" id="planhint" hidden>Hydrogen water is sold as one-time orders only.</p>
+
+        <details class="addons" id="addons"><summary>Add drinks to this order</summary><div class="addon-list" id="addonlist"></div></details>
+      </div>
+
+      <div data-pane="dispenser" hidden>
+        <fieldset class="choices disp-choices" id="dmodel"><legend class="flabel">Dispenser</legend>
+          <label class="choice img"><input type="radio" name="dmodel" value="brioBottom" checked><img src="/img/dispenser-bottom.webp" width="60" height="126" alt=""><span><b>Bottom-load</b><small>The jug loads into a cabinet at the bottom, so you lift it less. Buy {{$dispensers.brioBottom.buy}} or rent {{$dispensers.brioBottom.rent}}/mo</small></span></label>
+          <label class="choice img"><input type="radio" name="dmodel" value="brioTop"><img src="/img/dispenser-top.webp" width="60" height="126" alt=""><span><b>Top-load</b><small>The classic: the jug sits upside down on top. Buy {{$dispensers.brioTop.buy}} or rent {{$dispensers.brioTop.rent}}/mo</small></span></label>
+        </fieldset>
+        <div class="field"><span class="flabel" id="dml">Buy or rent?</span>
+          <div class="seg" role="group" aria-labelledby="dml"><button type="button" data-dmode="buy" aria-pressed="true">Buy<small>one payment</small></button><button type="button" data-dmode="rent" aria-pressed="false">Rent<small>monthly, cancel any time</small></button></div>
+        </div>
+        <p class="hint">Delivery and setup included with a rental. Purchases pay the normal delivery fee. You'll still need water: add it as a separate order after this one.</p>
+      </div>
+
+      <p class="s1price" id="s1price" aria-live="polite"></p>
+      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go">Continue</button></div>
     </section>
 
-    <!-- STEP 2 -->
-    <section class="ostep" id="s2" data-step="2" aria-labelledby="s2h">
-      <header class="ostep-h"><span class="n">2</span><h2 id="s2h">Where and when</h2><button type="button" class="edit" data-edit="2">Change</button></header>
-      <div class="ostep-sum" data-sum="2"></div>
-      <div class="ostep-b">
-        <div class="field addr"><label for="street">Street address</label><input class="input" id="street" autocomplete="address-line1" placeholder="Start typing your address" aria-autocomplete="list" aria-controls="sugg"><div class="sugg" id="sugg" role="listbox" hidden></div></div>
-        <div class="frow three">
-          <div class="field"><label for="apt">Apt or unit <span class="muted">(optional)</span></label><input class="input" id="apt" autocomplete="address-line2"></div>
-          <div class="field"><label for="city">City</label><input class="input" id="city" autocomplete="address-level2" value="Elk Grove"></div>
-          <div class="field"><label for="zip">ZIP</label><input class="input" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
-        </div>
-        <div class="feeline" id="feeline" aria-live="polite"></div>
-        <div class="field"><span class="flabel">Delivery day</span><div class="days" id="days" role="group" aria-label="Delivery day"></div></div>
-        <div class="field"><span class="flabel">Time window</span><div class="seg wins" id="wins" role="group" aria-label="Time window"></div></div>
-        <div class="field"><label for="notes">Where should we leave it? <span class="muted">(optional)</span></label><input class="input" id="notes" maxlength="200" placeholder="Front porch, side gate, office suite 4…"></div>
-        <button type="button" class="btn btn-primary btn-lg next" data-next="3">Continue to payment {{i:arrow-right}}</button>
+    <!-- SCREEN 2 -->
+    <section class="oscreen" id="s2" data-step="2" aria-labelledby="s2h" hidden>
+      <button type="button" class="tlink back" data-back>Back</button>
+      <h2 id="s2h" tabindex="-1">Where should we deliver?</h2>
+      <div class="field addr"><label for="street">Street address</label><input class="input" id="street" autocomplete="address-line1" placeholder="Start typing your address" aria-autocomplete="list" aria-controls="sugg"><div class="sugg" id="sugg" role="listbox" hidden></div></div>
+      <div class="frow two-s">
+        <div class="field"><label for="apt">Apt or unit <span class="muted">(optional)</span></label><input class="input" id="apt" autocomplete="address-line2"></div>
+        <div class="field"><label for="zip">ZIP</label><input class="input" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
       </div>
+      <div class="cityline"><span id="citytxt">Elk Grove, CA</span> <button type="button" class="tlink" id="citychg" aria-expanded="false" aria-controls="cityfield">Change city</button></div>
+      <div class="field" id="cityfield" hidden><label for="city">City</label><input class="input" id="city" autocomplete="address-level2" value="Elk Grove"></div>
+      <div class="feeline" id="feeline" aria-live="polite"></div>
+      <div class="oerr" id="err2" role="alert" hidden></div>
+      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go">Continue</button></div>
     </section>
 
-    <!-- STEP 3 -->
-    <section class="ostep" id="s3" data-step="3" aria-labelledby="s3h">
-      <header class="ostep-h"><span class="n">3</span><h2 id="s3h">Your details and payment</h2></header>
-      <div class="ostep-b">
-        <div class="frow two">
-          <div class="field"><label for="name">Full name</label><input class="input" id="name" autocomplete="name"></div>
-          <div class="field"><label for="phone">Mobile phone</label><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="(916) 555-0123"></div>
-        </div>
-        <div class="field"><label for="email">Email for your receipt</label><input class="input" id="email" type="email" autocomplete="email"></div>
-        <details class="promo" id="promobox"><summary>Have a promo code?</summary><div class="zipline" style="margin-top:10px"><input class="input" id="promo" autocapitalize="characters" placeholder="Code"><button type="button" class="btn btn-ghost" id="promobtn">Apply</button></div><div class="zipmsg" id="promomsg"></div></details>
-        <div class="note" id="bottlenote">{{i:recycle}}<div><b>About the bottles.</b> Your first order includes them, with no deposit. Leave your empties out on your next delivery and we swap them. Bottles not returned within 30 days are {{$bottles.lostFee.5}} each (5-gal) or {{$bottles.lostFee.3}} (3-gal).</div></div>
-        <div id="paywrap">
-          <span class="flabel">Payment</span>
-          <div id="payel" class="payel"><div class="muted">Loading secure payment…</div></div>
-        </div>
-        <div class="form-bad" id="payerr" role="alert" hidden></div>
-        <button type="button" class="btn btn-primary btn-lg paybtn" id="paybtn">Pay</button>
-        <p class="fine">{{i:lock}} Card details go straight to Stripe and never touch our servers. By ordering you agree to our <a href="/terms">terms</a>.</p>
+    <!-- SCREEN 3 -->
+    <section class="oscreen" id="s3" data-step="3" aria-labelledby="s3h" hidden>
+      <button type="button" class="tlink back" data-back>Back</button>
+      <h2 id="s3h" tabindex="-1">When should we come?</h2>
+      <div class="field"><span class="flabel" id="dayl">Delivery day</span><div class="days" id="days" role="group" aria-labelledby="dayl"></div></div>
+      <div class="field"><span class="flabel" id="winl">Time window</span><div class="seg wins" id="wins" role="group" aria-labelledby="winl"></div></div>
+      <div class="field"><label for="notes">Where should we leave it? <span class="muted">(optional)</span></label><input class="input" id="notes" maxlength="200" placeholder="Front porch, side gate, office suite 4"></div>
+      <div class="oerr" id="err3" role="alert" hidden></div>
+      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go">Continue</button></div>
+    </section>
+
+    <!-- SCREEN 4 -->
+    <section class="oscreen" id="s4" data-step="4" aria-labelledby="s4h" hidden>
+      <button type="button" class="tlink back" data-back>Back</button>
+      <h2 id="s4h" tabindex="-1">Your details</h2>
+      <div class="frow two">
+        <div class="field"><label for="name">Full name</label><input class="input" id="name" autocomplete="name"></div>
+        <div class="field"><label for="phone">Mobile phone</label><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="(916) 555-0123"></div>
       </div>
+      <div class="field"><label for="email">Email for your receipt</label><input class="input" id="email" type="email" autocomplete="email"></div>
+      <details class="promo" id="promobox"><summary>Have a promo code?</summary><div class="zipline"><input class="input" id="promo" autocapitalize="characters" placeholder="Code" aria-label="Promo code"><button type="button" class="btn btn-ghost" id="promobtn">Apply</button></div><div class="zipmsg" id="promomsg" aria-live="polite"></div></details>
+      <p class="bnote" id="bottlenote">Bottles are included with no deposit: leave empties out and we swap them, and any not returned within {{$bottles.lostAfterDays}} days are billed at {{$bottles.lostFee.5}} (5-gallon) or {{$bottles.lostFee.3}} (3-gallon).</p>
+      <div id="paywrap">
+        <span class="flabel">Payment</span>
+        <div id="payel" class="payel"><div class="muted">Loading secure payment</div></div>
+        <p class="paynote" id="paynote" hidden>You'll enter your card on Stripe's secure page.</p>
+      </div>
+      <div class="form-bad" id="payerr" role="alert" hidden></div>
+      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go" id="paybtn">Pay</button></div>
+      <p class="fine">Card details go straight to Stripe and never touch our servers. By ordering you agree to our <a href="/terms">terms</a>.</p>
     </section>
   </div>
 
   <aside class="osum" aria-label="Order summary">
     <div class="osum-in">
-      <button type="button" class="osum-toggle" aria-expanded="false" aria-controls="osumbody"><span>Order total</span><b id="sumtop" class="num">$0.00</b>{{i:chevron-down}}</button>
       <div id="osumbody" class="osum-body">
-        <h2 class="osum-h">Summary</h2>
+        <h2 class="osum-h">Your order</h2>
         <div id="sumlines" class="totals"></div>
-        <ul class="osum-facts"><li>{{i:truck}}Mon to Sat, 8 AM to 6 PM</li><li>{{i:recycle}}Empties swapped, no deposit</li><li>{{i:phone}}Questions? <a href="tel:{{store.phoneHref}}">{{store.phone}}</a></li></ul>
+        <p class="osum-facts">Delivery {{store.hours}}. Questions? <a href="tel:{{store.phoneHref}}">{{store.phone}}</a></p>
+      </div>
+      <div class="osum-bar">
+        <button type="button" class="osum-toggle" id="sumtoggle" aria-expanded="false" aria-controls="osumbody"><span class="osum-t1" id="sumtop">$0.00</span><span class="osum-t2" id="sumsub"></span><span class="osum-t3">Details</span></button>
+        <button type="button" class="btn btn-primary js-go js-go-bar">Continue</button>
       </div>
     </div>
   </aside>
@@ -105,12 +139,16 @@
 <section class="odone" id="done" hidden aria-live="polite">
   <div class="wrap">
     <div class="card done-card">
-      <span class="ico big-ok" aria-hidden="true">{{i:check}}</span>
-      <h2>Order placed</h2>
+      <h2 tabindex="-1" id="doneh">Order placed</h2>
       <p class="lead" id="donetext"></p>
       <div id="donelines" class="totals"></div>
       <p>A receipt is on its way to your email from Stripe. Need to change something? Call or text <a href="tel:{{store.phoneHref}}">{{store.phone}}</a>.</p>
-      <div class="cta-btns"><a class="btn btn-primary" href="/order?plan=biweekly" id="upsell">Make it every 2 weeks</a><a class="btn btn-ghost" href="/">Back to home</a></div>
+      <div class="upsell" id="upsellbox">
+        <h3 id="upsellh">Make it automatic</h3>
+        <p id="upsellp">Same day and window every 2 weeks. Change or cancel online any time.</p>
+        <a class="btn btn-primary" href="/order?plan=biweekly" id="upsell">Set up every 2 weeks</a>
+      </div>
+      <a class="btn btn-ghost" href="/">Back to home</a>
     </div>
   </div>
 </section>

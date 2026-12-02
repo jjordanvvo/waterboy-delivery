@@ -1,4 +1,4 @@
-# Water Boy Delivery prices (Elk Grove, CA)
+# Waterboy prices (Elk Grove, CA)
 
 Updated 2026-12-01. Source of truth: https://www.elkgrovewaterboy.com/pricing
 

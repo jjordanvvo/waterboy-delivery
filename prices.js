@@ -1,5 +1,5 @@
 /* ================================================================
-   prices.js: Water Boy Delivery price list and delivery-fee math.
+   prices.js: Waterboy Delivery price list and delivery-fee math.
    THE ONLY PLACE PRICES LIVE. Every page reads this file in the
    browser, and every API function require()s the same file, so the
    amount a customer sees is the amount the server charges.
@@ -8,7 +8,7 @@
 (function (root) {
   var WB = {
     store: {
-      name: 'Water Boy Delivery',
+      name: 'Waterboy Delivery',
       phone: '(916) 753-3866',
       phoneHref: '+19167533866',
       email: 'info@elkgrovewaterboy.com',
@@ -71,7 +71,8 @@
     delivery: {
       maxMiles: 9,
       tiers: [ [1, 2.99], [2, 3.99], [3, 5.99], [4, 6.99], [5, 7.99], [6, 8.99], [7, 9.99], [8, 10.99], [9, 11.99] ],
-      firstOrderFree: true,   // first one-time order: delivery fee waived
+      firstOrderFree: true,         // first one-time order: delivery fee waived
+      firstOrderFreeOnPlans: true,  // first delivery of a new water plan: fee credited once
       maxQty: 20
     },
 
@@ -164,10 +165,13 @@
     if (f.unknown) return { ok: false, unknown: true, error: 'Enter your street address so we can price delivery.' };
     out.fee = f.fee; out.miles = f.miles;
     if (WB.delivery.firstOrderFree && ctx.firstOrder && !out.recurring) { out.feeWaived = true; }
+    // Plans: price per delivery stays the same; the first delivery's fee is credited once.
+    if (WB.delivery.firstOrderFreeOnPlans && ctx.firstOrder && out.recurring && cart.kind !== 'dispenser') { out.firstCredit = out.fee; }
 
     var pct = Math.max(0, Math.min(100, Number(ctx.promoPercent) || 0));
     if (pct) out.discount = WB.round2(out.subtotal * pct / 100);
     out.total = WB.round2(out.subtotal - out.discount + (out.feeWaived ? 0 : out.fee));
+    if (out.firstCredit) out.firstTotal = WB.round2(out.total - out.firstCredit);
     return out;
   };
 

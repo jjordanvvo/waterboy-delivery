@@ -25,8 +25,9 @@ module.exports = async (req, res) => {
     if (r.error) return res.status(r.status || 400).json({ error: r.error, outside: !!r.outside, unknown: !!r.unknown });
     const { v, quote, miles, firstOrder, promoPercent, promoCode } = r;
 
-    if (quote.recurring) return res.status(400).json({ error: 'Use subscription checkout for recurring plans and rentals.' });
+    // Quotes work for every cart (plans included) so the checkout can show server-checked prices.
     if (quoteOnly) return res.status(200).json({ quote, firstOrder, promoPercent });
+    if (quote.recurring) return res.status(400).json({ error: 'Use subscription checkout for recurring plans and rentals.' });
     if (!process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'Payments are not available right now. Call ' + WB.store.phone + '.' });
 
     const stripe = Stripe(process.env.STRIPE_SECRET_KEY);

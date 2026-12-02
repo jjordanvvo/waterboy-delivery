@@ -1,4 +1,4 @@
-/* Water Boy Delivery: my-orders, manage-subscription and thanks pages.
+/* Waterboy Delivery: my-orders, manage-subscription and thanks pages.
    Runs after prices.js and wb.js. Server text always goes in with textContent. */
 (function () {
   'use strict';
