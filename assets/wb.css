@@ -3,7 +3,7 @@
    logo's condensed caps). Text: Figtree. Mobile first. */
 :root{
   --navy:#0B2350;--blue-900:#0A3373;--blue:#0D47A1;--blue-600:#2384E3;--blue-300:#9CC8F2;
-  --sky:#E6EFF9;--sky-50:#F5F8FC;--paper:#FBFCFE;--ink:#0C1A30;--ink-2:#3A4A63;--line:#D9E3EF;--white:#fff;
+  --sky:#E6EFF9;--sky-50:#F5F8FC;--paper:#FBFCFE;--cream:#F7F2E8;--cream-2:#EFE6D4;--accent:#F2B53A;--accent-ink:#2B1B00;--ink:#0C1A30;--ink-2:#3A4A63;--line:#D9E3EF;--white:#fff;
   --ok:#11734F;--warn:#9A5B00;--bad:#B3261E;
   --r:14px;--r-sm:10px;--shadow:0 1px 2px rgba(10,43,102,.06),0 8px 24px rgba(10,43,102,.08);
   --wrap:1200px;--gut:max(20px,4vw);
@@ -279,3 +279,12 @@ textarea.input{min-height:110px;resize:vertical}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .ocard .ttl b,.disp .p,.wcard .price,.ptable td.p,.stepper output{font-family:var(--display);font-weight:400}
 .facts li{padding:20px}
+[hidden]{display:none!important}
+
+/* line-by-line headline reveal */
+.lines .lw{display:inline-block;opacity:0;transform:translateY(.38em);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.lines.in .lw{opacity:1;transform:none}
+/* typography polish */
+h1,h2,h3{font-optical-sizing:auto;hanging-punctuation:first}
+p,li{text-wrap:pretty}
+.num,.ptable td.p,.totals .num{font-variant-numeric:tabular-nums}

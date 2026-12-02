@@ -9,8 +9,9 @@
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   /* ---------------- hero order + jug ---------------- */
-  var st = { type: 'ro', qty: 2, plan: 'biweekly' };
+  var st = { type: 'ro', qty: 3, plan: 'biweekly' };
   var LABEL = { weekly: 'every week', biweekly: 'every 2 weeks', every4: 'every 4 weeks', once: 'one time' };
+  var NAME = { ro: 'RO', alkaline: 'alkaline', hydrogen: 'hydrogen' };
   var water = $('#jugWater'), bubbles = $('#jugBubbles');
   var BOTTOM = 95.5, TOP = 21; // % of image height: jug base and shoulder
   var level = 0, target = 0, amp = 0, phase = 0, raf = 0, visible = true;
@@ -45,21 +46,25 @@
       setTimeout(function (el) { el.remove(); }.bind(null, b), 3400);
     }
   }
-  function sku() { return (st.type === 'alkaline' ? 'alk' : 'ro') + '5'; }
+  function sku() { return st.type === 'hydrogen' ? 'hyd1' : (st.type === 'alkaline' ? 'alk' : 'ro') + '5'; }
   function paintHero(changedQty) {
+    var hyd = st.type === 'hydrogen';
+    if (hyd) st.plan = 'once';
     $$('[data-hw]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hw') === st.type)); });
-    $$('[data-hp]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hp') === st.plan)); });
+    $$('[data-hp]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hp') === st.plan)); b.disabled = hyd && b.getAttribute('data-hp') !== 'once'; });
+    $('#hpqty').textContent = hyd ? 'Gallons' : '5-gallon bottles';
     $('#hpQty').textContent = st.qty;
     var w = WB.water[sku()], sub = WB.round2(w.price * st.qty);
-    $('#hpLine').textContent = st.qty + (st.qty === 1 ? ' bottle, ' : ' bottles, ') + LABEL[st.plan] + (st.plan === 'once' ? '' : ', per delivery');
+    var unit = hyd ? (st.qty === 1 ? ' gallon' : ' gallons') : (st.qty === 1 ? ' bottle' : ' bottles');
+    $('#hpLine').textContent = st.qty + unit + ', ' + LABEL[st.plan] + (st.plan === 'once' ? '' : ', per delivery');
     $('#hpPrice').textContent = WB.money(sub);
-    $('#hpNote').textContent = st.plan === 'once'
-      ? 'Delivery from ' + WB.money(WB.from.fee) + ', free on your first order.'
-      : 'Plus delivery from ' + WB.money(WB.from.fee) + ' each time. Your first delivery is free.';
+    $('#hpNote').textContent = hyd ? 'Hydrogen is filled to order, so it comes one time. Delivery from ' + WB.money(WB.from.fee) + ', free on your first order.'
+      : st.plan === 'once' ? 'Delivery from ' + WB.money(WB.from.fee) + ', free on your first order.'
+      : 'Plus delivery from ' + WB.money(WB.from.fee) + ' each time. The first one is free.';
     var href = '/order?sku=' + sku() + '&qty=' + st.qty + '&plan=' + st.plan;
     $('#hpGo').href = href; $('#hsGo').href = href;
-    $('#hsText').textContent = st.qty + ' × 5-gal ' + (st.type === 'alkaline' ? 'alkaline' : 'RO') + ', ' + LABEL[st.plan];
-    target = frac(st.qty);
+    $('#hsText').textContent = st.qty + (hyd ? ' gal hydrogen, ' : ' × 5-gal ' + NAME[st.type] + ', ') + LABEL[st.plan];
+    target = frac(Math.min(st.qty, 6));
     if (changedQty) pour();
     if (reduce) { level = target; amp = 0; drawWater(); }
     else if (!raf) raf = requestAnimationFrame(tick);
@@ -68,8 +73,8 @@
   if (hero && water) {
     hero.addEventListener('click', function (e) {
       var t;
-      if ((t = e.target.closest('[data-hw]'))) { st.type = t.getAttribute('data-hw'); paintHero(); }
-      else if ((t = e.target.closest('[data-hp]'))) { st.plan = t.getAttribute('data-hp'); paintHero(); }
+      if ((t = e.target.closest('[data-hw]'))) { var was = st.type; st.type = t.getAttribute('data-hw'); if (was === 'hydrogen' && st.type !== 'hydrogen') st.plan = 'biweekly'; paintHero(); }
+      else if ((t = e.target.closest('[data-hp]'))) { if (!t.disabled) { st.plan = t.getAttribute('data-hp'); paintHero(); } }
       else if ((t = e.target.closest('[data-hq]'))) { var n = clamp(st.qty + parseInt(t.getAttribute('data-hq'), 10), 1, WB.delivery.maxQty); if (n !== st.qty) { st.qty = n; paintHero(true); } }
     });
     drawWater();
@@ -134,8 +139,9 @@
   var route = $('.h-route'), road = $('#road'), truck = $('#truck'), done = $('#roadDone'), steps = $$('#routeSteps li'), stops = $$('.road .stop');
   function onRoute() {
     if (!route || reduce) { steps.forEach(function (s) { s.classList.add('on'); }); stops.forEach(function (s) { s.classList.add('on'); }); return; }
-    var r = route.getBoundingClientRect(), total = r.height - window.innerHeight;
-    var p = clamp(-r.top / (total || 1), 0, 1);
+    var r = road.getBoundingClientRect(), vh = window.innerHeight;
+    // 0 when the road enters near the bottom, 1 when it reaches the upper third: drives with the scroll, never pins it
+    var p = clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1);
     var rw = road.clientWidth, tw = truck.clientWidth;
     var x = p * (rw - tw * .55) - tw * .2;
     truck.style.transform = 'translateX(' + x.toFixed(1) + 'px)';

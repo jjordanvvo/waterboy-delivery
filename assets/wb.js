@@ -150,6 +150,38 @@
     });
   });
 
+  /* ---- headlines reveal line by line (never letter by letter) ---- */
+  var reduceMo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function splitWords(el) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement('span'); s.className = 'lw'; s.textContent = part; frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  function lineDelays(el) {
+    var tops = [], words = $$('.lw', el);
+    words.forEach(function (w) {
+      var top = Math.round(w.offsetTop), i = tops.indexOf(top);
+      if (i < 0) { tops.push(top); i = tops.length - 1; }
+      w.style.transitionDelay = (i * 110) + 'ms';
+    });
+  }
+  if (!reduceMo && 'IntersectionObserver' in window) {
+    var heads = $$('.page-home h2, .page-home h1, .phero h1');
+    heads.forEach(function (h) { splitWords(h); h.classList.add('lines'); });
+    var lio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { lineDelays(e.target); e.target.classList.add('in'); lio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    heads.forEach(function (h) { lio.observe(h); });
+  }
+
   /* ---- GHL chat widget (id in assets/config.js) + "Questions" links ---- */
   var CFG = window.WB_CONFIG || {};
   if (CFG.ghlChatWidgetId) {

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Order Water Delivery | Waterboy Delivery, Elk Grove</title>
-<meta name="description" content="Order 5-gallon RO or alkaline water, hydrogen water or a Brio dispenser for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free.">
+<title>Order Water Delivery | Waterboy, Elk Grove</title>
+<meta name="description" content="Order RO, alkaline or hydrogen water for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free, no deposit, no contract.">
 <link rel="canonical" href="https://www.elkgrovewaterboy.com/order">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0A2B66">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waterboy">
-<meta property="og:title" content="Order Water Delivery | Waterboy Delivery, Elk Grove">
-<meta property="og:description" content="Order 5-gallon RO or alkaline water, hydrogen water or a Brio dispenser for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free.">
+<meta property="og:title" content="Order Water Delivery | Waterboy, Elk Grove">
+<meta property="og:description" content="Order RO, alkaline or hydrogen water for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free, no deposit, no contract.">
 <meta property="og:url" content="https://www.elkgrovewaterboy.com/order">
 <meta property="og:image" content="https://www.elkgrovewaterboy.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,156 +38,125 @@
     </div>
   </div>
 </header>
-<main id="main"><div class="ogrid wrap">
-  <div class="oflow">
-    <h1 class="otitle">Order water delivery</h1>
+<main id="main"><div class="co" id="checkout">
+  <div class="wrap co-grid">
+    <div class="co-main">
+      <header class="co-head">
+        <h1>Your order</h1>
+        <p>Everything on one page. You'll see the full price before you pay.</p>
+      </header>
 
-    <nav class="oprog" aria-label="Checkout progress">
-      <div class="oprog-bar" aria-hidden="true"><span id="pfill"></span></div>
-      <ol class="oprog-steps">
-        <li><button type="button" data-goto="1">Your water</button></li>
-        <li><button type="button" data-goto="2">Where</button></li>
-        <li><button type="button" data-goto="3">When</button></li>
-        <li><button type="button" data-goto="4">You</button></li>
-      </ol>
-      <p class="oprog-sum" id="psum" hidden><span id="psumtxt"></span> <button type="button" class="tlink" data-goto="1">Change</button></p>
-    </nav>
+      <!-- WATER -->
+      <section class="co-card" id="secWater" aria-labelledby="hWater">
+        <div class="co-card-h"><h2 id="hWater">Your water</h2><button type="button" class="co-link" id="toDispenser">Ordering a dispenser?</button></div>
 
-    <!-- SCREEN 1 -->
-    <section class="oscreen" id="s1" data-step="1" aria-labelledby="s1h">
-      <h2 id="s1h" tabindex="-1">Your water</h2>
+        <div id="waterPane">
+          <div class="opt-grid three" role="radiogroup" aria-label="Water type" id="typeOpts">
+            <label class="opt"><input type="radio" name="wtype" value="ro"><span class="opt-t">RO water</span><span class="opt-s">Clean and plain</span><span class="opt-p" data-from="ro"></span></label>
+            <label class="opt"><input type="radio" name="wtype" value="alkaline"><span class="opt-t">Alkaline</span><span class="opt-s">pH 8.5 or higher</span><span class="opt-p" data-from="alkaline"></span></label>
+            <label class="opt"><input type="radio" name="wtype" value="hydrogen"><span class="opt-t">Hydrogen</span><span class="opt-s">Filled to order</span><span class="opt-p" data-from="hydrogen"></span></label>
+          </div>
 
-      <div data-pane="water">
-        <fieldset class="wcards" id="wtype"><legend class="sr">Water type</legend>
-          <label class="wcard"><input type="radio" name="wtype" value="ro" checked><b>RO water</b><span>Reverse osmosis, filtered clean</span><em><span data-price="water.ro5.price">$8.99</span> per 5-gallon bottle</em></label>
-          <label class="wcard"><input type="radio" name="wtype" value="alkaline"><b>Alkaline water</b><span>pH 8.5 or higher</span><em><span data-price="water.alk5.price">$10.99</span> per 5-gallon bottle</em></label>
-        </fieldset>
-      </div>
+          <div class="co-row">
+            <div class="co-field">
+              <span class="co-label" id="lSize">Bottle size</span>
+              <div class="opt-grid two" role="radiogroup" aria-labelledby="lSize" id="sizeOpts"></div>
+            </div>
+            <div class="co-field co-qty">
+              <span class="co-label" id="lQty">How many</span>
+              <div class="stepper" aria-labelledby="lQty"><button type="button" data-q="-1" aria-label="One fewer"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></svg></span></button><output id="qty" aria-live="polite">3</output><button type="button" data-q="1" aria-label="One more"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></svg></span></button></div>
+            </div>
+          </div>
 
-      <div class="morewrap">
-        <button type="button" class="tlink" id="morebtn" aria-expanded="false" aria-controls="more">Hydrogen water or a dispenser?</button>
-        <div class="more" id="more" hidden>
-          <div class="seg" role="group" aria-label="Other products">
-            <button type="button" data-pick="hydrogen" aria-pressed="false">Hydrogen water<small>one-time only</small></button>
-            <button type="button" data-pick="dispenser" aria-pressed="false">Dispenser<small>buy or rent</small></button>
+          <div class="co-field">
+            <span class="co-label" id="lPlan">How often</span>
+            <div class="opt-grid four" role="radiogroup" aria-labelledby="lPlan" id="planOpts">
+              <label class="opt is-rec"><input type="radio" name="plan" value="biweekly"><span class="opt-badge">Recommended</span><span class="opt-t">Every 2 weeks</span><span class="opt-s">Never run out</span></label>
+              <label class="opt"><input type="radio" name="plan" value="weekly"><span class="opt-t">Every week</span><span class="opt-s">Big households</span></label>
+              <label class="opt"><input type="radio" name="plan" value="every4"><span class="opt-t">Every 4 weeks</span><span class="opt-s">Light use</span></label>
+              <label class="opt"><input type="radio" name="plan" value="once"><span class="opt-t">One time</span><span class="opt-s">No schedule</span></label>
+            </div>
+            <p class="co-hint" id="planHint"></p>
           </div>
         </div>
-      </div>
 
-      <div data-pane="water" class="wbox">
-        <div class="orow">
-          <div class="field"><span class="flabel" id="szl">Size</span><div class="seg" role="group" aria-labelledby="szl" id="sizes"></div></div>
-          <div class="field"><span class="flabel" id="qtl">Bottles</span><div class="stepper" role="group" aria-labelledby="qtl"><button type="button" data-q="-1" aria-label="One fewer"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></svg></span></button><output id="qty" aria-live="polite">2</output><button type="button" data-q="1" aria-label="One more"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7v14"/></svg></span></button></div></div>
+        <div id="dispPane" hidden>
+          <div class="opt-grid two" role="radiogroup" aria-label="Dispenser" id="dispOpts">
+            <label class="opt opt-img"><input type="radio" name="dmodel" value="brioBottom"><img src="/img/dispenser-bottom.webp" width="54" height="114" alt=""><span><span class="opt-t">Bottom-load</span><span class="opt-s">Jug loads into the base</span><span class="opt-p"><span data-price="dispensers.brioBottom.buy">$339</span> or <span data-price="dispensers.brioBottom.rent">$25</span>/mo</span></span></label>
+            <label class="opt opt-img"><input type="radio" name="dmodel" value="brioTop"><img src="/img/dispenser-top.webp" width="54" height="114" alt=""><span><span class="opt-t">Top-load</span><span class="opt-s">Jug sits on top</span><span class="opt-p"><span data-price="dispensers.brioTop.buy">$300</span> or <span data-price="dispensers.brioTop.rent">$15</span>/mo</span></span></label>
+          </div>
+          <div class="opt-grid two" role="radiogroup" aria-label="Buy or rent" id="dmodeOpts">
+            <label class="opt"><input type="radio" name="dmode" value="rent"><span class="opt-t">Rent monthly</span><span class="opt-s">Delivery and setup included</span></label>
+            <label class="opt"><input type="radio" name="dmode" value="buy"><span class="opt-t">Buy</span><span class="opt-s">One payment, it's yours</span></label>
+          </div>
+          <button type="button" class="co-link" id="toWater">Back to ordering water</button>
         </div>
+      </section>
 
-        <div id="plansbox">
-          <fieldset class="pseg" id="plans"><legend class="flabel">How often?</legend>
-            <div class="pgrid">
-              <label class="pill"><input type="radio" name="plan" value="biweekly" checked><b>Every 2 weeks</b></label>
-              <label class="pill"><input type="radio" name="plan" value="weekly"><b>Every week</b></label>
-              <label class="pill"><input type="radio" name="plan" value="every4"><b>Every 4 weeks</b></label>
-              <label class="pill"><input type="radio" name="plan" value="once"><b>Just once</b></label>
-            </div>
-          </fieldset>
-          <p class="hint" id="planline" aria-live="polite"></p>
+      <!-- ADDRESS -->
+      <section class="co-card" id="secAddr" aria-labelledby="hAddr">
+        <div class="co-card-h"><h2 id="hAddr">Delivery address</h2></div>
+        <div class="co-field addr"><label class="co-label" for="street">Street address</label><input class="input" id="street" autocomplete="address-line1" placeholder="Start typing, then pick your address" aria-autocomplete="list" aria-controls="sugg"><div class="sugg" id="sugg" role="listbox" hidden></div></div>
+        <div class="co-row three">
+          <div class="co-field"><label class="co-label" for="apt">Apt or unit</label><input class="input" id="apt" autocomplete="address-line2" placeholder="Optional"></div>
+          <div class="co-field"><label class="co-label" for="city">City</label><input class="input" id="city" autocomplete="address-level2" value="Elk Grove"></div>
+          <div class="co-field"><label class="co-label" for="zip">ZIP</label><input class="input" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
         </div>
-        <p class="hint" id="planhint" hidden>Hydrogen water is sold as one-time orders only.</p>
+        <p class="feeline" id="feeline" aria-live="polite"></p>
+      </section>
 
-        <details class="addons" id="addons"><summary>Add drinks to this order</summary><div class="addon-list" id="addonlist"></div></details>
-      </div>
+      <!-- WHEN -->
+      <section class="co-card" id="secWhen" aria-labelledby="hWhen">
+        <div class="co-card-h"><h2 id="hWhen">Delivery day</h2></div>
+        <div class="days" id="days" role="radiogroup" aria-label="Delivery day"></div>
+        <div class="opt-grid three" id="wins" role="radiogroup" aria-label="Time window"></div>
+        <div class="co-field"><label class="co-label" for="notes">Where should we leave it?</label><input class="input" id="notes" maxlength="200" placeholder="Front porch, side gate, office suite 4 (optional)"></div>
+      </section>
 
-      <div data-pane="dispenser" hidden>
-        <fieldset class="choices disp-choices" id="dmodel"><legend class="flabel">Dispenser</legend>
-          <label class="choice img"><input type="radio" name="dmodel" value="brioBottom" checked><img src="/img/dispenser-bottom.webp" width="60" height="126" alt=""><span><b>Bottom-load</b><small>The jug loads into a cabinet at the bottom, so you lift it less. Buy <span data-price="dispensers.brioBottom.buy">$339</span> or rent <span data-price="dispensers.brioBottom.rent">$25</span>/mo</small></span></label>
-          <label class="choice img"><input type="radio" name="dmodel" value="brioTop"><img src="/img/dispenser-top.webp" width="60" height="126" alt=""><span><b>Top-load</b><small>The classic: the jug sits upside down on top. Buy <span data-price="dispensers.brioTop.buy">$300</span> or rent <span data-price="dispensers.brioTop.rent">$15</span>/mo</small></span></label>
-        </fieldset>
-        <div class="field"><span class="flabel" id="dml">Buy or rent?</span>
-          <div class="seg" role="group" aria-labelledby="dml"><button type="button" data-dmode="buy" aria-pressed="true">Buy<small>one payment</small></button><button type="button" data-dmode="rent" aria-pressed="false">Rent<small>monthly, cancel any time</small></button></div>
+      <!-- YOU -->
+      <section class="co-card" id="secYou" aria-labelledby="hYou">
+        <div class="co-card-h"><h2 id="hYou">Your details</h2></div>
+        <div class="co-row two">
+          <div class="co-field"><label class="co-label" for="name">Full name</label><input class="input" id="name" autocomplete="name"></div>
+          <div class="co-field"><label class="co-label" for="phone">Mobile phone</label><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="(916) 555-0123"></div>
         </div>
-        <p class="hint">Delivery and setup included with a rental. Purchases pay the normal delivery fee. You'll still need water: add it as a separate order after this one.</p>
-      </div>
+        <div class="co-field"><label class="co-label" for="email">Email for your receipt</label><input class="input" id="email" type="email" autocomplete="email"></div>
+      </section>
 
-      <p class="s1price" id="s1price" aria-live="polite"></p>
-      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go">Continue</button></div>
-    </section>
-
-    <!-- SCREEN 2 -->
-    <section class="oscreen" id="s2" data-step="2" aria-labelledby="s2h" hidden>
-      <button type="button" class="tlink back" data-back>Back</button>
-      <h2 id="s2h" tabindex="-1">Where should we deliver?</h2>
-      <div class="field addr"><label for="street">Street address</label><input class="input" id="street" autocomplete="address-line1" placeholder="Start typing your address" aria-autocomplete="list" aria-controls="sugg"><div class="sugg" id="sugg" role="listbox" hidden></div></div>
-      <div class="frow two-s">
-        <div class="field"><label for="apt">Apt or unit <span class="muted">(optional)</span></label><input class="input" id="apt" autocomplete="address-line2"></div>
-        <div class="field"><label for="zip">ZIP</label><input class="input" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
-      </div>
-      <div class="cityline"><span id="citytxt">Elk Grove, CA</span> <button type="button" class="tlink" id="citychg" aria-expanded="false" aria-controls="cityfield">Change city</button></div>
-      <div class="field" id="cityfield" hidden><label for="city">City</label><input class="input" id="city" autocomplete="address-level2" value="Elk Grove"></div>
-      <div class="feeline" id="feeline" aria-live="polite"></div>
-      <div class="oerr" id="err2" role="alert" hidden></div>
-      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go">Continue</button></div>
-    </section>
-
-    <!-- SCREEN 3 -->
-    <section class="oscreen" id="s3" data-step="3" aria-labelledby="s3h" hidden>
-      <button type="button" class="tlink back" data-back>Back</button>
-      <h2 id="s3h" tabindex="-1">When should we come?</h2>
-      <div class="field"><span class="flabel" id="dayl">Delivery day</span><div class="days" id="days" role="group" aria-labelledby="dayl"></div></div>
-      <div class="field"><span class="flabel" id="winl">Time window</span><div class="seg wins" id="wins" role="group" aria-labelledby="winl"></div></div>
-      <div class="field"><label for="notes">Where should we leave it? <span class="muted">(optional)</span></label><input class="input" id="notes" maxlength="200" placeholder="Front porch, side gate, office suite 4"></div>
-      <div class="oerr" id="err3" role="alert" hidden></div>
-      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go">Continue</button></div>
-    </section>
-
-    <!-- SCREEN 4 -->
-    <section class="oscreen" id="s4" data-step="4" aria-labelledby="s4h" hidden>
-      <button type="button" class="tlink back" data-back>Back</button>
-      <h2 id="s4h" tabindex="-1">Your details</h2>
-      <div class="frow two">
-        <div class="field"><label for="name">Full name</label><input class="input" id="name" autocomplete="name"></div>
-        <div class="field"><label for="phone">Mobile phone</label><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="(916) 555-0123"></div>
-      </div>
-      <div class="field"><label for="email">Email for your receipt</label><input class="input" id="email" type="email" autocomplete="email"></div>
-      <details class="promo" id="promobox"><summary>Have a promo code?</summary><div class="zipline"><input class="input" id="promo" autocapitalize="characters" placeholder="Code" aria-label="Promo code"><button type="button" class="btn btn-ghost" id="promobtn">Apply</button></div><div class="zipmsg" id="promomsg" aria-live="polite"></div></details>
-      <p class="bnote" id="bottlenote">Bottles are included with no deposit: leave empties out and we swap them, and any not returned within <span data-price="bottles.lostAfterDays">$30</span> days are billed at <span data-price="bottles.lostFee.5">$12.99</span> (5-gallon) or <span data-price="bottles.lostFee.3">$9.99</span> (3-gallon).</p>
-      <div id="paywrap">
-        <span class="flabel">Payment</span>
-        <div id="payel" class="payel"><div class="muted">Loading secure payment</div></div>
-        <p class="paynote" id="paynote" hidden>You'll enter your card on Stripe's secure page.</p>
-      </div>
-      <div class="form-bad" id="payerr" role="alert" hidden></div>
-      <div class="onav"><button type="button" class="btn btn-primary btn-lg js-go" id="paybtn">Pay</button></div>
-      <p class="fine">Card details go straight to Stripe and never touch our servers. By ordering you agree to our <a href="/terms">terms</a>.</p>
-    </section>
-  </div>
-
-  <aside class="osum" aria-label="Order summary">
-    <div class="osum-in">
-      <div id="osumbody" class="osum-body">
-        <h2 class="osum-h">Your order</h2>
-        <div id="sumlines" class="totals"></div>
-        <p class="osum-facts">Delivery Mon to Sat, 8 AM to 6 PM. Questions? <a href="tel:+19167533866">(916) 753-3866</a></p>
-      </div>
-      <div class="osum-bar">
-        <button type="button" class="osum-toggle" id="sumtoggle" aria-expanded="false" aria-controls="osumbody"><span class="osum-t1" id="sumtop">$0.00</span><span class="osum-t2" id="sumsub"></span><span class="osum-t3">Details</span></button>
-        <button type="button" class="btn btn-primary js-go js-go-bar">Continue</button>
-      </div>
+      <!-- PAY -->
+      <section class="co-card" id="secPay" aria-labelledby="hPay">
+        <div class="co-card-h"><h2 id="hPay">Payment</h2><button type="button" class="co-link" id="promoToggle">Have a promo code?</button></div>
+        <div class="co-promo" id="promoBox" hidden><input class="input" id="promo" autocapitalize="characters" placeholder="Promo code"><button type="button" class="btn btn-ghost" id="promobtn">Apply</button><p class="co-hint" id="promomsg"></p></div>
+        <div id="payel" class="payel"><p class="co-hint">Loading secure payment</p></div>
+        <p class="co-hint" id="bottleRule">No bottle deposit. Your first order includes the bottles, and we swap your empties each delivery.</p>
+        <div class="form-bad" id="payerr" role="alert" hidden></div>
+        <button type="button" class="btn btn-primary btn-lg co-pay" id="paybtn">Pay</button>
+        <p class="co-fine">Payments are handled by Stripe. We never see your full card number. By ordering you agree to our <a href="/terms">terms</a>.</p>
+      </section>
     </div>
-  </aside>
+
+    <aside class="co-side" aria-label="Order summary">
+      <div class="co-sum">
+        <button type="button" class="co-sum-toggle" aria-expanded="false" aria-controls="sumBody"><span>Order summary</span><b id="sumtop" class="num">$0.00</b></button>
+        <div class="co-sum-body" id="sumBody">
+          <h2 class="co-sum-h">Summary</h2>
+          <div id="sumlines" class="totals"></div>
+          <p class="co-sum-note" id="sumnote"></p>
+        </div>
+      </div>
+      <ul class="co-assure"><li>No deposit, no contract</li><li>Mon to Sat, 8 AM to 6 PM</li><li>Questions? <a href="tel:+19167533866">(916) 753-3866</a></li></ul>
+    </aside>
+  </div>
 </div>
 
-<section class="odone" id="done" hidden aria-live="polite">
+<section class="co-done" id="done" hidden aria-live="polite">
   <div class="wrap">
-    <div class="card done-card">
-      <h2 tabindex="-1" id="doneh">Order placed</h2>
+    <div class="co-done-card">
+      <h1>You're all set.</h1>
       <p class="lead" id="donetext"></p>
       <div id="donelines" class="totals"></div>
-      <p>A receipt is on its way to your email from Stripe. Need to change something? Call or text <a href="tel:+19167533866">(916) 753-3866</a>.</p>
-      <div class="upsell" id="upsellbox">
-        <h3 id="upsellh">Make it automatic</h3>
-        <p id="upsellp">Same day and window every 2 weeks. Change or cancel online any time.</p>
-        <a class="btn btn-primary" href="/order?plan=biweekly" id="upsell">Set up every 2 weeks</a>
-      </div>
-      <a class="btn btn-ghost" href="/">Back to home</a>
+      <p>Your receipt is on its way by email. To change anything, call or text <a href="tel:+19167533866">(916) 753-3866</a>.</p>
+      <div class="cta-btns"><a class="btn btn-primary" href="/order?plan=biweekly" id="upsell">Make it automatic, every 2 weeks</a><a class="btn btn-ghost" href="/">Back to home</a></div>
     </div>
   </div>
 </section>
@@ -196,7 +165,7 @@
     <div class="ftr-grid">
       <div>
         <a class="brand" href="/"><b>Waterboy</b></a>
-        <p>5-gallon water delivered in Elk Grove and nearby south Sacramento. Owned and run by Tallen Cornejo.</p>
+        <p>5-gallon water delivered in Elk Grove and nearby south Sacramento. Locally owned by Tallen Cornejo.</p>
       </div>
       <div><h3>Order</h3><ul><li><a href="/order">Order water</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/dispensers">Dispensers</a></li><li><a href="/my-orders">My orders and plan</a></li></ul></div>
       <div><h3>Water</h3><ul><li><a href="/reverse-osmosis-water">RO water</a></li><li><a href="/alkaline-water">Alkaline water</a></li><li><a href="/hydrogen-water">Hydrogen water</a></li><li><a href="/water-test">Free water test</a></li><li><a href="/softener-quote">Softener quote</a></li></ul></div>

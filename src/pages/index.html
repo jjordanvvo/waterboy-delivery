@@ -4,7 +4,7 @@
   <div class="wrap h-grid">
     <div class="h-copy">
       <h1 id="h1"><span>Clean water,</span><br><em><span>on a schedule.</span></em></h1>
-      <p class="lead">5-gallon RO and alkaline water, delivered to your door in Elk Grove every week, two weeks or four. {{$water.ro5.price}} a bottle, and your first delivery is free.</p>
+      <p class="lead">Elk Grove tap water carries chlorine and the byproducts it leaves behind. Ours runs through carbon and reverse osmosis first. Then we bring it to your door, every week, two weeks or four.</p>
       <ul class="h-proof"><li>Locally owned</li><li>Mon to Sat, 8 to 6</li><li>No deposit, no contract</li></ul>
     </div>
 
@@ -19,27 +19,54 @@
       <form class="h-panel" id="heroOrder" aria-label="Start your delivery">
         <fieldset class="hp-row"><legend class="sr">Water</legend>
           <div class="seg hp-water">
-            <button type="button" data-hw="ro" aria-pressed="true">RO water<small>{{$water.ro5.price}} / bottle</small></button>
-            <button type="button" data-hw="alkaline" aria-pressed="false">Alkaline<small>{{$water.alk5.price}} / bottle</small></button>
+            <button type="button" data-hw="ro" aria-pressed="true">RO<small>{{$water.ro5.price}}</small></button>
+            <button type="button" data-hw="alkaline" aria-pressed="false">Alkaline<small>{{$water.alk5.price}}</small></button>
+            <button type="button" data-hw="hydrogen" aria-pressed="false">Hydrogen<small>{{$water.hyd1.price}}/gal</small></button>
           </div>
         </fieldset>
         <div class="hp-row hp-split">
           <span class="flabel" id="hpqty">5-gallon bottles</span>
-          <div class="stepper" aria-labelledby="hpqty"><button type="button" data-hq="-1" aria-label="One fewer bottle">{{i:minus}}</button><output id="hpQty" aria-live="polite">2</output><button type="button" data-hq="1" aria-label="One more bottle">{{i:plus}}</button></div>
+          <div class="stepper" aria-labelledby="hpqty"><button type="button" data-hq="-1" aria-label="One fewer bottle">{{i:minus}}</button><output id="hpQty" aria-live="polite">3</output><button type="button" data-hq="1" aria-label="One more bottle">{{i:plus}}</button></div>
         </div>
         <fieldset class="hp-row"><legend class="flabel">How often</legend>
           <div class="hp-plans">
-            <button type="button" data-hp="biweekly" aria-pressed="true">Every 2 weeks</button>
+            <button type="button" data-hp="biweekly" aria-pressed="true" class="is-rec"><span class="hp-badge">Recommended</span>Every 2 weeks</button>
             <button type="button" data-hp="weekly" aria-pressed="false">Every week</button>
             <button type="button" data-hp="every4" aria-pressed="false">Every 4 weeks</button>
-            <button type="button" data-hp="once" aria-pressed="false">Just once</button>
+            <button type="button" data-hp="once" aria-pressed="false">One time</button>
           </div>
         </fieldset>
-        <div class="hp-total" aria-live="polite"><span id="hpLine">2 bottles, every 2 weeks</span><b id="hpPrice">$17.98</b></div>
+        <div class="hp-total" aria-live="polite"><span id="hpLine">3 bottles, every 2 weeks, per delivery</span><b id="hpPrice">$26.97</b></div>
         <p class="hp-note" id="hpNote">Plus delivery from {{$delivery.tiers.0.1}}. Your first delivery is free.</p>
-        <a class="btn btn-primary btn-lg btn-block" id="hpGo" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly">Start delivery</a>
+        <a class="btn btn-primary btn-lg btn-block" id="hpGo" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly">Start delivery</a>
       </form>
     </div>
+  </div>
+</section>
+
+<section class="h-tap" id="tap" aria-labelledby="taph">
+  <div class="wrap h-tap-grid">
+    <div class="h-tap-copy">
+      <h2 id="taph">What's in Elk Grove tap water?</h2>
+      <p class="lead">Chlorine, for a start. The county adds it to keep water safe in the pipes. When it reacts in the water, it forms disinfection byproducts. Those are in your glass too.</p>
+      <p>Everything on this list is under the legal limit. It's still there. Our water goes through carbon filters, which take out the chlorine taste, and a reverse osmosis membrane that holds back most of what's dissolved.</p>
+      <div class="cta-btns"><a class="btn btn-primary" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly">Switch to filtered water</a><a class="btn btn-ghost" href="/water-test">Test your tap for free</a></div>
+    </div>
+    <figure class="report">
+      <figcaption><b>From the county's 2025 water report</b><span>Sacramento County Water Agency, Central &amp; South area, which includes Laguna and Vineyard</span></figcaption>
+      <table>
+        <thead><tr><th>In the water</th><th>Level</th><th>Why it's there</th></tr></thead>
+        <tbody>
+          <tr><td>Chlorine</td><td class="num"><mark>1.28 ppm avg</mark></td><td>Added to disinfect</td></tr>
+          <tr><td>Trihalomethanes (TTHMs)</td><td class="num"><mark>50 ppb avg</mark></td><td>Form when chlorine reacts</td></tr>
+          <tr><td>Haloacetic acids (HAA5)</td><td class="num"><mark>28.3 ppb avg</mark></td><td>Form when chlorine reacts</td></tr>
+          <tr><td>Total dissolved solids</td><td class="num">91 to 390 ppm</td><td>Minerals and salts</td></tr>
+          <tr><td>Hardness</td><td class="num">9 to 160 ppm</td><td>Calcium and magnesium</td></tr>
+          <tr><td>Sodium</td><td class="num">6.7 to 170 ppm</td><td>Naturally occurring</td></tr>
+        </tbody>
+      </table>
+      <p class="report-src">All within legal limits. Numbers vary by neighborhood. <a href="https://waterresources.saccounty.gov/us/en/water-agency/consumer-confidence-report/scwa-2025-water-quality-report---central---south-service-area--c.html" rel="noopener">Read the full report</a></p>
+    </figure>
   </div>
 </section>
 
@@ -93,9 +120,9 @@
       <p>Change or cancel online, or call or text us to move your day.</p>
     </div>
     <div class="plan-cards">
-      <a class="plan-card" href="/order?sku=ro5&amp;qty=2&amp;plan=weekly"><b>Every week</b><span>Two jugs last you a week or less</span></a>
-      <a class="plan-card is-main" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly"><b>Every 2 weeks</b><span>Two jugs last you about two weeks</span></a>
-      <a class="plan-card" href="/order?sku=ro5&amp;qty=2&amp;plan=every4"><b>Every 4 weeks</b><span>Two jugs last you about a month</span></a>
+      <a class="plan-card" href="/order?sku=ro5&amp;qty=3&amp;plan=weekly"><b>Every week</b><span>Two jugs last you a week or less</span></a>
+      <a class="plan-card is-main" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly"><b>Every 2 weeks</b><span>Two jugs last you about two weeks</span></a>
+      <a class="plan-card" href="/order?sku=ro5&amp;qty=3&amp;plan=every4"><b>Every 4 weeks</b><span>Two jugs last you about a month</span></a>
     </div>
   </div>
 </section>
@@ -167,9 +194,9 @@
 
 <section class="h-final">
   <div class="wrap h-final-in">
-    <h2>Your first delivery is on us.</h2>
-    <div class="cta-btns"><a class="btn btn-white btn-lg" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly">Start delivery</a><a class="btn btn-line-white btn-lg" href="tel:{{store.phoneHref}}">Call {{store.phone}}</a></div>
+    <h2>Your first delivery is <em>on us.</em></h2>
+    <div class="cta-btns"><a class="btn btn-white btn-lg" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly">Start delivery</a><a class="btn btn-line-white btn-lg" href="tel:{{store.phoneHref}}">Call {{store.phone}}</a></div>
   </div>
 </section>
 
-<div class="h-sticky" id="hSticky" aria-hidden="true"><span id="hsText">2 × 5-gal RO, every 2 weeks</span><a class="btn btn-primary" id="hsGo" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly" tabindex="-1">Start delivery</a></div>
+<div class="h-sticky" id="hSticky" aria-hidden="true"><span id="hsText">3 × 5-gal RO, every 2 weeks</span><a class="btn btn-primary" id="hsGo" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly" tabindex="-1">Start delivery</a></div>

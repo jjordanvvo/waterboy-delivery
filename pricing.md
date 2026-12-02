@@ -1,6 +1,6 @@
 # Waterboy prices (Elk Grove, CA)
 
-Updated 2026-12-01. Source of truth: https://www.elkgrovewaterboy.com/pricing
+Updated 2026-12-02. Source of truth: https://www.elkgrovewaterboy.com/pricing
 
 ## Water
 - 5-gallon RO water: $8.99 per bottle

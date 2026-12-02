@@ -75,8 +75,8 @@
 @media(max-width:859px){.zz{padding-left:48px}.zz-node{left:-41px}.zz-card{max-width:none}}
 
 /* ---------- delivery route with the van ---------- */
-.h-route{position:relative;height:300vh;background:linear-gradient(var(--sky-50),#fff)}
-.route-pin{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center;overflow:hidden}
+.h-route{position:relative;background:linear-gradient(var(--sky-50),#fff);padding-block:clamp(64px,8vw,112px)}
+.route-pin{position:relative}
 .route-pin .wrap{width:100%}
 .road{position:relative;height:clamp(150px,20vw,230px);margin:clamp(20px,4vw,48px) 0 clamp(24px,4vw,40px)}
 .road-line{position:absolute;left:0;right:0;bottom:14px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 36px)}
@@ -92,8 +92,8 @@
 .route-steps li.on{opacity:1;border-color:var(--blue)}
 .route-steps h3{font-size:clamp(20px,2vw,26px);margin-bottom:6px}
 .route-steps p{margin:0;color:var(--ink-2);font-size:16px}
-@media(max-width:760px){.h-route{height:260vh}.route-steps{grid-template-columns:1fr 1fr;gap:14px}.route-steps p{font-size:14.5px}}
-@media(prefers-reduced-motion:reduce){.h-route{height:auto}.route-pin{position:relative;height:auto;padding-block:64px;top:0}.route-steps li{opacity:1}.truck img{animation:none}}
+@media(max-width:760px){.route-steps{grid-template-columns:1fr 1fr;gap:14px}.route-steps p{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.route-steps li{opacity:1}.truck img{animation:none}}
 
 /* ---------- plans ---------- */
 .h-plans{background:var(--navy);color:#fff;padding-block:clamp(64px,8vw,112px)}
@@ -162,3 +162,43 @@
 .hp-total b{white-space:nowrap}
 .hp-total span{flex:1;min-width:0}
 .hp-total b{font-size:28px;flex:none}
+
+/* ---------- round 3: color, hydrogen, tap water ---------- */
+.hp-water{grid-template-columns:repeat(3,1fr)}
+.hp-water button{min-height:54px;font-size:14.5px}
+.hp-plans button{position:relative}
+.hp-plans button:disabled{opacity:.38;cursor:not-allowed}
+.hp-plans button.is-rec{border-color:var(--accent)}
+.hp-plans button.is-rec[aria-pressed=true]{border-color:var(--blue)}
+.hp-badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;line-height:1.35}
+.h-proof li:first-child{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.h-tap{background:var(--cream);padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--cream-2)}
+.h-tap-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:960px){.h-tap-grid{grid-template-columns:1fr 1.05fr;gap:64px}}
+.h-tap h2{max-width:13ch}
+.h-tap .lead{margin-top:18px}
+.h-tap .cta-btns{margin-top:22px}
+.report{margin:0;background:#fff;border:1px solid var(--cream-2);border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(60,40,0,.06);transform:rotate(-.6deg)}
+.report figcaption{display:grid;gap:2px;margin-bottom:12px}
+.report figcaption b{font:400 24px/1.15 var(--display);color:var(--navy)}
+.report figcaption span{font-size:13.5px;color:var(--ink-2)}
+.report table{width:100%;border-collapse:collapse;font-size:15px}
+.report th{text-align:left;font-size:12.5px;color:var(--ink-2);font-weight:700;padding:8px 6px;border-bottom:2px solid var(--navy)}
+.report td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.report td:first-child{font-weight:700;color:var(--navy)}
+.report td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.report td:last-child{color:var(--ink-2)}
+.report mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--accent) 55%,transparent) 52%);color:inherit;padding:0 2px}
+.report-src{margin:12px 0 0;font-size:13.5px;color:var(--ink-2)}
+@media(max-width:600px){.report{transform:none;padding:16px}.report th:last-child,.report td:last-child{display:none}}
+
+.h-local{background:#fff}
+.h-services{background:var(--cream)}
+.h-services .svc{border-color:var(--cream-2)}
+.h-faq{background:var(--cream)}
+.h-why .zz-item.wet .zz-node{background:var(--blue-600);border-color:var(--blue-600);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.plan-card.is-main{position:relative}
+.plan-card.is-main::before{content:"Recommended";position:absolute;top:-10px;left:20px;background:var(--accent);color:var(--accent-ink);font:800 11px/1.3 var(--text);padding:3px 9px;border-radius:999px}
+.h-final{background:var(--navy)}
+.h-final h2 em{color:var(--accent);font-style:italic}
