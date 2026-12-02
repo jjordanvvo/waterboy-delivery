@@ -39,22 +39,13 @@
     paintHero();
   }
   /* photo drifts up slightly as you scroll past (no pinning) */
-  var photo = $('.hx-photo img'), vid = $('.hx-vid');
+  var photo = $('.hx-photo img'), vid = $('.hx-light');
   function onPhoto() {
     if (!photo || reduce) return;
     var r = $('.hx-photo').getBoundingClientRect();
     if (r.bottom < 0) return;
     var t = 'scale(' + (1 + Math.min(0.05, Math.max(0, -r.top) / 6000)).toFixed(4) + ')';
     photo.style.transform = t; if (vid) vid.style.transform = t;
-  }
-  /* hero film: leaf shadows drifting over the still. Skipped for reduced motion and data saver; paused off screen */
-  if (vid && !reduce && !(navigator.connection && navigator.connection.saveData)) {
-    vid.src = window.matchMedia('(max-width:700px)').matches ? '/img/hero-loop-m.mp4' : '/img/hero-loop.mp4';
-    vid.addEventListener('playing', function () { vid.classList.add('on'); });
-    var tryPlay = function () { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) tryPlay(); else vid.pause(); }); }).observe(vid);
-    } else tryPlay();
   }
 
   /* ---------------- sticky order pill ---------------- */
@@ -70,7 +61,7 @@
   }
 
   /* ---------------- zig-zag water path ---------------- */
-  var rider = $('#zzRider'), zz = $('#zz'), svg = $('#zzSvg'), base = $('#zzBase'), wet = $('#zzWater'), items = $$('.zz-item'), len = 0, nodeAt = [];
+  var zz = $('#zz'), svg = $('#zzSvg'), base = $('#zzBase'), wet = $('#zzWater'), items = $$('.zz-item'), len = 0, nodeAt = [];
   function buildPath() {
     if (!zz) return;
     var r = zz.getBoundingClientRect(), pts = items.map(function (it) {
@@ -82,7 +73,7 @@
     d += ' L' + pts[0][0] + ' ' + pts[0][1];
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2;
-      var sway = narrow ? 0 : (i % 2 ? 1 : -1) * Math.min(84, r.width * .08);  // stays in the gap between cards so the rider never crosses one
+      var sway = narrow ? (i % 2 ? 18 : -18) : (i % 2 ? 1 : -1) * Math.min(260, r.width * .22);
       d += ' C' + (a[0] + sway) + ' ' + my + ' ' + (b[0] + sway) + ' ' + my + ' ' + b[0] + ' ' + b[1];
     }
     svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
@@ -103,17 +94,6 @@
     var p = reduce ? 1 : clamp((vh * .78 - r.top) / (r.height), 0, 1);
     wet.style.strokeDashoffset = len * (1 - p);
     items.forEach(function (it, i) { it.classList.toggle('wet', p >= nodeAt[i] - .01); });
-    /* the rider sits on the front of the water: van, then the free gift, then a jug */
-    if (rider) {
-      var k = -1;
-      for (var i = 0; i < nodeAt.length - 1; i++) if (p > nodeAt[i] + .015 && p < nodeAt[i + 1] - .015) k = i;
-      rider.setAttribute('data-k', k);
-      if (k >= 0) {
-        var at = wet.getPointAtLength(len * p), ahead = wet.getPointAtLength(Math.min(len, len * p + 4));
-        rider.style.transform = 'translate(' + at.x.toFixed(1) + 'px,' + at.y.toFixed(1) + 'px)';
-        rider.classList.toggle('flip', ahead.x < at.x - .2);
-      }
-    }
   }
 
   /* ---------------- delivery route ---------------- */
