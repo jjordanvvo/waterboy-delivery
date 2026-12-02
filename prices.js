@@ -71,7 +71,7 @@
     delivery: {
       maxMiles: 9,
       tiers: [ [1, 2.99], [2, 3.99], [3, 5.99], [4, 6.99], [5, 7.99], [6, 8.99], [7, 9.99], [8, 10.99], [9, 11.99] ],
-      firstOrderFree: true,         // first one-time order: delivery fee waived
+      firstOrderFree: false,        // one-time orders pay delivery (free delivery is a plan perk)
       firstOrderFreeOnPlans: true,  // first delivery of a new water plan: fee credited once
       maxQty: 20
     },

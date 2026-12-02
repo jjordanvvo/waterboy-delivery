@@ -73,7 +73,7 @@
     var r = WB.estimateForZip(zip);
     if (r.unknown) return { cls: '', text: 'We price delivery from your exact street address at checkout.' };
     if (r.outside) return { cls: 'bad', text: zip + ' is about ' + Math.round(r.miles) + ' miles out, past our 9-mile area. Call ' + WB.store.phone + ' to ask.' };
-    return { cls: 'ok', fee: r.fee, text: 'We deliver to ' + zip + '. Delivery is about ' + WB.money(r.fee) + ', and free on your first order.' };
+    return { cls: 'ok', fee: r.fee, text: 'We deliver to ' + zip + '. Delivery is about ' + WB.money(r.fee) + ', and free on your first plan delivery.' };
   };
   /* ZIP checker: result card + pin on the map. data-zipcheck="fees" also shows the fee (delivery page only). */
   function zipCoords(zip) {
@@ -110,7 +110,7 @@
         if (r.outside) {
           show('bad', zip + ' is about ' + mi + ' miles out', 'That\'s past our 9-mile area. Call or text ' + WB.store.phone + ' and we\'ll see what we can do.', ['Call or text us', 'tel:' + WB.store.phoneHref]);
         } else {
-          show('ok', 'Yes, we deliver to ' + zip, 'About ' + mi + (mi === 1 ? ' mile' : ' miles') + ' from us. ' + (showFees ? 'Delivery is about ' + WB.money(r.fee) + ', and your first one is free.' : 'Your first delivery is free.'), ['Start delivery', '/order?sku=ro5&qty=3&plan=biweekly&zip=' + zip]);
+          show('ok', 'Yes, we deliver to ' + zip, 'About ' + mi + (mi === 1 ? ' mile' : ' miles') + ' from us. ' + (showFees ? 'Delivery is about ' + WB.money(r.fee) + ', free the first time on a plan.' : 'Your first delivery is free when you start a plan.'), ['Start delivery', '/order?sku=ro5&qty=3&plan=biweekly&zip=' + zip]);
         }
         document.dispatchEvent(new CustomEvent('wb:zip', { detail: { zip: zip, lat: c.lat, lng: c.lng, inside: !r.outside } }));
       });

@@ -1,4 +1,4 @@
-<!--{"title":"Order Water Delivery | Waterboy, Elk Grove","desc":"Order RO, alkaline or hydrogen water for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First delivery free, no deposit, no contract.","path":"/order","robots":"index,follow","body":"page-order","head":"<link rel=\"stylesheet\" href=\"/assets/order.css\"><script src=\"https://js.stripe.com/v3/\" async></script>","scripts":["/assets/order.js"]}-->
+<!--{"title":"Order Water Delivery | Waterboy, Elk Grove","desc":"Order RO, alkaline or hydrogen water for delivery in Elk Grove. One time or every 1, 2 or 4 weeks. First plan delivery free, no deposit, no contract.","path":"/order","robots":"index,follow","body":"page-order","head":"<link rel=\"stylesheet\" href=\"/assets/order.css\"><script src=\"https://js.stripe.com/v3/\" async></script>","scripts":["/assets/order.js"]}-->
 <div class="co" id="checkout">
   <div class="wrap co-grid">
     <div class="co-main">
@@ -22,6 +22,7 @@
             <div class="co-field">
               <span class="co-label" id="lSize">Bottle size</span>
               <div class="opt-grid two" role="radiogroup" aria-labelledby="lSize" id="sizeOpts"></div>
+              <button type="button" class="co-link co-more" id="moreSizes" aria-expanded="false" hidden>More size options</button>
             </div>
             <div class="co-field co-qty">
               <span class="co-label" id="lQty">How many</span>
@@ -69,7 +70,7 @@
       <!-- WHEN -->
       <section class="co-card" id="secWhen" aria-labelledby="hWhen">
         <div class="co-card-h"><h2 id="hWhen">Delivery day</h2></div>
-        <div class="days" id="days" role="radiogroup" aria-label="Delivery day"></div>
+        <div class="co-field co-date"><label class="co-label" for="ddate">Type a day, or open the calendar</label><div class="co-date-row"><input class="input" id="ddate" type="text" inputmode="text" autocomplete="off" placeholder="Tomorrow, Tuesday or 12/8" aria-describedby="dateHint"><button type="button" class="btn btn-ghost btn-sm" id="dateCal">Calendar</button><input type="date" id="ddatePick" class="date-pick" tabindex="-1" aria-hidden="true"></div><p class="co-hint" id="dateHint" aria-live="polite"></p></div>
         <div class="opt-grid three" id="wins" role="radiogroup" aria-label="Time window"></div>
         <div class="co-field"><label class="co-label" for="notes">Where should we leave it?</label><input class="input" id="notes" maxlength="200" placeholder="Front porch, side gate, office suite 4 (optional)"></div>
       </section>

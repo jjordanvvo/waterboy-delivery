@@ -16,9 +16,13 @@ t('one-time ro5 x2 near store: fee 2.99, total 20.97', () => {
   assert.ok(q.ok); assert.strictEqual(q.subtotal, 17.98); assert.strictEqual(q.fee, 2.99);
   assert.strictEqual(q.feeWaived, false); assert.strictEqual(q.total, 20.97); assert.strictEqual(q.recurring, false);
 });
-t('first order: fee waived', () => {
+t('first order one-time: fee NOT waived (free delivery is for plans only)', () => {
   const q = WB.quote({ kind: 'water', sku: 'ro5', qty: 2, plan: 'once' }, { miles: 0.5, firstOrder: true });
-  assert.ok(q.feeWaived); assert.strictEqual(q.total, 17.98);
+  assert.strictEqual(q.feeWaived, false); assert.strictEqual(q.total, 20.97); assert.ok(!q.firstCredit);
+});
+t('first order on a plan: first delivery fee credited once', () => {
+  const q = WB.quote({ kind: 'water', sku: 'ro5', qty: 2, plan: 'biweekly' }, { miles: 0.5, firstOrder: true });
+  assert.strictEqual(q.firstCredit, 2.99); assert.strictEqual(q.firstTotal, 17.98); assert.strictEqual(q.total, 20.97);
 });
 t('outside (12 mi) rejected', () => {
   const q = WB.quote({ kind: 'water', sku: 'ro5', qty: 1 }, { miles: 12 });

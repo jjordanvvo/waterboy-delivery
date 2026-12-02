@@ -316,3 +316,20 @@ body{letter-spacing:-.005em}
   .nav a{border-radius:999px;padding:8px 16px;font-weight:500;font-size:15.5px}
   .nav a:hover,.nav a[aria-current=page]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,35,80,.1)}
 }
+
+/* article */
+.post-head{padding:clamp(40px,6vw,88px) 0 clamp(24px,3vw,40px);background:#FBFAF7}
+.post-wrap{max-width:780px}
+.post-head h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.05em;margin-top:14px;max-width:none;text-wrap:balance}
+.post-head .lead{margin-top:18px;font-size:clamp(17px,1.4vw,20px)}
+.post-meta{margin:16px 0 0;font-size:14px;color:var(--ink-2)}
+.post-body{padding-bottom:clamp(56px,7vw,96px)}
+.post-body h2{font-size:clamp(26px,2.6vw,34px);margin:44px 0 12px}
+.post-body p{font-size:17px;line-height:1.65;color:var(--ink);margin:0 0 14px}
+.post-table{margin:8px 0 4px}
+.post-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.post-note{font-size:14.5px!important;color:var(--ink-2)!important}
+.post-ctas{margin-top:18px}
+.post-src{padding-left:18px;font-size:15px;line-height:1.6}
+.post-src li{margin-bottom:6px}
+@media(max-width:400px){.ocard-row{flex-wrap:wrap}.ocard-row .seg{flex:1 1 100%!important}.ocard-row .stepper{margin-left:auto}}

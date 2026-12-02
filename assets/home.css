@@ -78,11 +78,38 @@
 .c-blue{color:var(--blue-600)}
 .c-sand{color:#B08A4E}
 
-/* ---------- locally owned ---------- */
-.h-local{border-block:1px solid var(--line);background:#fff}
-.h-local-grid{display:grid;gap:22px;padding-block:clamp(48px,6vw,88px);align-items:end}
-.h-local h2{font-size:clamp(32px,3.6vw,48px);max-width:16ch}
-@media(min-width:900px){.h-local-grid{grid-template-columns:1.1fr 1fr;gap:64px}}
+/* ---------- locally owned: photo, headline, Tallen cut out in front ---------- */
+.h-local{background:var(--navy);border:0;padding:0}
+.lx{position:relative;overflow:hidden;isolation:isolate;color:#fff;height:auto;padding-top:50vw}
+.lx-bg,.lx-cut,.lx-shade{position:absolute;left:0;top:0;width:100%;height:50vw}
+.lx-bg,.lx-cut{object-fit:cover;object-position:50% 50%}
+.lx-bg{z-index:0}
+.lx-shade{z-index:1;background:
+  linear-gradient(90deg,rgba(7,20,48,.86) 0%,rgba(7,20,48,.66) 40%,rgba(7,20,48,.26) 70%,rgba(7,20,48,.15) 100%),
+  linear-gradient(0deg,rgba(7,20,48,.7) 0%,transparent 40%)}
+/* text is sized and placed in units of the photo frame (100vw x 50vw), so it lines up with Tallen at every width */
+.lx-text.wrap{position:absolute;z-index:2;left:8vw;top:13.5vw;right:auto;max-width:none;margin:0;padding:0}
+.lx-text h2{color:#fff;font-size:8vw;line-height:.94;letter-spacing:-.055em;max-width:none;text-wrap:nowrap}
+.lx-cut{z-index:3;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));pointer-events:none}
+.lx-foot{position:relative;z-index:4;display:grid;gap:8px;padding-block:24px 40px;background:var(--navy)}
+.lx-foot p{margin:0;max-width:60ch;color:#DCE6F5;font-size:clamp(15.5px,1.15vw,17.5px);line-height:1.5}
+.lx-foot a{color:#fff;font-weight:600}
+@media(min-width:1100px){
+  .lx{padding-top:0;height:50vw}
+  .lx-foot.wrap{position:absolute;left:8vw;top:39vw;max-width:36vw;margin:0;padding:0;background:none}
+}
+@media(max-width:700px){
+  .lx{padding-top:540px}
+  .lx-bg,.lx-cut,.lx-shade{height:540px}
+  .lx-bg,.lx-cut{object-position:88% 20%}
+  .lx-shade{background:linear-gradient(180deg,rgba(7,20,48,.82) 0%,rgba(7,20,48,.3) 42%,rgba(7,20,48,.15) 70%,rgba(7,20,48,.75) 100%)}
+  .lx-text.wrap{left:20px;top:30px}
+  .lx-text h2{font-size:33px;text-wrap:wrap;max-width:7.6em}
+  .lx-foot{padding-block:22px 34px}
+  .lx-foot p{font-size:15.5px}
+}
+.tap-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tap-more{flex:none;margin-bottom:6px}
 
 /* ---------- zig-zag water path ---------- */
 .h-why{padding-block:clamp(64px,8vw,120px)}
@@ -213,7 +240,7 @@
 .report-src{margin:12px 0 0;font-size:13.5px;color:var(--ink-2)}
 @media(max-width:600px){.report{transform:none;padding:16px}.report th:last-child,.report td:last-child{display:none}}
 
-.h-local{background:#fff}
+
 .h-services{background:var(--cream)}
 .h-services .svc{border-color:var(--cream-2)}
 .h-faq{background:var(--cream)}
@@ -226,3 +253,4 @@
 .gmap.failed{display:none}
 .plan-card b{white-space:nowrap;font-size:24px;letter-spacing:-.025em}
 .h-plans h2{margin-bottom:18px}
+@media(min-width:600px){.tap-head{flex-wrap:nowrap;justify-content:flex-start;gap:18px}.tap-head h2{flex:0 1 auto}}

@@ -111,3 +111,18 @@
 }
 .opt-img>span{min-width:0}
 @container (max-width:420px){.opt-grid.two:has(.opt-img){grid-template-columns:minmax(0,1fr)}}
+
+/* sizes: 5 gallon first, the rest behind a link */
+.opt-grid.two.one{grid-template-columns:minmax(0,1fr)}
+.co-more{justify-self:start;margin-top:8px;font-size:14.5px;padding:4px 0}
+/* typed delivery date */
+.co-date{max-width:440px}
+.co-date .input{font-variant-numeric:tabular-nums}
+.co-date .co-hint{margin-top:8px}
+.co-date .co-hint.ferr{color:var(--bad);font-weight:600}
+
+.co-date-row{position:relative;display:flex;gap:8px;align-items:stretch}
+.co-date-row .input{flex:1;min-width:0}
+.co-date-row .btn{flex:none;min-height:auto}
+.date-pick{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.opt-grid.two.one{grid-template-columns:minmax(0,320px)}

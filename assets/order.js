@@ -74,8 +74,15 @@
   $$('[data-from]').forEach(function (el) { el.textContent = fromPrice(el.getAttribute('data-from')); });
 
   function paintSizes() {
-    var sizes = WB.waterTypes[st.type].sizes;
-    if (sizes.indexOf(st.size) < 0) st.size = sizes[0];
+    var all = WB.waterTypes[st.type].sizes, hydT = st.type === 'hydrogen';
+    if (all.indexOf(st.size) < 0) st.size = all[0];
+    if (!hydT && st.size !== 5) st.moreSizes = true;
+    var sizes = hydT || st.moreSizes ? all : [5];
+    var mb = $('#moreSizes');
+    mb.hidden = hydT || all.length < 2;
+    mb.textContent = st.moreSizes ? 'Fewer size options' : 'More size options';
+    mb.setAttribute('aria-expanded', String(!!st.moreSizes));
+    $('#sizeOpts').classList.toggle('one', sizes.length === 1);
     $('#sizeOpts').innerHTML = sizes.map(function (z) {
       var w = WB.water[PRE[st.type] + z], hyd = st.type === 'hydrogen';
       var label = hyd ? (z === 1 ? '1 gallon' : '3 gallons') : z + ' gallon';
@@ -109,15 +116,29 @@
     var t = e.target;
     if (t.name === 'wtype') { st.type = t.value; if (st.type === 'hydrogen') { st.plan = 'once'; st.qty = Math.min(st.qty, 6); } else if (st.plan === 'once' && !st.userPickedOnce) st.plan = 'biweekly'; paintWater(); update(); }
     else if (t.name === 'size') { st.size = parseInt(t.value, 10); update(); }
-    else if (t.name === 'plan') { st.plan = t.value; st.userPickedOnce = t.value === 'once'; paintPlans(); update(); }
+    else if (t.name === 'plan') { st.plan = t.value; st.userPickedOnce = t.value === 'once'; paintPlans(); paintDays(); update(); }
     else if (t.name === 'dmodel') { st.model = t.value; update(); }
     else if (t.name === 'dmode') { st.dmode = t.value; update(); }
   });
   document.addEventListener('click', function (e) {
     var t;
     if ((t = e.target.closest('[data-q]'))) { st.qty = Math.max(1, Math.min(WB.delivery.maxQty, st.qty + parseInt(t.getAttribute('data-q'), 10))); $('#qty').textContent = st.qty; update(); }
-    else if ((t = e.target.closest('[data-day]'))) { st.date = t.getAttribute('data-day'); paintDays(); paintWins(); }
     else if ((t = e.target.closest('[data-win]'))) { if (!t.disabled) { st.win = t.getAttribute('data-win'); paintWins(); } }
+  });
+  /* typed delivery day: commit on blur / Enter, live hint while typing */
+  $('#ddate').addEventListener('change', function () { paintDays(true); paintWins(); });
+  $('#ddate').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); paintDays(true); paintWins(); } });
+  $('#ddate').addEventListener('input', function () { paintDays('live'); });
+  $('#dateCal').addEventListener('click', function () {
+    var pk = $('#ddatePick'); pk.min = $('#ddate').min || ''; pk.max = $('#ddate').max || ''; pk.value = st.date || '';
+    try { pk.showPicker(); } catch (err) { pk.focus(); pk.click(); }
+  });
+  $('#ddatePick').addEventListener('change', function () { if (this.value) { $('#ddate').value = this.value; paintDays(true); paintWins(); } });
+  $('#moreSizes').addEventListener('click', function () {
+    st.moreSizes = !st.moreSizes;
+    if (!st.moreSizes) st.size = 5;
+    paintSizes(); update();
+    if (st.moreSizes) { var r = $('#sizeOpts input[value="3"]'); if (r) r.focus(); }
   });
   $('#toDispenser').addEventListener('click', function () { st.kind = 'dispenser'; paintWater(); update(); });
   $('#toWater').addEventListener('click', function () { st.kind = 'water'; paintWater(); update(); });
@@ -224,30 +245,72 @@
     if (f.outside) { el.className = 'feeline bad'; el.textContent = 'That address is about ' + Math.round(st.miles) + ' miles away, past our 9-mile area. Call ' + WB.store.phone + ' and we will see what we can do.'; return; }
     el.className = 'feeline ok';
     el.textContent = isRent() ? 'We deliver there. Delivery and setup come with the rental.'
-      : (st.firstOrder ? 'We deliver there. Delivery is ' + WB.money(f.fee) + ', and your first one is free.' : 'We deliver there. Delivery is ' + WB.money(f.fee) + (recurring() ? ' each time.' : '.'));
+      : (st.firstOrder && recurring() ? 'We deliver there. Delivery is ' + WB.money(f.fee) + ', and your first one is free.' : 'We deliver there. Delivery is ' + WB.money(f.fee) + (recurring() ? ' each time.' : '.'));
   }
 
   /* ---------- day and window ---------- */
-  function openDays() {
-    var now = pt(), out = [];
-    for (var i = 0; out.length < 12 && i < 30; i++) {
-      var d = addDays(now.ymd, i);
-      if (WB.store.days.indexOf(dow(d)) < 0 || (st.cfg.blockedDates || []).indexOf(d) >= 0) continue;
-      if (d === now.ymd) {
-        if (now.hour >= st.cfg.cutoffHour) continue;
-        if (!WB.store.windows.some(function (w) { return w.end > now.hour + 1; })) continue;
-      }
-      out.push(d);
-    }
-    return out;
+  var MAXDAYS = 60;
+  function dayProblem(d) {
+    var now = pt();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return 'Pick a delivery date.';
+    if (d < now.ymd) return 'That date has passed. Pick a day from today on.';
+    if (d > addDays(now.ymd, MAXDAYS)) return 'Pick a date within the next two months.';
+    if (WB.store.days.indexOf(dow(d)) < 0) return 'We deliver Monday to Saturday. Pick another day.';
+    if ((st.cfg.blockedDates || []).indexOf(d) >= 0) return 'We\'re closed that day. Pick another one.';
+    if (d === now.ymd && (now.hour >= st.cfg.cutoffHour || !WB.store.windows.some(function (w) { return w.end > now.hour + 1; }))) return 'Today\'s orders are closed. Pick tomorrow or later.';
+    return '';
   }
-  function paintDays() {
-    var days = openDays(), now = pt();
-    if (!st.date || days.indexOf(st.date) < 0) st.date = days[0] || '';
-    $('#days').innerHTML = days.map(function (d) {
-      var top = d === now.ymd ? 'Today' : d === addDays(now.ymd, 1) ? 'Tomorrow' : nice(d).split(',')[0];
-      return '<button type="button" class="day" role="radio" data-day="' + d + '" aria-checked="' + (d === st.date) + '">' + top + '<small>' + (nice(d).split(', ')[1] || '') + '</small></button>';
-    }).join('');
+  var WD = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  function ymdOf(y, m, d) {
+    var dt = new Date(Date.UTC(y, m - 1, d, 12));
+    if (dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return '';
+    return dt.toISOString().slice(0, 10);
+  }
+  function withYear(m, d, y) {
+    var now = pt(), cy = parseInt(now.ymd.slice(0, 4), 10);
+    if (y) { y = parseInt(y, 10); if (y < 100) y += 2000; return ymdOf(y, m, d); }
+    var x = ymdOf(cy, m, d);
+    return x && x < now.ymd ? ymdOf(cy + 1, m, d) : x;
+  }
+  /* "tomorrow", "tue", "next friday", "12/8", "12-8-26", "dec 8", "8 december", "2026-12-08" -> YYYY-MM-DD or '' */
+  function parseDay(raw) {
+    var s = String(raw || '').toLowerCase().replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/[,]/g, ' ').replace(/\s+/g, ' ').trim();
+    var now = pt(), m;
+    if (!s) return '';
+    if (s === 'today') return now.ymd;
+    if (/^(tomorrow|tmrw|tmr|tomorow|tommorow)$/.test(s)) return addDays(now.ymd, 1);
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return ymdOf(+m[1], +m[2], +m[3]);
+    if ((m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/))) return withYear(+m[1], +m[2], m[3]);
+    if ((m = s.match(/^(next |this )?([a-z]{3,9})$/))) {
+      var i = WD.indexOf(m[2].slice(0, 3));
+      if (i >= 0) { for (var k = 1; k <= 7; k++) { var x = addDays(now.ymd, k); if (dow(x) === i) return m[1] === 'next ' ? addDays(x, 7) : x; } }
+    }
+    if ((m = s.match(/^(?:[a-z]+ )?([a-z]{3,9})\.? (\d{1,2})(?: (\d{2,4}))?$/)) && MON.indexOf(m[1].slice(0, 3)) >= 0) return withYear(MON.indexOf(m[1].slice(0, 3)) + 1, +m[2], m[3]);
+    if ((m = s.match(/^(\d{1,2}) ([a-z]{3,9})(?: (\d{2,4}))?$/)) && MON.indexOf(m[2].slice(0, 3)) >= 0) return withYear(MON.indexOf(m[2].slice(0, 3)) + 1, +m[1], m[3]);
+    return '';
+  }
+  function firstOpenFrom(d) { for (var i = 0; i < MAXDAYS; i++) { var x = addDays(d, i); if (!dayProblem(x)) return x; } return ''; }
+  function paintDays(fromUser) {
+    var now = pt(), tomorrow = addDays(now.ymd, 1), inp = $('#ddate'), hint = $('#dateHint');
+    inp.min = now.ymd; inp.max = addDays(now.ymd, MAXDAYS);
+    function label(d) { return (d === now.ymd ? 'Today, ' : d === tomorrow ? 'Tomorrow, ' : '') + nice(d); }
+    function ok(d) { hint.className = 'co-hint'; hint.textContent = label(d) + (recurring() ? '. Your plan repeats on this weekday.' : '.'); }
+    if (fromUser === 'live') {               // while typing: preview only, never overwrite the field
+      if (!inp.value.trim()) { hint.className = 'co-hint'; hint.textContent = 'Type a day like Tuesday, tomorrow or 12/8.'; return; }
+      var pd = parseDay(inp.value), pp = pd ? dayProblem(pd) : '';
+      if (pd && !pp) { hint.className = 'co-hint'; hint.textContent = label(pd) + '. Press Enter or tab out to set it.'; }
+      else { hint.className = 'co-hint'; hint.textContent = pp || 'Keep typing: a day name, tomorrow, or a date like 12/8.'; }
+      return;
+    }
+    if (fromUser) {
+      var d = parseDay(inp.value), prob = d ? dayProblem(d) : (inp.value.trim() ? 'We couldn\'t read that. Try a day like Tuesday, tomorrow or 12/8.' : 'Pick a delivery day.');
+      if (prob) { st.date = ''; hint.className = 'co-hint ferr'; hint.textContent = prob; return; }
+      st.date = d; inp.value = nice(d); ok(d); return;
+    }
+    if (!st.date || dayProblem(st.date)) st.date = firstOpenFrom(tomorrow);
+    if (document.activeElement !== inp) inp.value = st.date ? nice(st.date) : '';
+    if (st.date) ok(st.date);
   }
   function paintWins() {
     var now = pt(), today = st.date === now.ymd, firstOpen = '';
@@ -286,6 +349,7 @@
     var note = '';
     if (rec && !rent && q.ok) note = 'Then ' + (q.estimated ? WB.money(q.subtotal) + ' plus delivery' : WB.money(q.total)) + ' ' + WB.plans[st.plan].label.toLowerCase() + '. Cancel any time.';
     else if (rent) note = 'Billed monthly. Cancel any time and we pick it up.';
+    else if (st.kind === 'water' && st.type !== 'hydrogen' && q.ok) note = 'Start a plan instead and your first delivery is free.';
     else if (q.estimated) note = 'Delivery is set once we have your address.';
     $('#sumnote').textContent = note;
     $('#sumtop').textContent = WB.money(total);
@@ -359,7 +423,7 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').value.trim())) { setErr('email', 'Check your email address.'); bad.push('email'); }
     if (!st.date || !st.win) bad.push('days');
     if (bad.length) {
-      var first = bad[0] === 'days' ? $('#days') : $('#' + bad[0]);
+      var first = bad[0] === 'days' ? $('#ddate') : $('#' + bad[0]);
       first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (first.focus) setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
     }
