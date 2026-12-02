@@ -3,7 +3,7 @@
    logo's condensed caps). Text: Figtree. Mobile first. */
 :root{
   --navy:#0B2350;--blue-900:#0A3373;--blue:#0D47A1;--blue-600:#2384E3;--blue-300:#9CC8F2;
-  --sky:#E6EFF9;--sky-50:#F5F8FC;--paper:#FBFCFE;--cream:#F7F2E8;--cream-2:#EFE6D4;--accent:#F2B53A;--accent-ink:#2B1B00;--ink:#0C1A30;--ink-2:#3A4A63;--line:#D9E3EF;--white:#fff;
+  --sky:#E6EFF9;--sky-50:#F5F8FC;--paper:#FBFCFE;--cream:#F7F2E8;--cream-2:#EFE6D4;--accent:#C9A46A;--accent-ink:#241805;--ink:#0C1A30;--ink-2:#3A4A63;--line:#D9E3EF;--white:#fff;
   --ok:#11734F;--warn:#9A5B00;--bad:#B3261E;
   --r:14px;--r-sm:10px;--shadow:0 1px 2px rgba(10,43,102,.06),0 8px 24px rgba(10,43,102,.08);
   --wrap:1200px;--gut:max(20px,4vw);
@@ -288,3 +288,9 @@ textarea.input{min-height:110px;resize:vertical}
 h1,h2,h3{font-optical-sizing:auto;hanging-punctuation:first}
 p,li{text-wrap:pretty}
 .num,.ptable td.p,.totals .num{font-variant-numeric:tabular-nums}
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.brand .logo-drop{width:auto;height:52px;display:block}
+@media(max-width:420px){.brand .logo-drop{height:46px}}

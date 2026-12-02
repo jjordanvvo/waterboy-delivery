@@ -5,6 +5,6 @@
    ghlChatWidgetId: the widget id from GHL > Sites > Chat Widget > Get code
      (the data-widget-id value). Leave empty to hide the chat bubble. */
 window.WB_CONFIG = {
-  mapsBrowserKey: '',
-  ghlChatWidgetId: ''
+  mapsBrowserKey: 'AIzaSyBioSKHmkeZZxzQDSFqMS0nL5qYaGTrr9o',
+  ghlChatWidgetId: '6b1069a02dfa19e3f7c009d6'
 };

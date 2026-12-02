@@ -14,6 +14,13 @@
     el.textContent = /\.price|tiers|lostFee/.test(p) ? WB.money(v) : WB.moneyShort(v);
   });
 
+  /* ---- smooth scroll across the site (Lenis), never on reduced motion ---- */
+  if (window.Lenis && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var lenis = new window.Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, anchors: { offset: -80 } });
+    window.wbLenis = lenis;
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+
   /* ---- UTM capture (sent with orders and leads) ---- */
   try {
     var q = new URLSearchParams(location.search), utm = {};
@@ -30,6 +37,7 @@
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
+    if (window.wbLenis) { if (open) window.wbLenis.stop(); else window.wbLenis.start(); }
     if (open) { var f = $('.drawer-panel a', drawer); if (f) f.focus(); } else if (openBtn) openBtn.focus();
   }
   if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
@@ -228,6 +236,7 @@
         icon: { path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#0B2350', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 3 } });
       gmapEl.classList.add('live');
     };
+    window.gm_authFailure = function () { gmapEl.classList.remove('live'); gmapEl.classList.add('failed'); gmapEl.innerHTML = ''; };
     var ms = document.createElement('script');
     ms.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(CFG.mapsBrowserKey) + '&callback=wbInitMap&loading=async';
     ms.async = true; ms.onerror = function () { gmapEl.classList.add('failed'); };

@@ -54,13 +54,11 @@
     $$('[data-hp]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hp') === st.plan)); b.disabled = hyd && b.getAttribute('data-hp') !== 'once'; });
     $('#hpqty').textContent = hyd ? 'Gallons' : '5-gallon bottles';
     $('#hpQty').textContent = st.qty;
-    var w = WB.water[sku()], sub = WB.round2(w.price * st.qty);
     var unit = hyd ? (st.qty === 1 ? ' gallon' : ' gallons') : (st.qty === 1 ? ' bottle' : ' bottles');
-    $('#hpLine').textContent = st.qty + unit + ', ' + LABEL[st.plan] + (st.plan === 'once' ? '' : ', per delivery');
-    $('#hpPrice').textContent = WB.money(sub);
-    $('#hpNote').textContent = hyd ? 'Hydrogen is filled to order, so it comes one time. Delivery from ' + WB.money(WB.from.fee) + ', free on your first order.'
-      : st.plan === 'once' ? 'Delivery from ' + WB.money(WB.from.fee) + ', free on your first order.'
-      : 'Plus delivery from ' + WB.money(WB.from.fee) + ' each time. The first one is free.';
+    $('#hpOfferText').textContent = hyd ? 'Hydrogen is filled to order and comes one time. Prices are on the next step.'
+      : st.plan === 'once' ? 'Start a plan instead and it keeps coming, no reordering. Prices are on the next step.'
+      : 'when you start a plan. Prices are on the next step.';
+    $('#hpOffer').classList.toggle('is-plan', !hyd && st.plan !== 'once');
     var href = '/order?sku=' + sku() + '&qty=' + st.qty + '&plan=' + st.plan;
     $('#hpGo').href = href; $('#hsGo').href = href;
     $('#hsText').textContent = st.qty + (hyd ? ' gal hydrogen, ' : ' × 5-gal ' + NAME[st.type] + ', ') + LABEL[st.plan];

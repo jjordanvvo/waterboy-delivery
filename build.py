@@ -64,7 +64,7 @@ NAV = [('pricing', '/pricing', 'Pricing'), ('services', '/#services', 'Services'
 LOCAL_BUSINESS = {
     "@context": "https://schema.org", "@type": "LocalBusiness", "@id": SITE + "/#business",
     "name": "Waterboy", "url": SITE + "/", "telephone": "+1-916-753-3866",
-    "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo-512.webp",
+    "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo-drop-512.webp",
     "description": "5-gallon and 3-gallon RO, alkaline and hydrogen water delivered in Elk Grove, CA and nearby south Sacramento, Mon to Sat. Brio dispensers to buy or rent.",
     "address": {"@type": "PostalAddress", "streetAddress": WB['store']['street'], "addressLocality": "Elk Grove",
                 "addressRegion": "CA", "postalCode": "95758", "addressCountry": "US"},
@@ -77,6 +77,19 @@ LOCAL_BUSINESS = {
     "priceRange": "$",
 }
 
+
+
+import hashlib
+def version_assets(html):
+    """Stamp /assets/* and /prices.js with a content hash so browsers never run stale files."""
+    def stamp(m):
+        path = m.group(2)
+        f = ROOT / path.lstrip('/')
+        if not f.exists():
+            return m.group(0)
+        h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        return m.group(1) + path + '?v=' + h + '"'
+    return re.sub(r'((?:src|href)=")(/(?:assets/[^"?]+|prices\.js))"', stamp, html)
 
 def build_page(src):
     raw = src.read_text(encoding='utf-8')
@@ -101,10 +114,10 @@ def build_page(src):
     sbar = PART['sbar'] if meta.get('sbar') else ''
     html = (head + f'<body class="{meta.get("body", "")}">' + header + '<main id="main">' + body + '</main>'
             + footer + sbar + PART['drawer'] * (not meta.get('lander')) +
-            '<script src="/assets/config.js" defer></script><script src="/prices.js" defer></script><script src="/assets/wb.js" defer></script>' + scripts +
+            '<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="/assets/config.js" defer></script><script src="/prices.js" defer></script><script src="/assets/wb.js" defer></script>' + scripts +
             '</body></html>\n')
     out = ROOT / (src.stem + '.html')
-    out.write_text(render(html), encoding='utf-8')
+    out.write_text(version_assets(render(html)), encoding='utf-8')
     return meta
 
 
