@@ -1,0 +1,59 @@
+<!--{"title":"Prices: Water Delivery in Elk Grove | Water Boy Delivery","desc":"Every Water Boy price on one page: 5-gallon RO $8.99, alkaline $10.99, hydrogen by the gallon, delivery fees by distance, plans and Brio dispensers.","path":"/pricing","nav":"pricing","sbar":true,"schema":[{"@context":"https://schema.org","@type":"OfferCatalog","name":"Water Boy Delivery prices","itemListElement":[{"@type":"Offer","name":"5-gallon RO water","price":"{{#water.ro5.price}}","priceCurrency":"USD"},{"@type":"Offer","name":"5-gallon alkaline water","price":"{{#water.alk5.price}}","priceCurrency":"USD"},{"@type":"Offer","name":"3-gallon RO water","price":"{{#water.ro3.price}}","priceCurrency":"USD"},{"@type":"Offer","name":"3-gallon alkaline water","price":"{{#water.alk3.price}}","priceCurrency":"USD"},{"@type":"Offer","name":"Hydrogen water, per gallon","price":"{{#water.hyd1.price}}","priceCurrency":"USD"}]}]}-->
+<section class="phero"><div class="wrap"><h1>Prices</h1><p class="lead">Everything Water Boy sells, on one page. No deposit, no contract, and the delivery fee comes off your first one-time order.</p></div></section>
+
+<section class="band tight"><div class="wrap">
+  <h2 style="font-size:36px;margin-bottom:16px">Water</h2>
+  <div class="tscroll"><table class="ptable">
+    <thead><tr><th>Water</th><th style="text-align:right">Price</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><span class="t">5-gallon RO water</span><span class="s">Reverse osmosis filtered</span></td><td class="p">{{$water.ro5.price}}</td><td class="a"><a class="btn btn-primary btn-sm" href="/order?sku=ro5&amp;qty=2">Order</a></td></tr>
+      <tr><td><span class="t">3-gallon RO water</span><span class="s">Lighter to lift</span></td><td class="p">{{$water.ro3.price}}</td><td class="a"><a class="btn btn-primary btn-sm" href="/order?sku=ro3&amp;qty=2">Order</a></td></tr>
+      <tr><td><span class="t">5-gallon alkaline water</span><span class="s">pH 8.5 or higher</span></td><td class="p">{{$water.alk5.price}}</td><td class="a"><a class="btn btn-primary btn-sm" href="/order?sku=alk5&amp;qty=2">Order</a></td></tr>
+      <tr><td><span class="t">3-gallon alkaline water</span><span class="s">pH 8.5 or higher</span></td><td class="p">{{$water.alk3.price}}</td><td class="a"><a class="btn btn-primary btn-sm" href="/order?sku=alk3&amp;qty=2">Order</a></td></tr>
+      <tr><td><span class="t">Hydrogen water, 1 gallon</span><span class="s">One-time orders only</span></td><td class="p">{{$water.hyd1.price}}</td><td class="a"><a class="btn btn-primary btn-sm" href="/order?sku=hyd1&amp;qty=1">Order</a></td></tr>
+      <tr><td><span class="t">Hydrogen water, 3 gallons</span><span class="s">One-time orders only</span></td><td class="p">{{$water.hyd3.price}}</td><td class="a"><a class="btn btn-primary btn-sm" href="/order?sku=hyd3&amp;qty=1">Order</a></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band tight sky" id="delivery"><div class="wrap split" style="align-items:start">
+  <div>
+    <h2 style="font-size:36px;margin-bottom:12px">Delivery fee</h2>
+    <p class="lead">Charged per delivery, by straight-line distance from our spot at {{store.street}}. Your first one-time order ships free. Past 9 miles, call {{store.phone}}.</p>
+    <p style="margin-top:14px"><a class="link-arrow" href="/delivery-areas">Delivery area map {{i:arrow-right}}</a></p>
+  </div>
+  <div class="tscroll"><table class="ptable">
+    <thead><tr><th>Distance</th><th style="text-align:right">Fee</th></tr></thead>
+    <tbody>
+      <tr><td>Up to 1 mile</td><td class="p">{{$delivery.tiers.0.1}}</td></tr><tr><td>1 to 2 miles</td><td class="p">{{$delivery.tiers.1.1}}</td></tr><tr><td>2 to 3 miles</td><td class="p">{{$delivery.tiers.2.1}}</td></tr>
+      <tr><td>3 to 4 miles</td><td class="p">{{$delivery.tiers.3.1}}</td></tr><tr><td>4 to 5 miles</td><td class="p">{{$delivery.tiers.4.1}}</td></tr><tr><td>5 to 6 miles</td><td class="p">{{$delivery.tiers.5.1}}</td></tr>
+      <tr><td>6 to 7 miles</td><td class="p">{{$delivery.tiers.6.1}}</td></tr><tr><td>7 to 8 miles</td><td class="p">{{$delivery.tiers.7.1}}</td></tr><tr><td>8 to 9 miles</td><td class="p">{{$delivery.tiers.8.1}}</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band tight" id="plans"><div class="wrap">
+  <div class="sec-head"><h2 style="font-size:36px">Plans</h2><p class="lead">Pick how often, every week, 2 weeks or 4 weeks. You pay the same bottle price plus the delivery fee, charged at the start of each cycle. Change or cancel online whenever you want.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>Every week</h3><p style="color:var(--ink-2)">If you go through a jug every few days.</p><p><b class="num">2 × 5-gal RO:</b> {{$water.ro5.price}} × 2 + delivery, each week</p><a class="btn btn-ghost btn-sm" href="/order?sku=ro5&amp;qty=2&amp;plan=weekly">Choose weekly</a></div>
+    <div class="card"><h3>Every 2 weeks</h3><p style="color:var(--ink-2)">If two jugs last you about two weeks.</p><p><b class="num">2 × 5-gal RO:</b> {{$water.ro5.price}} × 2 + delivery, every 2 weeks</p><a class="btn btn-ghost btn-sm" href="/order?sku=ro5&amp;qty=2&amp;plan=biweekly">Choose every 2 weeks</a></div>
+    <div class="card"><h3>Every 4 weeks</h3><p style="color:var(--ink-2)">If two jugs last you about a month.</p><p><b class="num">2 × 5-gal RO:</b> {{$water.ro5.price}} × 2 + delivery, every 4 weeks</p><a class="btn btn-ghost btn-sm" href="/order?sku=ro5&amp;qty=2&amp;plan=every4">Choose every 4 weeks</a></div>
+  </div>
+</div></section>
+
+<section class="band tight sky"><div class="wrap">
+  <h2 style="font-size:36px;margin-bottom:16px">Dispensers</h2>
+  <div class="tscroll"><table class="ptable">
+    <thead><tr><th>Brio dispenser</th><th style="text-align:right">Buy</th><th style="text-align:right">Rent</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><span class="t">Bottom-load</span><span class="s">Jug loads into the base</span></td><td class="p">{{$dispensers.brioBottom.buy}}</td><td class="p">{{$dispensers.brioBottom.rent}}<small style="font:600 14px var(--text)">/mo</small></td><td class="a"><a class="btn btn-primary btn-sm" href="/order?product=dispenser&amp;model=brioBottom">Order</a></td></tr>
+      <tr><td><span class="t">Top-load</span><span class="s">Jug sits on top</span></td><td class="p">{{$dispensers.brioTop.buy}}</td><td class="p">{{$dispensers.brioTop.rent}}<small style="font:600 14px var(--text)">/mo</small></td><td class="a"><a class="btn btn-primary btn-sm" href="/order?product=dispenser&amp;model=brioTop">Order</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint" style="margin-top:12px;color:var(--ink-2)">Rentals include delivery and setup. Purchases pay the normal delivery fee.</p>
+</div></section>
+
+<section class="band tight"><div class="wrap grid g2">
+  <div class="card"><h3>Bottles</h3><p>No deposit. Your first order includes the bottles, and we swap your empties on each delivery. Bottles not returned within 30 days are {{$bottles.lostFee.5}} per 5-gallon and {{$bottles.lostFee.3}} per 3-gallon.</p></div>
+  <div class="card"><h3>Drinks you can add</h3><p>On one-time orders: LMNT sparkling can {{$addons.lmntCan.price}}, LMNT packet {{$addons.lmntPacket.price}}, Zipfizz 30-pack {{$addons.zipfizz.price}}, Echo hydrogen packet {{$addons.echo.price}}.</p></div>
+</div></section>

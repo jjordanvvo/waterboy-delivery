@@ -1,0 +1,26 @@
+<!--{"title":"Water Delivery Area and Fees: Elk Grove & South Sacramento | Water Boy","desc":"We deliver within 9 miles of 7119 Elk Grove Blvd: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. Fees $2.99 to $11.99.","path":"/delivery-areas","nav":"area","sbar":true}-->
+<section class="phero"><div class="wrap"><h1>Where we deliver</h1><p class="lead">Anywhere within 9 miles of {{store.street}} in Elk Grove, Monday to Saturday. The fee depends on distance, and your first one-time order ships free.</p></div></section>
+<section class="band"><div class="wrap split" style="align-items:start">
+  <div class="map">{{part:map}}</div>
+  <div>
+    <h2 style="font-size:38px">Check your ZIP</h2>
+    <form class="zipline" data-zipcheck style="margin:16px 0;flex-wrap:wrap"><label class="sr" for="dz">ZIP code</label><input class="input" id="dz" inputmode="numeric" maxlength="5" placeholder="95758" autocomplete="postal-code"><button class="btn btn-primary" type="submit">Check</button><div class="zipmsg" aria-live="polite" style="flex-basis:100%"></div></form>
+    <p>A ZIP gives an estimate. At checkout we price delivery from your exact street address.</p>
+    <h3 style="margin-top:26px">Inside our area</h3>
+    <ul class="cities" style="margin-top:10px"><li>{{i:check}}Elk Grove</li><li>{{i:check}}Laguna</li><li>{{i:check}}East Franklin</li><li>{{i:check}}Franklin</li><li>{{i:check}}Vineyard</li><li>{{i:check}}Valley Hi</li><li>{{i:check}}Florin</li><li>{{i:check}}Meadowview</li><li>{{i:check}}Pocket</li><li>{{i:check}}Most of Wilton</li></ul>
+    <h3 style="margin-top:22px">Outside it (call us)</h3>
+    <ul class="cities no" style="margin-top:10px"><li>{{i:x}}Galt</li><li>{{i:x}}Rancho Cordova</li><li>{{i:x}}Downtown Sacramento</li><li>{{i:x}}Folsom</li></ul>
+    <p style="margin-top:14px">Just past the line? Call {{store.phone}} and ask.</p>
+  </div>
+</div></section>
+<section class="band sky"><div class="wrap split" style="align-items:start">
+  <div><h2>Fees by distance</h2><p class="lead">Measured in a straight line from the store. Plans pay the fee once each cycle.</p><a class="btn btn-primary" href="/order" style="margin-top:12px">Start an order</a></div>
+  <div class="tscroll"><table class="ptable">
+    <thead><tr><th>Distance</th><th style="text-align:right">Fee</th></tr></thead>
+    <tbody>
+      <tr><td>Up to 1 mile</td><td class="p">{{$delivery.tiers.0.1}}</td></tr><tr><td>1 to 2 miles</td><td class="p">{{$delivery.tiers.1.1}}</td></tr><tr><td>2 to 3 miles</td><td class="p">{{$delivery.tiers.2.1}}</td></tr>
+      <tr><td>3 to 4 miles</td><td class="p">{{$delivery.tiers.3.1}}</td></tr><tr><td>4 to 5 miles</td><td class="p">{{$delivery.tiers.4.1}}</td></tr><tr><td>5 to 6 miles</td><td class="p">{{$delivery.tiers.5.1}}</td></tr>
+      <tr><td>6 to 7 miles</td><td class="p">{{$delivery.tiers.6.1}}</td></tr><tr><td>7 to 8 miles</td><td class="p">{{$delivery.tiers.7.1}}</td></tr><tr><td>8 to 9 miles</td><td class="p">{{$delivery.tiers.8.1}}</td></tr>
+    </tbody>
+  </table></div>
+</div></section>

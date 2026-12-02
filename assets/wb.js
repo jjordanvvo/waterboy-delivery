@@ -1,0 +1,152 @@
+/* Water Boy Delivery: shared site script. Needs /prices.js (window.WB). */
+(function () {
+  'use strict';
+  var WB = window.WB;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---- keep displayed prices in step with prices.js ---- */
+  function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, WB); }
+  $$('[data-price]').forEach(function (el) {
+    var v = get(el.getAttribute('data-price'));
+    if (typeof v !== 'number') return;
+    var p = el.getAttribute('data-price');
+    el.textContent = /\.price|tiers|lostFee/.test(p) ? WB.money(v) : WB.moneyShort(v);
+  });
+
+  /* ---- UTM capture (sent with orders and leads) ---- */
+  try {
+    var q = new URLSearchParams(location.search), utm = {};
+    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { if (q.get('utm_' + k)) utm[k] = q.get('utm_' + k); });
+    if (Object.keys(utm).length) sessionStorage.setItem('wb_utm', JSON.stringify(utm));
+  } catch (e) {}
+  window.wbUtm = function () { try { return JSON.parse(sessionStorage.getItem('wb_utm') || '{}'); } catch (e) { return {}; } };
+
+  /* ---- drawer ---- */
+  var drawer = $('#drawer'), openBtn = $('[data-drawer-open]');
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var f = $('.drawer-panel a', drawer); if (f) f.focus(); } else if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+  $$('[data-drawer-close]').forEach(function (b) { b.addEventListener('click', function () { setDrawer(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) setDrawer(false); });
+
+  /* ---- sticky order bar (phones): appears after the first screen ---- */
+  var sbar = $('#sbar');
+  if (sbar) {
+    var cards = $$('[data-ocard], form[data-lead], [data-nosbar]');
+    var cardInView = function () {
+      return cards.some(function (c) { var r = c.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+    };
+    var onScroll = function () {
+      var show = !cardInView() && window.scrollY > window.innerHeight * 0.85 && (window.innerHeight + window.scrollY) < document.body.scrollHeight - 160;
+      sbar.classList.toggle('show', show);
+      sbar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      var a = $('a', sbar); if (a) a.tabIndex = show ? 0 : -1;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
+  /* ---- one restrained reveal ---- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(function (el) { io.observe(el); });
+  } else $$('.rv').forEach(function (el) { el.classList.add('in'); });
+
+  /* ---- ZIP estimate (homepage card, delivery page, free-delivery) ---- */
+  window.wbZipMessage = function (zip) {
+    zip = String(zip || '').trim();
+    if (!/^\d{5}$/.test(zip)) return { cls: '', text: '' };
+    var r = WB.estimateForZip(zip);
+    if (r.unknown) return { cls: '', text: 'We price delivery from your exact address at checkout. Most of Elk Grove is under $6.' };
+    if (r.outside) return { cls: 'bad', text: zip + ' is about ' + Math.round(r.miles) + ' miles out, past our 9-mile area. Call ' + WB.store.phone + ' to ask.' };
+    return { cls: 'ok', fee: r.fee, text: 'We deliver to ' + zip + '. Delivery is about ' + WB.money(r.fee) + ', and free on your first order.' };
+  };
+  $$('[data-zipcheck]').forEach(function (form) {
+    var inp = $('input', form), out = $('.zipmsg', form);
+    function run(e) { if (e) e.preventDefault(); var m = window.wbZipMessage(inp.value); out.className = 'zipmsg ' + m.cls; out.textContent = m.text || 'Enter a 5-digit ZIP.'; }
+    form.addEventListener('submit', run);
+    inp.addEventListener('input', function () { if (inp.value.length === 5) run(); });
+  });
+
+  /* ---- quick order card ---- */
+  $$('[data-ocard]').forEach(function (card) {
+    var st = { type: card.getAttribute('data-type') || 'ro', size: 5, qty: parseInt(card.getAttribute('data-qty') || '2', 10), plan: 'once' };
+    var lock = card.hasAttribute('data-lock-type');
+    function sku() { return st.type === 'alkaline' ? 'alk' + st.size : 'ro' + st.size; }
+    function paint() {
+      $$('[data-set]', card).forEach(function (b) { var kv = b.getAttribute('data-set').split(':'); b.setAttribute('aria-pressed', String(st[kv[0]]) === kv[1] ? 'true' : 'false'); });
+      var w = WB.water[sku()];
+      var sub = WB.round2(w.price * st.qty);
+      $('[data-o=qty]', card).textContent = st.qty;
+      $('[data-o=line]', card).textContent = st.qty + ' × ' + w.name;
+      $('[data-o=sub]', card).textContent = WB.money(sub);
+      var zipEl = $('[data-o=zip]', card), z = zipEl ? zipEl.value.trim() : '';
+      var est = /^\d{5}$/.test(z) ? WB.estimateForZip(z) : null;
+      var feeEl = $('[data-o=fee]', card), msg = $('[data-o=zipmsg]', card), tot = $('[data-o=total]', card), go = $('[data-o=go]', card);
+      var fee = est && !est.unknown && !est.outside ? est.fee : WB.from.fee;
+      if (st.plan === 'once') {
+        feeEl.innerHTML = '<span class="strike">' + (est && !est.unknown ? '' : 'from ') + WB.money(fee) + '</span><span class="free">Free</span>';
+        tot.textContent = WB.money(sub);
+      } else {
+        feeEl.textContent = (est && !est.unknown ? '' : 'from ') + WB.money(fee);
+        tot.textContent = WB.money(WB.round2(sub + fee)) + ' per delivery';
+      }
+      if (msg) { var m = z ? window.wbZipMessage(z) : { cls: '', text: '' }; msg.className = 'zipmsg ' + m.cls; msg.textContent = m.text; }
+      var params = new URLSearchParams({ sku: sku(), qty: st.qty, plan: st.plan });
+      if (/^\d{5}$/.test(z)) params.set('zip', z);
+      go.href = '/order?' + params.toString();
+      go.toggleAttribute('aria-disabled', !!(est && est.outside));
+    }
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-set]');
+      if (b) { var kv = b.getAttribute('data-set').split(':'); st[kv[0]] = kv[0] === 'size' ? parseInt(kv[1], 10) : kv[1]; paint(); return; }
+      var s = e.target.closest('[data-step]');
+      if (s) { st.qty = Math.max(1, Math.min(WB.delivery.maxQty, st.qty + parseInt(s.getAttribute('data-step'), 10))); paint(); }
+    });
+    var zi = $('[data-o=zip]', card); if (zi) zi.addEventListener('input', paint);
+    if (lock) st.type = card.getAttribute('data-type');
+    paint();
+  });
+
+  /* ---- lead forms -> /api/lead ---- */
+  $$('form[data-lead]').forEach(function (form) {
+    var type = form.getAttribute('data-lead');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('button[type=submit]', form), box = $('.form-result', form);
+      var data = {}; new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+      var errs = [];
+      $$('.input', form).forEach(function (i) { i.classList.remove('err'); });
+      if (!data.name) errs.push(['name', 'Add your name.']);
+      var digits = (data.phone || '').replace(/\D/g, '');
+      if (type !== 'contact' || !data.email) { if (digits.length < 10) errs.push(['phone', 'Add a 10-digit phone number.']); }
+      if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) errs.push(['email', 'Check the email address.']);
+      if (data.zip && !/^\d{5}$/.test(data.zip)) errs.push(['zip', 'ZIP should be 5 digits.']);
+      if (errs.length) {
+        errs.forEach(function (x) { var i = form.elements[x[0]]; if (i) i.classList.add('err'); });
+        box.className = 'form-result form-bad'; box.textContent = errs.map(function (x) { return x[1]; }).join(' ');
+        var first = form.elements[errs[0][0]]; if (first) first.focus();
+        return;
+      }
+      data.type = type; data.page = location.pathname; data.utm = window.wbUtm();
+      btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.j.error || 'Could not send.');
+          form.reset();
+          box.className = 'form-result form-ok';
+          box.textContent = form.getAttribute('data-ok') || 'Got it. We will call you soon.';
+          if (window.fbq) fbq('track', 'Lead', { content_name: type });
+        })
+        .catch(function (err) { box.className = 'form-result form-bad'; box.textContent = err.message + ' You can also call ' + WB.store.phone + '.'; })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
+    });
+  });
+})();

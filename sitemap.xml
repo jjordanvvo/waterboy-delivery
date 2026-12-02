@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://waterboywebsite.netlify.app/</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/about.html</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/faq.html</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/delivery-areas.html</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/products.html</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/order.html</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/how-it-works.html</loc></url>
-  <url><loc>https://waterboywebsite.netlify.app/water-filtration.html</loc></url>
+  <url><loc>https://www.elkgrovewaterboy.com/about</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/alkaline-water</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/contact</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/delivery-areas</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/dispensers</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/faq</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/hydrogen-water</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/order</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/pricing</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/privacy</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/reverse-osmosis-water</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/softener-quote</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/terms</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.elkgrovewaterboy.com/water-test</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

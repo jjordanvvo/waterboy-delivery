@@ -1,0 +1,22 @@
+<!--{"title":"Manage Your Plan | Water Boy Delivery","desc":"Look up your Water Boy delivery plan or dispenser rental, see your next delivery, and change your card, pause or cancel.","path":"/manage-subscription","robots":"noindex,follow","head":"<link rel=\"stylesheet\" href=\"/assets/account.css\">","scripts":["/assets/account-pages.js"]}-->
+<section class="phero">
+  <div class="wrap">
+    <h1>Manage your plan</h1>
+    <p class="lead">Enter the email and phone number you used when you set up your plan. You can change your card, pause or cancel any time.</p>
+  </div>
+</section>
+<section class="band tight" data-page="manage-subscription" data-nosbar>
+  <div class="wrap acct">
+    <div class="acct-card">
+      <h2>Find your plan</h2>
+      <form class="acct-form" data-portal novalidate>
+        <div class="field"><label for="pe">Email</label><input class="input" id="pe" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="pp">Phone</label><input class="input" id="pp" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="hint">The phone number on your plan. We use it to make sure it's you.</span></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Look up my plan</button>
+        <div class="acct-msg" data-portal-msg aria-live="polite"></div>
+      </form>
+    </div>
+    <div data-plans aria-live="polite"></div>
+    <div class="note" style="margin-top:28px">{{i:phone}}<div>Easier by phone? Call <a href="tel:{{store.phoneHref}}">{{store.phone}}</a>, Monday to Saturday, 8 AM to 6 PM. Cancelling stops future charges. A delivery already made isn't refunded.</div></div>
+  </div>
+</section>

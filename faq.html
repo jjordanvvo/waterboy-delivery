@@ -1,287 +1,112 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
-  <script src="account.js"></script>
-  <title>FAQ | Water Boy Delivery</title>
-  <meta name="description" content="Answers to your questions about water delivery, pricing, bottle swaps, scheduling, and more.">
-  <link rel="canonical" href="https://www.elkgrovewaterboy.com/faq">
-  <meta property="og:title" content="FAQ | Water Boy Delivery">
-  <meta property="og:description" content="Answers to your questions about water delivery, pricing, bottle swaps, scheduling, and more.">
-  <meta property="og:image" content="https://www.elkgrovewaterboy.com/favicon-512.png">
-  <meta property="og:url" content="https://www.elkgrovewaterboy.com/faq">
-  <meta property="og:type" content="website">
-  <style>
-    .faq-list { max-width: 800px; margin: 0 auto; }
-    .faq-item { border: 1px solid var(--color-border); border-radius: 12px; margin-bottom: 12px; background: #FFFFFF; overflow: hidden; }
-    .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; cursor: pointer; gap: 20px; user-select: none; background: none; border: none; width: 100%; text-align: left; }
-    .faq-question h3 { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 600; color: var(--color-text); flex: 1; margin: 0; }
-    .faq-chevron { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--color-border); background: var(--color-surface-alt); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s; }
-    .faq-chevron svg { transition: transform 0.3s; color: var(--color-primary); }
-    .faq-item.open .faq-chevron { background: var(--color-primary); border-color: var(--color-primary); }
-    .faq-item.open .faq-chevron svg { transform: rotate(180deg); color: #FFFFFF; }
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-    .faq-answer-inner { padding: 0 28px 24px; }
-    .faq-answer-inner p { font-size: 15px; color: var(--color-text-muted); line-height: 1.7; }
-    .faq-answer-inner a { color: var(--color-primary); text-decoration: underline; }
-    .faq-item.open .faq-answer { max-height: 400px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Water Delivery FAQ | Water Boy Delivery, Elk Grove</title>
+<meta name="description" content="Answers about Water Boy delivery: days and windows, same-day orders, fees, the bottle swap with no deposit, plans, cancelling, RO vs alkaline vs hydrogen, dispensers.">
+<link rel="canonical" href="https://www.elkgrovewaterboy.com/faq">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A2B66">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Water Boy Delivery">
+<meta property="og:title" content="Water Delivery FAQ | Water Boy Delivery, Elk Grove">
+<meta property="og:description" content="Answers about Water Boy delivery: days and windows, same-day orders, fees, the bottle swap with no deposit, plans, cancelling, RO vs alkaline vs hydrogen, dispensers.">
+<meta property="og:url" content="https://www.elkgrovewaterboy.com/faq">
+<meta property="og:image" content="https://www.elkgrovewaterboy.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/wb.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://www.elkgrovewaterboy.com/#business", "name": "Water Boy Delivery", "url": "https://www.elkgrovewaterboy.com/", "telephone": "+1-916-753-3866", "image": "https://www.elkgrovewaterboy.com/img/og.jpg", "logo": "https://www.elkgrovewaterboy.com/img/logo-512.webp", "description": "5-gallon and 3-gallon RO, alkaline and hydrogen water delivered in Elk Grove, CA and nearby south Sacramento, Mon to Sat. Brio dispensers to buy or rent.", "address": {"@type": "PostalAddress", "streetAddress": "7119 Elk Grove Blvd", "addressLocality": "Elk Grove", "addressRegion": "CA", "postalCode": "95758", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.40903, "longitude": -121.42073}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00"}], "areaServed": {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 38.40903, "longitude": -121.42073}, "geoRadius": "14484"}, "priceRange": "$"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I order?", "acceptedAnswer": {"@type": "Answer", "text": "Order online at elkgrovewaterboy.com/order: pick your water and how many bottles, add your address, choose a day and a time window, and pay. Or call (916) 753-3866."}}, {"@type": "Question", "name": "Which days do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Saturday, in three windows: 8 AM to 12 PM, 12 to 4 PM and 4 to 6 PM. We don't deliver on Sundays or major holidays."}}, {"@type": "Question", "name": "Can I get same-day delivery?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you order by 2 PM on a delivery day and a window is still open. Checkout only shows the days and windows we can make."}}, {"@type": "Question", "name": "Do I need to be home?", "acceptedAnswer": {"@type": "Answer", "text": "No. We leave the jugs at your door, or wherever you note at checkout (side gate, garage, office suite). Leave your empties in the same spot."}}, {"@type": "Question", "name": "Where do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "Within 9 miles of 7119 Elk Grove Blvd in Elk Grove: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. See the map."}}, {"@type": "Question", "name": "How much is delivery?", "acceptedAnswer": {"@type": "Answer", "text": "$2.99 within a mile of the store, going up with distance to $11.99 at 9 miles. The fee is waived on your first one-time order. Full fee table."}}, {"@type": "Question", "name": "Is there a minimum order?", "acceptedAnswer": {"@type": "Answer", "text": "No. One bottle is fine. For more than 20 bottles at once, call so we can plan the route."}}, {"@type": "Question", "name": "Is there a bottle deposit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your first order includes the bottles at no extra cost, and they stay ours."}}, {"@type": "Question", "name": "How does the bottle swap work?", "acceptedAnswer": {"@type": "Answer", "text": "On each delivery, leave your empty jugs out and we take them when we drop off the full ones. Please rinse them and keep the caps off. We only take Water Boy bottles."}}, {"@type": "Question", "name": "What if I don't return a bottle?", "acceptedAnswer": {"@type": "Answer", "text": "Bottles not returned within 30 days of your last delivery are $12.99 per 5-gallon and $9.99 per 3-gallon."}}, {"@type": "Question", "name": "How do plans work?", "acceptedAnswer": {"@type": "Answer", "text": "Choose every week, every 2 weeks or every 4 weeks. Each cycle you're charged the bottle price times your bottles, plus the delivery fee, and we deliver on the same weekday and window you picked."}}, {"@type": "Question", "name": "Is there a contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. Order once, or start a plan and cancel whenever you want."}}, {"@type": "Question", "name": "How do I change or cancel my plan?", "acceptedAnswer": {"@type": "Answer", "text": "Go to Manage my plan, enter your email and phone, and you can update your card, change or cancel. You can also call (916) 753-3866."}}, {"@type": "Question", "name": "When am I charged?", "acceptedAnswer": {"@type": "Answer", "text": "One-time orders are charged when you place them. Plans are charged at the start of each cycle. Payments run through Stripe, and we never see your full card number."}}, {"@type": "Question", "name": "What if something is wrong with my order?", "acceptedAnswer": {"@type": "Answer", "text": "Call (916) 753-3866 within 48 hours and we'll replace it or refund it."}}, {"@type": "Question", "name": "What is RO water?", "acceptedAnswer": {"@type": "Answer", "text": "Reverse osmosis pushes water through a very fine membrane that holds back most dissolved minerals and other solids. It tastes clean and plain. Most people use it for drinking, coffee and cooking."}}, {"@type": "Question", "name": "What is alkaline water?", "acceptedAnswer": {"@type": "Answer", "text": "Filtered water with minerals added back so the pH is 8.5 or higher. Some people prefer its softer taste. We don't make health claims about it, and you should be wary of anyone who does."}}, {"@type": "Question", "name": "What is hydrogen water?", "acceptedAnswer": {"@type": "Answer", "text": "Water with hydrogen gas dissolved in it, filled to order. We sell it by the gallon (1 or 3 gallons) as one-time orders, since the gas leaves the water over time."}}, {"@type": "Question", "name": "Which size should I get, 5 or 3 gallon?", "acceptedAnswer": {"@type": "Answer", "text": "5-gallon is the better price per gallon and fits standard dispensers. A full 5-gallon jug weighs about 40 pounds, so if that's too heavy, 3-gallon bottles weigh about 25."}}, {"@type": "Question", "name": "Do I need a dispenser?", "acceptedAnswer": {"@type": "Answer", "text": "A 5-gallon jug needs a dispenser or a pump. You can buy or rent a Brio dispenser from us, or use your own."}}, {"@type": "Question", "name": "How does renting a dispenser work?", "acceptedAnswer": {"@type": "Answer", "text": "Bottom-load is $25 a month and top-load is $15, with delivery and setup included. It's month to month and you can cancel any time; we pick it up afterwards."}}, {"@type": "Question", "name": "What is the free water test?", "acceptedAnswer": {"@type": "Answer", "text": "We come to your home and test your tap water at the kitchen sink. It takes about 15 minutes, you watch, and we explain the numbers. There's nothing to buy. Book a test."}}]}</script>
 
-  <!-- Meta Pixel -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1048330378091916');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1048330378091916&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1048330378091916');fbq('track','PageView');</script>
 </head>
-<body>
-
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo-link"><img src="Images%20for%20Menu/Images%20for%20Menu/LOGO%20(1).PNG" alt="Water Boy Delivery" width="140" height="56" loading="lazy"></a>
-    <span class="navbar-center-title">WATER BOY</span>
-    <div class="nav-links-center">
-      <a href="/" class="nav-link">Home</a>
-      <a href="/shop" class="nav-link">Water Types</a>
-      <a href="/water-delivery" class="nav-link">Pricing</a>
-      <a href="/delivery-areas" class="nav-link">Delivery Area</a>
-      <a href="/about" class="nav-link">About</a>
-      <a href="/faq" class="nav-link">FAQ</a>
-      <a href="/contact" class="nav-link">Contact</a>
-    </div>
-    <div class="nav-right">
-      <button id="cart-btn" class="nav-cart-btn" onclick="typeof openCartDrawer==='function'?openCartDrawer():null" aria-label="Cart">
-        <svg width="20" height="20" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <span id="cart-count">0</span>
-      </button>
-      <a href="/order" class="nav-order-btn">ORDER NOW</a>
-      <button class="nav-hamburger" id="hamburger-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+<body class=""><a class="sr" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Water Boy Delivery home"><img src="/img/logo-96.webp" width="48" height="48" alt=""><b>Water Boy</b></a>
+    <nav class="nav" aria-label="Main"><a href="/pricing">Pricing</a><a href="/dispensers">Dispensers</a><a href="/delivery-areas">Delivery area</a><a href="/water-test">Free water test</a><a href="/faq" aria-current=page>FAQ</a></nav>
+    <div class="hdr-right">
+      <a class="hdr-phone" href="tel:+19167533866"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg></span>(916) 753-3866</a>
+      <a class="btn btn-primary btn-sm" href="/order">Order water</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-drawer-open><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 12h16M4 19h16"/></svg></span></button>
     </div>
   </div>
-</nav>
-
-<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div class="mobile-menu-header">
-    <a href="/" class="nav-logo-link"><img src="Images%20for%20Menu/Images%20for%20Menu/LOGO%20(1).PNG" alt="Water Boy Delivery" width="110" height="44" loading="lazy"></a>
-    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
-  <nav class="mobile-nav-links">
-    <a href="/" class="mobile-nav-link">Home</a>
-    <a href="/shop" class="mobile-nav-link">Water Types</a>
-    <a href="/water-delivery" class="mobile-nav-link">Pricing</a>
-    <a href="/delivery-areas" class="mobile-nav-link">Delivery Area</a>
-    <a href="/about" class="mobile-nav-link">About</a>
-    <a href="/faq" class="mobile-nav-link">FAQ</a>
-    <a href="/contact" class="mobile-nav-link">Contact</a>
-  </nav>
-  <a href="/order" class="mobile-order-btn">ORDER NOW</a>
-</div>
-
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <span class="page-hero-label">Questions</span>
-    <h1>FAQ.</h1>
-    <p>Everything you need to know about Water Boy Delivery - pricing, scheduling, water types, and more.</p>
-  </div>
-</div>
-
-<section class="section section-white">
-  <div class="container">
-    <div class="faq-list">
-      <div class="faq-item" id="faq-1">
-        <button class="faq-question" onclick="toggleFaq('faq-1')" aria-expanded="false">
-          <h3>What types of water do you deliver?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>We deliver three types: RO (reverse osmosis) water - pure, filtered, neutral taste. Alkaline water - pH 8.5+, with added trace minerals for a smooth, slightly mineral taste. Hydrogen water - infused with molecular hydrogen, our premium option.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-2">
-        <button class="faq-question" onclick="toggleFaq('faq-2')" aria-expanded="false">
-          <h3>How much does delivery cost?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Zone 1 (within 3 miles of our store at 7119 Elk Grove Blvd) is $2.99 per delivery. Zone 2 (3-6 miles) is $5.99 per delivery. Zone 3 (6-9 miles) is $8.99 per delivery. Beyond 9 miles we offer a custom quote and may still be able to help - call <a href="tel:+19167533866">(916) 753-3866</a>.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-3">
-        <button class="faq-question" onclick="toggleFaq('faq-3')" aria-expanded="false">
-          <h3>What container sizes do you offer?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>We offer 3-gallon and 5-gallon bottles. The 5-gallon bottle is our most popular option for home and office delivery. All bottles are food-safe, BPA-free polycarbonate.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-4">
-        <button class="faq-question" onclick="toggleFaq('faq-4')" aria-expanded="false">
-          <h3>Do I need to sign a contract?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>No. We don't require contracts or minimum orders. You can schedule a one-time delivery or set up a recurring schedule.</p><p style="margin-top:8px;">Weekly, bi-weekly, or monthly options available. Cancel or adjust anytime.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-5">
-        <button class="faq-question" onclick="toggleFaq('faq-5')" aria-expanded="false">
-          <h3>How do I cancel or pause my delivery?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Just call us at <a href="tel:+19167533866">(916) 753-3866</a> or send a message through the contact page. We ask for 24 hours notice to skip or cancel a scheduled delivery. No cancellation fees.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-6">
-        <button class="faq-question" onclick="toggleFaq('faq-6')" aria-expanded="false">
-          <h3>How does bottle pickup work?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Leave your empty bottles at the door on delivery day. Our driver picks them up and replaces them with full ones. You don't need to be home.</p><p style="margin-top:8px;">A small refundable deposit is collected on your first order to cover the bottles.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-7">
-        <button class="faq-question" onclick="toggleFaq('faq-7')" aria-expanded="false">
-          <h3>What days do you deliver?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>We deliver Monday through Saturday. You'll receive a reminder notification the evening before your delivery, and a notification when the driver is on the way. Exact delivery windows vary by zone and day.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-8">
-        <button class="faq-question" onclick="toggleFaq('faq-8')" aria-expanded="false">
-          <h3>Do I need a water dispenser?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Not necessarily - you can use a ceramic crock or place the bottle directly in a standard top-load dispenser. If you need a dispenser, we sell and rent Brio models starting at $300 to purchase or $15/month to rent.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-9">
-        <button class="faq-question" onclick="toggleFaq('faq-9')" aria-expanded="false">
-          <h3>How is the water filtered?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>All our water goes through a multi-stage process: sediment pre-filtration, activated carbon block filtration, reverse osmosis membrane, post-carbon polishing, and UV sterilization. Alkaline water has an additional ionization stage. See our <a href="/water-filtration">Water Filtration page</a> for full details.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-10">
-        <button class="faq-question" onclick="toggleFaq('faq-10')" aria-expanded="false">
-          <h3>Do you deliver to my neighborhood?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>We serve Elk Grove, Sacramento, Rancho Cordova, Wilton, Galt, Florin, and surrounding Sacramento County areas. Check our <a href="/delivery-areas">Delivery Areas page</a> or call us to confirm availability at your address.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-11">
-        <button class="faq-question" onclick="toggleFaq('faq-11')" aria-expanded="false">
-          <h3>How does bottle swap work for returning customers?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner">
-          <p>Bottle swap is for returning customers only. Leave your empty bottles at the door on delivery day and we swap them for full ones. First-time customers receive all bottles with their first order - no swap needed.</p>
-          <p style="margin-top:12px;"><strong>Swap rules:</strong> Bottles must be empty and in good condition. Missing bottles will be charged per bottle.</p><p style="margin-top:8px;">Damaged bottles may incur a replacement fee. Keep your Water Boy bottles ready for every delivery.</p>
-          <p style="margin-top:12px;"><strong>Not accepted:</strong> Cracked or damaged bottles, dirty or contaminated bottles, non-Water Boy branded bottles, or bottles missing from previous orders.</p>
-        </div></div>
-      </div>
-      <div class="faq-item" id="faq-12">
-        <button class="faq-question" onclick="toggleFaq('faq-12')" aria-expanded="false">
-          <h3>What are my delivery frequency options?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>No subscription required. One-time orders are always available. Choose from weekly (every 7 days), bi-weekly (every 14 days), or monthly (every 28 days) delivery.</p><p style="margin-top:8px;">Pause or skip anytime. Cancel anytime. No long-term contracts.</p><p style="margin-top:8px;">You are charged after each successful delivery - no upfront commitments.</p></div></div>
-      </div>
-      <div class="faq-item" id="faq-13">
-        <button class="faq-question" onclick="toggleFaq('faq-13')" aria-expanded="false">
-          <h3>Is there a subscription required to order?</h3>
-          <div class="faq-chevron"><svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
-        </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>No subscription required. You can place a one-time order anytime. Recurring deliveries are optional and can be paused or cancelled at any time with no fees or penalties.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-primary text-center">
-  <div class="container">
-    <h2 style="color:#FFFFFF;margin-bottom:16px;">Still Have Questions?</h2>
-    <p style="color:rgba(255,255,255,0.85);max-width:500px;margin:0 auto 40px;font-size:18px;">Call us Monday through Saturday, 8 AM to 6 PM - or send a message and we'll respond same day.</p>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-      <a href="tel:+19167533866" class="btn-inverted">Call (916) 753-3866</a>
-      <a href="/contact" class="btn-ghost-white">Send a Message</a>
-    </div>
-  </div>
-</section>
-
-<footer id="footer">
-  <div class="footer-inner">
-    <div class="footer-grid">
+</header>
+<main id="main"><section class="phero"><div class="wrap"><h1>Questions and answers</h1><p class="lead">Short answers about ordering, bottles, plans and the water itself. Still stuck? Call (916) 753-3866.</p>
+<nav aria-label="FAQ sections" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px"><a class="btn btn-ghost btn-sm" href="#ordering-and-delivery">Ordering and delivery</a><a class="btn btn-ghost btn-sm" href="#bottles">Bottles</a><a class="btn btn-ghost btn-sm" href="#plans-and-billing">Plans and billing</a><a class="btn btn-ghost btn-sm" href="#water">Water</a><a class="btn btn-ghost btn-sm" href="#dispensers">Dispensers</a><a class="btn btn-ghost btn-sm" href="#free-water-test">Free water test</a></nav></div></section>
+<section class="band tight" id="ordering-and-delivery"><div class="wrap split" style="align-items:start"><div><h2 style="font-size:38px">Ordering and delivery</h2></div><div class="faq">
+<details><summary>How do I order?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Order online at <a href="/order">elkgrovewaterboy.com/order</a>: pick your water and how many bottles, add your address, choose a day and a time window, and pay. Or call (916) 753-3866.</p></div></details>
+<details><summary>Which days do you deliver?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Monday to Saturday, in three windows: 8 AM to 12 PM, 12 to 4 PM and 4 to 6 PM. We don't deliver on Sundays or major holidays.</p></div></details>
+<details><summary>Can I get same-day delivery?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Yes, if you order by 2 PM on a delivery day and a window is still open. Checkout only shows the days and windows we can make.</p></div></details>
+<details><summary>Do I need to be home?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>No. We leave the jugs at your door, or wherever you note at checkout (side gate, garage, office suite). Leave your empties in the same spot.</p></div></details>
+<details><summary>Where do you deliver?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Within 9 miles of 7119 Elk Grove Blvd in Elk Grove: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. <a href="/delivery-areas">See the map</a>.</p></div></details>
+<details><summary>How much is delivery?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p><span data-price="delivery.tiers.0.1">$2.99</span> within a mile of the store, going up with distance to <span data-price="delivery.tiers.8.1">$11.99</span> at 9 miles. The fee is waived on your first one-time order. <a href="/pricing#delivery">Full fee table</a>.</p></div></details>
+<details><summary>Is there a minimum order?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>No. One bottle is fine. For more than 20 bottles at once, call so we can plan the route.</p></div></details>
+</div></div></section>
+<section class="band tight" id="bottles"><div class="wrap split" style="align-items:start"><div><h2 style="font-size:38px">Bottles</h2></div><div class="faq">
+<details><summary>Is there a bottle deposit?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>No. Your first order includes the bottles at no extra cost, and they stay ours.</p></div></details>
+<details id="bottles"><summary>How does the bottle swap work?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>On each delivery, leave your empty jugs out and we take them when we drop off the full ones. Please rinse them and keep the caps off. We only take Water Boy bottles.</p></div></details>
+<details><summary>What if I don&#x27;t return a bottle?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Bottles not returned within 30 days of your last delivery are <span data-price="bottles.lostFee.5">$12.99</span> per 5-gallon and <span data-price="bottles.lostFee.3">$9.99</span> per 3-gallon.</p></div></details>
+</div></div></section>
+<section class="band tight" id="plans-and-billing"><div class="wrap split" style="align-items:start"><div><h2 style="font-size:38px">Plans and billing</h2></div><div class="faq">
+<details><summary>How do plans work?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Choose every week, every 2 weeks or every 4 weeks. Each cycle you're charged the bottle price times your bottles, plus the delivery fee, and we deliver on the same weekday and window you picked.</p></div></details>
+<details><summary>Is there a contract?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>No. Order once, or start a plan and cancel whenever you want.</p></div></details>
+<details><summary>How do I change or cancel my plan?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Go to <a href="/manage-subscription">Manage my plan</a>, enter your email and phone, and you can update your card, change or cancel. You can also call (916) 753-3866.</p></div></details>
+<details><summary>When am I charged?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>One-time orders are charged when you place them. Plans are charged at the start of each cycle. Payments run through Stripe, and we never see your full card number.</p></div></details>
+<details><summary>What if something is wrong with my order?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Call (916) 753-3866 within 48 hours and we'll replace it or refund it.</p></div></details>
+</div></div></section>
+<section class="band tight" id="water"><div class="wrap split" style="align-items:start"><div><h2 style="font-size:38px">Water</h2></div><div class="faq">
+<details><summary>What is RO water?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Reverse osmosis pushes water through a very fine membrane that holds back most dissolved minerals and other solids. It tastes clean and plain. Most people use it for drinking, coffee and cooking.</p></div></details>
+<details><summary>What is alkaline water?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Filtered water with minerals added back so the pH is 8.5 or higher. Some people prefer its softer taste. We don't make health claims about it, and you should be wary of anyone who does.</p></div></details>
+<details><summary>What is hydrogen water?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Water with hydrogen gas dissolved in it, filled to order. We sell it by the gallon (1 or 3 gallons) as one-time orders, since the gas leaves the water over time.</p></div></details>
+<details><summary>Which size should I get, 5 or 3 gallon?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>5-gallon is the better price per gallon and fits standard dispensers. A full 5-gallon jug weighs about 40 pounds, so if that's too heavy, 3-gallon bottles weigh about 25.</p></div></details>
+</div></div></section>
+<section class="band tight" id="dispensers"><div class="wrap split" style="align-items:start"><div><h2 style="font-size:38px">Dispensers</h2></div><div class="faq">
+<details><summary>Do I need a dispenser?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>A 5-gallon jug needs a dispenser or a pump. You can <a href="/dispensers">buy or rent a Brio dispenser</a> from us, or use your own.</p></div></details>
+<details><summary>How does renting a dispenser work?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>Bottom-load is <span data-price="dispensers.brioBottom.rent">$25</span> a month and top-load is <span data-price="dispensers.brioTop.rent">$15</span>, with delivery and setup included. It's month to month and you can cancel any time; we pick it up afterwards.</p></div></details>
+</div></div></section>
+<section class="band tight" id="free-water-test"><div class="wrap split" style="align-items:start"><div><h2 style="font-size:38px">Free water test</h2></div><div class="faq">
+<details><summary>What is the free water test?<span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></span></summary><div class="a"><p>We come to your home and test your tap water at the kitchen sink. It takes about 15 minutes, you watch, and we explain the numbers. There's nothing to buy. <a href="/water-test">Book a test</a>.</p></div></details>
+</div></div></section>
+<section class="band navy"><div class="wrap cta"><div><h2>Ready when you are</h2><p class="lead">First delivery free on one-time orders.</p></div><div class="cta-btns"><a class="btn btn-white btn-lg" href="/order">Order water</a><a class="btn btn-line-white btn-lg" href="/contact">Ask a question</a></div></div></section>
+</main><footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
       <div>
-        <img src="/LOGOnotext.PNG" alt="Water Boy Delivery logo" width="auto" height="56" loading="lazy" style="height: 56px; width: auto; display: block;">
-        <p class="footer-tagline">Fresh Water Fast Delivery.</p>
-        <div class="footer-social">
-          <a href="#" class="footer-social-btn" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" class="footer-social-btn" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-          <a href="#" class="footer-social-btn" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.77 1.52V6.75a4.85 4.85 0 0 1-1-.06z"/></svg></a>
-          <a href="#" class="footer-social-btn" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        </div>
+        <a class="brand" href="/"><img src="/img/logo-96.webp" width="48" height="48" alt=""><b>Water Boy</b></a>
+        <p>5-gallon water delivered in Elk Grove and nearby south Sacramento. Owned and run by Tallen Cornejo.</p>
       </div>
-      <div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="/">Home</a><a href="/shop">Water Types</a><a href="/water-delivery">Pricing</a><a href="/delivery-areas">Delivery Area</a><a href="/faq">FAQ</a>
-          <a href="/contact">Contact</a></div></div>
-      <div class="footer-col"><h4>Service Area</h4><div class="footer-links"><a href="/delivery-areas">Elk Grove, CA</a><a href="/delivery-areas">Sacramento County</a><a href="/delivery-areas">Zones 1 through 3</a><a href="/delivery-areas">See Full Map</a></div></div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <div class="footer-contact-item"><a href="tel:+19167533866">(916) 753-3866</a></div>
-        <div class="footer-contact-item"><a href="mailto:info@elkgrovewaterboy.com">info@elkgrovewaterboy.com</a></div>
-        <div class="footer-contact-item"><a href="https://maps.google.com/?q=7119+Elk+Grove+Blvd,+Elk+Grove,+CA+95758" target="_blank" rel="noopener">7119 Elk Grove Blvd, Elk Grove CA 95758</a></div>
-        <a href="/order" class="footer-order-btn">ORDER NOW</a>
-      </div>
+      <div><h3>Order</h3><ul><li><a href="/order">Order water</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/dispensers">Dispensers</a></li><li><a href="/my-orders">My orders and plan</a></li></ul></div>
+      <div><h3>Water</h3><ul><li><a href="/reverse-osmosis-water">RO water</a></li><li><a href="/alkaline-water">Alkaline water</a></li><li><a href="/hydrogen-water">Hydrogen water</a></li><li><a href="/water-test">Free water test</a></li><li><a href="/softener-quote">Softener quote</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+19167533866">(916) 753-3866</a></li><li>7119 Elk Grove Blvd<br>Elk Grove, CA 95758</li><li>Deliveries Mon to Sat, 8 AM to 6 PM</li><li><a href="/contact">Send a message</a></li></ul></div>
     </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">&copy; 2024 Water Boy Delivery. All rights reserved.</span>
-      <div class="footer-legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
-    </div>
+    <div class="ftr-bottom"><span>© 2026 Water Boy Delivery LLC</span><span><a href="/delivery-areas">Delivery area</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div>
   </div>
 </footer>
-
-<div id="left-drawer-overlay" class="left-drawer-overlay"></div>
-<aside id="left-drawer" class="left-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div class="left-drawer-header">
-    <span class="left-drawer-title">Navigation</span>
-    <button class="left-drawer-close" id="left-drawer-close" aria-label="Close menu"><svg width="20" height="20" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div class="sbar" id="sbar" aria-hidden="true"><div class="t"><b>5-gallon water, <span data-price="water.ro5.price">$8.99</span></b>First delivery free</div><a class="btn btn-primary btn-sm" href="/order" tabindex="-1">Order</a></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-drawer-close></div>
+  <div class="drawer-panel" role="dialog" aria-label="Menu">
+    <div class="drawer-top"><a class="brand" href="/"><img src="/img/logo-96.webp" width="42" height="42" alt=""><b>Water Boy</b></a><button class="icon-btn" type="button" aria-label="Close menu" data-drawer-close><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span></button></div>
+    <a class="dl" href="/order">Order water <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/pricing">Pricing <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/dispensers">Dispensers <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/delivery-areas">Delivery area <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/water-test">Free water test <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/faq">FAQ <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/about">About <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/contact">Contact <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/my-orders">My orders and plan <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <div class="drawer-foot">
+      <a class="btn btn-ghost btn-block" href="tel:+19167533866"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg></span>Call (916) 753-3866</a>
+      <span>Mon to Sat, 8 AM to 6 PM · 7119 Elk Grove Blvd, Elk Grove</span>
+    </div>
   </div>
-  <nav class="left-drawer-nav">
-    <a href="/" class="left-drawer-link">Home</a>
-    <div class="left-drawer-section-label">Shop &amp; Services</div>
-    <a href="/water-delivery" class="left-drawer-link">Water Delivery</a>
-    <a href="/dispensers" class="left-drawer-link">Dispensers</a>
-    <a href="/bottle-pickup" class="left-drawer-link">Bottle Pickup</a>
-    <a href="/shop" class="left-drawer-link">Shop Products</a>
-    <a href="/alkaline-water" class="left-drawer-link">Alkaline Water</a>
-    <a href="/reverse-osmosis-water" class="left-drawer-link">RO Water</a>
-    <div class="left-drawer-section-label">Company</div>
-    <a href="/about" class="left-drawer-link">About</a>
-    <a href="/contact" class="left-drawer-link">Contact</a>
-    <a href="/faq" class="left-drawer-link">FAQ</a>
-  </nav>
-</aside>
-<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="m18 15-6-6-6 6"/></svg></button>
-
-<script>
-  function toggleFaq(id){var item=document.getElementById(id);var btn=item.querySelector('.faq-question');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open');el.querySelector('.faq-question').setAttribute('aria-expanded','false');});if(!isOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true');}}
-  document.getElementById('hamburger-btn').addEventListener('click',function(){document.getElementById('mobile-menu').classList.add('open');lockBodyScroll();});
-  document.getElementById('mobile-menu-close').addEventListener('click',function(){document.getElementById('mobile-menu').classList.remove('open');unlockBodyScroll();});
-  window.addEventListener('scroll',function(){var b=document.getElementById('back-to-top');if(b)b.classList.toggle('visible',window.scrollY>400);});
-</script>
-<script src="left-menu.js"></script>
-<script src="shared.js"></script>
-<a href="/order" class="sticky-order-btn">ORDER WATER</a>
-</body>
-</html>
-
-
+</div>
+<script src="/prices.js" defer></script><script src="/assets/wb.js" defer></script></body></html>

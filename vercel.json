@@ -1,10 +1,50 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/shop", "destination": "/pricing", "permanent": true },
+    { "source": "/products", "destination": "/dispensers", "permanent": true },
+    { "source": "/water-delivery", "destination": "/order", "permanent": true },
+    { "source": "/dispenser-order", "destination": "/order?product=dispenser", "permanent": true },
+    { "source": "/how-it-works", "destination": "/#how", "permanent": true },
+    { "source": "/bottle-pickup", "destination": "/faq#bottles", "permanent": true },
+    { "source": "/water-filtration", "destination": "/reverse-osmosis-water", "permanent": true },
+    { "source": "/delivery-area", "destination": "/delivery-areas", "permanent": true },
+    { "source": "/water-delivery-pricing.pdf", "destination": "/pricing", "permanent": true },
+    { "source": "/app", "destination": "/", "permanent": true },
+    { "source": "/app/:path*", "destination": "/", "permanent": true },
+    { "source": "/(fix_waterboy\\.py|fix_v3\\.py|fix_mobile\\.py|_batch_update\\.ps1|_final_update\\.ps1|bulk_update\\.js|extract_dispensers\\.js|waterboy-delivery\\.lnk|README\\.md|netlify\\.toml|build\\.py|package\\.json|package-lock\\.json)", "destination": "/", "permanent": false },
+    { "source": "/(src|docs|scripts|lib|\\.claude|\\.netlify)/:path*", "destination": "/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/.well-known/apple-developer-merchantid-domain-association",
       "headers": [{ "key": "Content-Type", "value": "text/plain" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/pricing.md",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
     }
   ]
 }

@@ -1,77 +1,86 @@
-const Stripe = require('stripe');
-
 /* ============================================================
-   create-subscription-checkout.js — Real recurring Stripe billing
-   POST { planName, amount, customerEmail, customerName, successUrl, cancelUrl }
-   -> { url }  (redirect the browser here — Stripe-hosted Checkout)
-
-   Uses Stripe Checkout in subscription mode with an inline price
-   (price_data), so it works immediately with no pre-created Stripe
-   Products/Prices. Stripe's hosted page handles card collection,
-   3D Secure, retries, and subscription lifecycle — the customer is
-   billed automatically every month until they cancel from the
-   confirmation email's "Manage subscription" link or the Stripe
-   customer portal.
+   create-subscription-checkout.js: recurring water plans and dispenser rental.
+   POST { cart, address, contact, delivery, notes, quoteOnly, utm }
+   -> { url, quote }   (redirect the browser to url: Stripe-hosted Checkout)
+   Price and interval come from WB.quote (prices.js): weekly / every 2 weeks /
+   every 4 weeks bill on a Stripe week interval, dispenser rental bills monthly.
+   The browser never supplies an amount or redirect URL.
    ============================================================ */
+const Stripe = require('stripe');
+const { cors, safeOrigin } = require('../lib/cors');
+const { prepare } = require('../lib/order');
+const { windowLabel } = require('../lib/calendar');
+const D = require('../lib/dates');
+const WB = require('../prices.js');
+
+const m = (v) => String(v == null ? '' : v).slice(0, 500);
+
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (cors(req, res, 'POST, OPTIONS')) return;
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
 
   try {
-    const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
-    const {
-      planName, amount, customerEmail, customerName, successUrl, cancelUrl,
-      address, phone, deliveryDay, deliveryWindow,
-    } = req.body || {};
+    const body = req.body || {};
+    const quoteOnly = !!body.quoteOnly;
+    const r = await prepare(body, { quoteOnly });
+    if (r.error) return res.status(r.status || 400).json({ error: r.error, outside: !!r.outside, unknown: !!r.unknown });
+    const { v, quote, miles } = r;
+    if (!quote.recurring) return res.status(400).json({ error: 'Pick a delivery plan or a dispenser rental for subscription checkout.' });
+    if (quoteOnly) return res.status(200).json({ quote });
+    if (!process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'Payments are not available right now. Call ' + WB.store.phone + '.' });
 
-    const amt = Number(amount);
-    if (!planName || !amt || amt <= 0) {
-      return res.status(400).json({ error: 'Missing or invalid planName/amount.' });
-    }
+    const cart = body.cart;
+    const isRent = cart.kind === 'dispenser';
+    const productName = isRent
+      ? quote.lines[0].label
+      : quote.lines[0].label + ', ' + String(quote.planLabel || '').toLowerCase();
+    const planId = isRent ? 'rent' : cart.plan;
+    // asap = today (validated open before cutoff), so the weekday is today's.
+    const firstDate = v.date;
+    const deliveryDay = D.WEEKDAYS[D.dow(firstDate)];
 
-    const origin = req.headers.origin || 'https://www.elkgrovewaterboy.com';
-
-    // Stored on the Subscription so the /api/stripe-webhook handler can build
-    // a Google Calendar event for every renewal, not just the first delivery.
-    const deliveryMeta = {
-      customerName: customerName || '',
-      planName,
-      address: address || '',
-      phone: phone || '',
-      deliveryDay: deliveryDay || '',
-      deliveryWindow: deliveryWindow || '',
+    // Stored on the Subscription so /api/stripe-webhook can calendar every
+    // renewal. Legacy keys (customerName, planName, deliveryWindow) are kept
+    // because api/auth.js and the account pages read them.
+    const meta = {
+      name: m(v.name), customerName: m(v.name), phone: v.phone, email: v.email,
+      address: m(v.fullAddress), zip: v.zip,
+      window: v.window.id, deliveryWindow: m(windowLabel(v.window)),
+      firstDate, deliveryDay, asap: v.asap ? '1' : '0',
+      plan: planId, planName: m(productName),
+      items: m(quote.lines.map((l) => l.label).join('; ')),
+      miles: miles.toFixed(1), fee: String(quote.fee), notes: m(v.notes),
+      utm_source: v.utm.source, utm_medium: v.utm.medium, utm_campaign: v.utm.campaign
     };
 
+    const origin = safeOrigin(req);
+    const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       payment_method_types: ['card'],
-      customer_email: customerEmail || undefined,
+      customer_email: v.email,
+      phone_number_collection: { enabled: false },
       line_items: [{
         price_data: {
           currency: 'usd',
           product_data: {
-            name: planName,
-            description: 'Water Boy Delivery — recurring monthly plan',
+            name: productName,
+            description: isRent ? 'Water Boy Delivery. Billed monthly, delivery and setup included.' : 'Water Boy Delivery. Billed each delivery, cancel anytime.'
           },
-          unit_amount: Math.round(amt * 100),
-          recurring: { interval: 'month' },
+          unit_amount: Math.round(quote.total * 100),
+          recurring: { interval: quote.interval, interval_count: quote.count }
         },
-        quantity: 1,
+        quantity: 1
       }],
-      subscription_data: {
-        metadata: deliveryMeta,
-      },
-      metadata: deliveryMeta,
-      allow_promotion_codes: true,
-      success_url: successUrl || (origin + '/my-orders?subscribed=1'),
-      cancel_url: cancelUrl || (origin + '/order'),
+      subscription_data: { metadata: meta },
+      metadata: meta,
+      allow_promotion_codes: false,
+      success_url: origin + '/thanks?type=sub&v=' + quote.total + '&session_id={CHECKOUT_SESSION_ID}',
+      cancel_url: origin + '/order'
     });
-
-    res.status(200).json({ url: session.url, id: session.id });
+    return res.status(200).json({ url: session.url, quote });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('create-subscription-checkout:', err.message);
+    return res.status(500).json({ error: 'Could not start checkout. Please try again or call ' + WB.store.phone + '.' });
   }
 };

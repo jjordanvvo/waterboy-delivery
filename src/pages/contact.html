@@ -1,0 +1,18 @@
+<!--{"title":"Contact Water Boy Delivery | (916) 753-3866, Elk Grove","desc":"Call (916) 753-3866 or send a message. Water Boy Delivery, 7119 Elk Grove Blvd, Elk Grove, CA. Deliveries Mon to Sat, 8 AM to 6 PM.","path":"/contact"}-->
+<section class="phero"><div class="wrap"><h1>Contact us</h1><p class="lead">The fastest way is a call: {{store.phone}}. Or send a message and we'll get back to you by phone or email.</p></div></section>
+<section class="band"><div class="wrap split" style="align-items:start">
+  <form class="card" data-lead="contact" data-ok="Thanks, your message is in. We'll reply by phone or email." novalidate style="display:grid;gap:16px">
+    <h2 style="font-size:32px">Send a message</h2>
+    <div class="frow two"><div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name"></div><div class="field"><label for="c-phone">Phone</label><input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+    <div class="field"><label for="c-email">Email <span class="hint">(phone or email is enough)</span></label><input class="input" id="c-email" name="email" type="email" autocomplete="email"></div>
+    <div class="field"><label for="c-msg">Message</label><textarea class="input" id="c-msg" name="message" maxlength="1500"></textarea></div>
+    <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-primary btn-lg" type="submit">Send message</button>
+    <div class="form-result" role="status" aria-live="polite"></div>
+  </form>
+  <div style="display:grid;gap:16px">
+    <div class="card"><h3>{{i:phone}} Call</h3><p><a href="tel:{{store.phoneHref}}" style="font-size:22px;font-weight:800">{{store.phone}}</a></p><p>{{store.hours}}</p></div>
+    <div class="card"><h3>{{i:map-pin}} Address</h3><p>{{store.street}}<br>Elk Grove, CA 95758</p><p><a class="link-arrow" href="https://maps.google.com/?q=7119+Elk+Grove+Blvd,+Elk+Grove,+CA+95758" rel="noopener">Open in Maps {{i:arrow-right}}</a></p></div>
+    <div class="card"><h3>{{i:repeat}} Changing a plan?</h3><p>Update your card, change or cancel on <a href="/manage-subscription">Manage my plan</a>.</p></div>
+  </div>
+</div></section>

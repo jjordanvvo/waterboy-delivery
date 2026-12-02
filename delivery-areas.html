@@ -1,291 +1,137 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
-  <script src="account.js"></script>
-  <title>Delivery Areas | Water Boy Elk Grove</title>
-  <meta name="description" content="We deliver to Elk Grove, Sacramento, Rancho Cordova, Wilton, Galt, Florin, and surrounding areas. See delivery zones and pricing.">
-  <link rel="canonical" href="https://www.elkgrovewaterboy.com/delivery-areas">
-  <meta property="og:title" content="Delivery Areas | Water Boy Elk Grove">
-  <meta property="og:description" content="We deliver to Elk Grove, Sacramento, Rancho Cordova, Wilton, Galt, Florin, and surrounding areas. See delivery zones and pricing.">
-  <meta property="og:image" content="https://www.elkgrovewaterboy.com/favicon-512.png">
-  <meta property="og:url" content="https://www.elkgrovewaterboy.com/delivery-areas">
-  <meta property="og:type" content="website">
-  <style>
-    .zone-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-bottom: 40px; }
-    .zone-card { background: #FFFFFF; border-radius: 16px; border: 1px solid var(--color-border); box-shadow: 0 8px 24px rgba(0,0,0,0.06); padding: 32px 24px; transition: transform 0.3s, box-shadow 0.3s; }
-    .zone-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.10); }
-    .zone-badge { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-primary); margin-bottom: 8px; font-family: 'Poppins', sans-serif; }
-    .zone-name { font-size: 22px; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
-    .zone-range { font-size: 14px; color: var(--color-text-muted); margin-bottom: 20px; }
-    .zone-price { font-size: 40px; font-weight: 700; color: var(--color-primary); line-height: 1; margin-bottom: 4px; font-family: 'Poppins', sans-serif; }
-    .zone-price.free { color: var(--color-success); }
-    .zone-price-sub { font-size: 13px; color: var(--color-text-muted); }
-    .cities-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
-    .city-item { background: #FFFFFF; border-radius: 12px; border: 1px solid var(--color-border); padding: 20px 24px; }
-    .city-name { font-size: 16px; font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
-    .city-zone { font-size: 13px; color: var(--color-primary); font-weight: 500; }
-    .zone-note { font-size: 14px; color: var(--color-text-muted); padding: 16px 20px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface-alt); max-width: 640px; }
-    @media (max-width: 900px) { .zone-cards { grid-template-columns: repeat(2,1fr); } .cities-grid { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 560px) { .zone-cards { grid-template-columns: 1fr; } .cities-grid { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Water Delivery Area and Fees: Elk Grove & South Sacramento | Water Boy</title>
+<meta name="description" content="We deliver within 9 miles of 7119 Elk Grove Blvd: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. Fees $2.99 to $11.99.">
+<link rel="canonical" href="https://www.elkgrovewaterboy.com/delivery-areas">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A2B66">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Water Boy Delivery">
+<meta property="og:title" content="Water Delivery Area and Fees: Elk Grove & South Sacramento | Water Boy">
+<meta property="og:description" content="We deliver within 9 miles of 7119 Elk Grove Blvd: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton. Fees $2.99 to $11.99.">
+<meta property="og:url" content="https://www.elkgrovewaterboy.com/delivery-areas">
+<meta property="og:image" content="https://www.elkgrovewaterboy.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/wb.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://www.elkgrovewaterboy.com/#business", "name": "Water Boy Delivery", "url": "https://www.elkgrovewaterboy.com/", "telephone": "+1-916-753-3866", "image": "https://www.elkgrovewaterboy.com/img/og.jpg", "logo": "https://www.elkgrovewaterboy.com/img/logo-512.webp", "description": "5-gallon and 3-gallon RO, alkaline and hydrogen water delivered in Elk Grove, CA and nearby south Sacramento, Mon to Sat. Brio dispensers to buy or rent.", "address": {"@type": "PostalAddress", "streetAddress": "7119 Elk Grove Blvd", "addressLocality": "Elk Grove", "addressRegion": "CA", "postalCode": "95758", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.40903, "longitude": -121.42073}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00"}], "areaServed": {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 38.40903, "longitude": -121.42073}, "geoRadius": "14484"}, "priceRange": "$"}</script>
 
-  <!-- Meta Pixel -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1048330378091916');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1048330378091916&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1048330378091916');fbq('track','PageView');</script>
 </head>
-<body>
-
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo-link"><img src="Images%20for%20Menu/Images%20for%20Menu/LOGO%20(1).PNG" alt="Water Boy Delivery" width="140" height="56" loading="lazy"></a>
-    <span class="navbar-center-title">WATER BOY</span>
-    <div class="nav-links-center">
-      <a href="/" class="nav-link">Home</a>
-      <a href="/shop" class="nav-link">Water Types</a>
-      <a href="/water-delivery" class="nav-link">Pricing</a>
-      <a href="/delivery-areas" class="nav-link">Delivery Area</a>
-      <a href="/about" class="nav-link">About</a>
-      <a href="/faq" class="nav-link">FAQ</a>
-      <a href="/contact" class="nav-link">Contact</a>
-    </div>
-    <div class="nav-right">
-      <button id="cart-btn" class="nav-cart-btn" onclick="typeof openCartDrawer==='function'?openCartDrawer():null" aria-label="Cart"><svg width="20" height="20" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span id="cart-count">0</span></button>
-      <a href="/order" class="nav-order-btn">ORDER NOW</a>
-      <button class="nav-hamburger" id="hamburger-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+<body class=""><a class="sr" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Water Boy Delivery home"><img src="/img/logo-96.webp" width="48" height="48" alt=""><b>Water Boy</b></a>
+    <nav class="nav" aria-label="Main"><a href="/pricing">Pricing</a><a href="/dispensers">Dispensers</a><a href="/delivery-areas" aria-current=page>Delivery area</a><a href="/water-test">Free water test</a><a href="/faq">FAQ</a></nav>
+    <div class="hdr-right">
+      <a class="hdr-phone" href="tel:+19167533866"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg></span>(916) 753-3866</a>
+      <a class="btn btn-primary btn-sm" href="/order">Order water</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-drawer-open><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 12h16M4 19h16"/></svg></span></button>
     </div>
   </div>
-</nav>
-
-<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div class="mobile-menu-header">
-    <a href="/" class="nav-logo-link"><img src="Images%20for%20Menu/Images%20for%20Menu/LOGO%20(1).PNG" alt="Water Boy Delivery" width="110" height="44" loading="lazy"></a>
-    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</header>
+<main id="main"><section class="phero"><div class="wrap"><h1>Where we deliver</h1><p class="lead">Anywhere within 9 miles of 7119 Elk Grove Blvd in Elk Grove, Monday to Saturday. The fee depends on distance, and your first one-time order ships free.</p></div></section>
+<section class="band"><div class="wrap split" style="align-items:start">
+  <div class="map"><svg viewBox="0 0 600 600" role="img" aria-label="Map of the 9-mile delivery area around 7119 Elk Grove Blvd">
+<defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1E88E5" stop-opacity=".28"/><stop offset="1" stop-color="#1E88E5" stop-opacity=".08"/></radialGradient></defs>
+<rect width="600" height="600" fill="#E8F2FD"/>
+<path d="M0 0V600M0 0H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M50 0V600M0 50H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M100 0V600M0 100H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M150 0V600M0 150H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M200 0V600M0 200H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M250 0V600M0 250H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M300 0V600M0 300H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M350 0V600M0 350H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M400 0V600M0 400H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M450 0V600M0 450H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M500 0V600M0 500H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M550 0V600M0 550H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M600 0V600M0 600H600" stroke="#D5E2F1" stroke-width="1"/>
+<path d="M248 649 L243 406 L229 285 L211 205 L211 16" fill="none" stroke="#BBCDE6" stroke-width="5" stroke-linecap="round"/>
+<path d="M449 649 L391 447 L327 312 L306 218 L264 110 L248 16" fill="none" stroke="#BBCDE6" stroke-width="5" stroke-linecap="round"/>
+<circle cx="300" cy="300" r="176" fill="url(#rg)" stroke="#0D47A1" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="300" cy="300" r="58" fill="none" stroke="#0D47A1" stroke-opacity=".28" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="117" fill="none" stroke="#0D47A1" stroke-opacity=".28" stroke-width="1.5"/>
+<text x="237" y="304" text-anchor="end" style="font-size:11px">3 mi</text>
+<text x="178" y="304" text-anchor="end" style="font-size:11px">6 mi</text>
+<text x="119" y="304" text-anchor="end" style="font-size:11px">9 mi</text>
+<g><circle cx="276" cy="279" r="4.5" fill="#0D47A1"/><text x="267" y="283" text-anchor="end">Laguna</text></g>
+<g><circle cx="352" cy="301" r="4.5" fill="#0D47A1"/><text x="360" y="319" text-anchor="start">Old Town Elk Grove</text></g>
+<g><circle cx="332" cy="339" r="4.5" fill="#0D47A1"/><text x="340" y="353" text-anchor="start">East Franklin</text></g>
+<g><circle cx="282" cy="223" r="4.5" fill="#0D47A1"/><text x="290" y="227" text-anchor="start">Valley Hi</text></g>
+<g><circle cx="313" cy="183" r="4.5" fill="#0D47A1"/><text x="321" y="187" text-anchor="start">Florin</text></g>
+<g><circle cx="378" cy="225" r="4.5" fill="#0D47A1"/><text x="386" y="229" text-anchor="start">Vineyard</text></g>
+<g><circle cx="224" cy="222" r="4.5" fill="#0D47A1"/><text x="215" y="226" text-anchor="end">Meadowview</text></g>
+<g><circle cx="193" cy="184" r="4.5" fill="#0D47A1"/><text x="184" y="188" text-anchor="end">Pocket</text></g>
+<g><circle cx="457" cy="293" r="4.5" fill="#0D47A1"/><text x="448" y="285" text-anchor="end">Wilton</text></g>
+<g><circle cx="258" cy="353" r="4.5" fill="#0D47A1"/><text x="249" y="357" text-anchor="end">Franklin</text></g>
+<g class="out"><circle cx="428" cy="508" r="4.5" fill="none" stroke="#6B7A92" stroke-width="2"/><text x="419" y="512" text-anchor="end">Galt (13 mi)</text></g>
+<g class="out"><circle cx="425" cy="58" r="4.5" fill="none" stroke="#6B7A92" stroke-width="2"/><text x="416" y="76" text-anchor="end">Rancho Cordova (14 mi)</text></g>
+<g class="out"><circle cx="222" cy="68" r="4.5" fill="none" stroke="#6B7A92" stroke-width="2"/><text x="231" y="62" text-anchor="start">Downtown Sacramento (13 mi)</text></g>
+<circle cx="300" cy="300" r="11" fill="#0A2B66" stroke="#fff" stroke-width="3"/><text x="300" y="330" text-anchor="middle" style="font-size:14px">Water Boy</text></svg></div>
+  <div>
+    <h2 style="font-size:38px">Check your ZIP</h2>
+    <form class="zipline" data-zipcheck style="margin:16px 0;flex-wrap:wrap"><label class="sr" for="dz">ZIP code</label><input class="input" id="dz" inputmode="numeric" maxlength="5" placeholder="95758" autocomplete="postal-code"><button class="btn btn-primary" type="submit">Check</button><div class="zipmsg" aria-live="polite" style="flex-basis:100%"></div></form>
+    <p>A ZIP gives an estimate. At checkout we price delivery from your exact street address.</p>
+    <h3 style="margin-top:26px">Inside our area</h3>
+    <ul class="cities" style="margin-top:10px"><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Elk Grove</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Laguna</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>East Franklin</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Franklin</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Vineyard</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Valley Hi</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Florin</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Meadowview</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Pocket</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg></span>Most of Wilton</li></ul>
+    <h3 style="margin-top:22px">Outside it (call us)</h3>
+    <ul class="cities no" style="margin-top:10px"><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>Galt</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>Rancho Cordova</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>Downtown Sacramento</li><li><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span>Folsom</li></ul>
+    <p style="margin-top:14px">Just past the line? Call (916) 753-3866 and ask.</p>
   </div>
-  <nav class="mobile-nav-links">
-    <a href="/" class="mobile-nav-link">Home</a>
-    <a href="/shop" class="mobile-nav-link">Water Types</a>
-    <a href="/water-delivery" class="mobile-nav-link">Pricing</a>
-    <a href="/delivery-areas" class="mobile-nav-link">Delivery Area</a>
-    <a href="/about" class="mobile-nav-link">About</a>
-    <a href="/faq" class="mobile-nav-link">FAQ</a>
-    <a href="/contact" class="mobile-nav-link">Contact</a>
-  </nav>
-  <a href="/order" class="mobile-order-btn">ORDER NOW</a>
-</div>
-
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <span class="page-hero-label">Service Area</span>
-    <h1>Delivery Areas.</h1>
-    <p>Serving Elk Grove, Sacramento County, and surrounding areas. Simple, distance-based delivery pricing.</p>
-  </div>
-</div>
-
-<section class="section section-white">
-  <div class="container">
-    <span class="section-label">Delivery Zones</span>
-    <h2 style="margin-bottom:12px;">Distance-based delivery fees.</h2>
-    <p style="color:var(--color-text-muted);max-width:640px;margin-bottom:48px;">Delivery fees are based on straight-line distance from our warehouse at 7119 Elk Grove Blvd, Elk Grove, CA 95758 &mdash; from $2.99 within 1 mile up to $11.99 at 9 miles. Enter your address at checkout to see your exact delivery fee.</p>
-    <div class="zone-cards">
-      <div class="zone-card">
-        <div class="zone-badge">Zone 1</div>
-        <div class="zone-name">Close By</div>
-        <div class="zone-range">1 - 3 miles</div>
-        <div class="zone-price">$2.99 - $5.99</div>
-        <div class="zone-price-sub">Per delivery</div>
-      </div>
-      <div class="zone-card">
-        <div class="zone-badge">Zone 2</div>
-        <div class="zone-name">Standard Delivery</div>
-        <div class="zone-range">4 - 6 miles</div>
-        <div class="zone-price">$6.99 - $8.99</div>
-        <div class="zone-price-sub">Per delivery</div>
-      </div>
-      <div class="zone-card">
-        <div class="zone-badge">Zone 3</div>
-        <div class="zone-name">Extended Delivery</div>
-        <div class="zone-range">7 - 9 miles</div>
-        <div class="zone-price">$9.99 - $11.99</div>
-        <div class="zone-price-sub">Per delivery</div>
-      </div>
-      <div class="zone-card" style="background:var(--color-surface-alt);">
-        <div class="zone-badge" style="color:var(--color-text-muted);">Beyond 9 Miles</div>
-        <div class="zone-name">Beyond 9 Miles</div>
-        <div class="zone-range">We may still be able to help</div>
-        <div class="zone-price" style="font-size:28px;">Custom Quote</div>
-        <div class="zone-price-sub"><a href="tel:+19167533866" style="color:var(--color-primary);font-weight:600;">(916) 753-3866</a></div>
-      </div>
-    </div>
-    <div style="max-width:520px;margin:0 auto 8px;background:#FFFFFF;border:1px solid var(--color-border);border-radius:16px;padding:24px 28px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--color-primary);margin-bottom:14px;text-align:center;">Exact Fee by Distance</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:15px;">
-        <div style="display:flex;justify-content:space-between;"><span>1 mile</span><strong>$2.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>2 miles</span><strong>$3.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>3 miles</span><strong>$5.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>4 miles</span><strong>$6.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>5 miles</span><strong>$7.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>6 miles</span><strong>$8.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>7 miles</span><strong>$9.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>8 miles</span><strong>$10.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>9 miles</span><strong>$11.99</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span>Beyond 9 mi</span><strong>Call us</strong></div>
-      </div>
-    </div>
-    <p class="zone-note">Exact fees are calculated from our warehouse at <strong>7119 Elk Grove Blvd, Elk Grove, CA 95758</strong>. Enter your address at checkout to see your delivery fee.</p>
-  </div>
-</section>
-
-<section class="section section-white">
-  <div class="container">
-    <span class="section-label">Neighborhoods We Serve</span>
-    <h2 style="margin-bottom:12px;">Exact Neighborhoods by Zone</h2>
-    <p style="color:var(--color-text-muted);max-width:640px;margin-bottom:48px;">Here is a breakdown of the specific neighborhoods in each delivery zone.</p>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:40px;">
-      <div style="background:#FFFFFF;border:1px solid var(--color-border);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--color-success);margin-bottom:6px;">Zone 1 - $2.99 to $5.99 Delivery</div>
-        <div style="font-size:18px;font-weight:600;color:var(--color-text);margin-bottom:4px;">1 to 3 Miles</div>
-        <p style="font-size:14px;color:var(--color-text-muted);margin-bottom:0;">Elk Grove, Laguna, part of Wilton</p>
-      </div>
-      <div style="background:#FFFFFF;border:1px solid var(--color-border);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--color-primary);margin-bottom:6px;">Zone 2 - $6.99 to $8.99 Delivery</div>
-        <div style="font-size:18px;font-weight:600;color:var(--color-text);margin-bottom:4px;">4 to 6 Miles</div>
-        <p style="font-size:14px;color:var(--color-text-muted);margin-bottom:0;">Rancho Cordova, Galt, Wilton, Florin (partial), part of Laguna</p>
-      </div>
-      <div style="background:#FFFFFF;border:1px solid var(--color-border);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--color-primary);margin-bottom:6px;">Zone 3 - $9.99 to $11.99 Delivery</div>
-        <div style="font-size:18px;font-weight:600;color:var(--color-text);margin-bottom:4px;">7 to 9 Miles</div>
-        <p style="font-size:14px;color:var(--color-text-muted);margin-bottom:0;">South Sacramento, North Galt, surrounding areas</p>
-      </div>
-      <div style="background:var(--color-surface-alt);border:1px solid var(--color-border);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--color-text-muted);margin-bottom:6px;">Outside Zone</div>
-        <div style="font-size:18px;font-weight:600;color:var(--color-text);margin-bottom:4px;">Beyond 9 Miles</div>
-        <p style="font-size:14px;color:var(--color-text-muted);margin-bottom:8px;">We may still be able to help in your area.</p>
-        <a href="tel:+19167533866" style="font-size:14px;font-weight:600;color:var(--color-primary);">(916) 753-3866</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container">
-    <span class="section-label">Cities We Serve</span>
-    <h2 style="margin-bottom:40px;">Do we deliver to you?</h2>
-    <div class="cities-grid">
-      <div class="city-item"><div class="city-name">Elk Grove</div><div class="city-zone">Zone 1 - $2.99</div></div>
-      <div class="city-item"><div class="city-name">Laguna</div><div class="city-zone">Zone 1 - $2.99</div></div>
-      <div class="city-item"><div class="city-name">Laguna West</div><div class="city-zone">Zone 1 - $2.99</div></div>
-      <div class="city-item"><div class="city-name">Laguna Hills</div><div class="city-zone">Zone 1 - $2.99</div></div>
-      <div class="city-item"><div class="city-name">Sacramento</div><div class="city-zone">Zone 2 - 3</div></div>
-      <div class="city-item"><div class="city-name">Rancho Cordova</div><div class="city-zone">Zone 2 - 3</div></div>
-      <div class="city-item"><div class="city-name">Wilton</div><div class="city-zone">Zone 2 - 3</div></div>
-      <div class="city-item"><div class="city-name">Galt</div><div class="city-zone">Zone 3</div></div>
-      <div class="city-item"><div class="city-name">Florin</div><div class="city-zone">Zone 2 - 3</div></div>
-      <div class="city-item"><div class="city-name">Vineyard</div><div class="city-zone">Zone 2</div></div>
-      <div class="city-item"><div class="city-name">Cosumnes</div><div class="city-zone">Zone 2</div></div>
-      <div class="city-item"><div class="city-name">Beyond 9 Miles</div><div class="city-zone">Custom Quote</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-primary text-center">
-  <div class="container">
-    <h2 style="color:#FFFFFF;margin-bottom:16px;">Ready to order?</h2>
-    <p style="color:rgba(255,255,255,0.85);max-width:520px;margin:0 auto 16px;font-size:18px;">Enter your address at checkout. We'll confirm your delivery zone and fee when we call to schedule your first drop-off.</p>
-    <p style="color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:40px;">Zone 1 (1-3 mi): $2.99-$5.99 &nbsp;&middot;&nbsp; Zone 2 (4-6 mi): $6.99-$8.99 &nbsp;&middot;&nbsp; Zone 3 (7-9 mi): $9.99-$11.99</p>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-      <a href="/order" class="btn-inverted">SCHEDULE DELIVERY</a>
-      <a href="tel:+19167533866" class="btn-ghost-white">Call (916) 753-3866</a>
-    </div>
-  </div>
-</section>
-
-<footer id="footer">
-  <div class="footer-inner">
-    <div class="footer-grid">
+</div></section>
+<section class="band sky"><div class="wrap split" style="align-items:start">
+  <div><h2>Fees by distance</h2><p class="lead">Measured in a straight line from the store. Plans pay the fee once each cycle.</p><a class="btn btn-primary" href="/order" style="margin-top:12px">Start an order</a></div>
+  <div class="tscroll"><table class="ptable">
+    <thead><tr><th>Distance</th><th style="text-align:right">Fee</th></tr></thead>
+    <tbody>
+      <tr><td>Up to 1 mile</td><td class="p"><span data-price="delivery.tiers.0.1">$2.99</span></td></tr><tr><td>1 to 2 miles</td><td class="p"><span data-price="delivery.tiers.1.1">$3.99</span></td></tr><tr><td>2 to 3 miles</td><td class="p"><span data-price="delivery.tiers.2.1">$5.99</span></td></tr>
+      <tr><td>3 to 4 miles</td><td class="p"><span data-price="delivery.tiers.3.1">$6.99</span></td></tr><tr><td>4 to 5 miles</td><td class="p"><span data-price="delivery.tiers.4.1">$7.99</span></td></tr><tr><td>5 to 6 miles</td><td class="p"><span data-price="delivery.tiers.5.1">$8.99</span></td></tr>
+      <tr><td>6 to 7 miles</td><td class="p"><span data-price="delivery.tiers.6.1">$9.99</span></td></tr><tr><td>7 to 8 miles</td><td class="p"><span data-price="delivery.tiers.7.1">$10.99</span></td></tr><tr><td>8 to 9 miles</td><td class="p"><span data-price="delivery.tiers.8.1">$11.99</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+</main><footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
       <div>
-        <img src="/LOGOnotext.PNG" alt="Water Boy Delivery logo" width="auto" height="56" loading="lazy" style="height: 56px; width: auto; display: block;">
-        <p class="footer-tagline">Fresh Water Fast Delivery.</p>
-        <div class="footer-social">
-          <a href="#" class="footer-social-btn" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" class="footer-social-btn" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-          <a href="#" class="footer-social-btn" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.77 1.52V6.75a4.85 4.85 0 0 1-1-.06z"/></svg></a>
-          <a href="#" class="footer-social-btn" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        </div>
+        <a class="brand" href="/"><img src="/img/logo-96.webp" width="48" height="48" alt=""><b>Water Boy</b></a>
+        <p>5-gallon water delivered in Elk Grove and nearby south Sacramento. Owned and run by Tallen Cornejo.</p>
       </div>
-      <div class="footer-col"><h4>Quick Links</h4><div class="footer-links"><a href="/">Home</a><a href="/shop">Water Types</a><a href="/water-delivery">Pricing</a><a href="/delivery-areas">Delivery Area</a><a href="/faq">FAQ</a>
-          <a href="/contact">Contact</a></div></div>
-      <div class="footer-col"><h4>Service Area</h4><div class="footer-links"><a href="/delivery-areas">Elk Grove, CA</a><a href="/delivery-areas">Sacramento County</a><a href="/delivery-areas">Zones 1 through 3</a><a href="/delivery-areas">See Full Map</a></div></div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <div class="footer-contact-item"><a href="tel:+19167533866">(916) 753-3866</a></div>
-        <div class="footer-contact-item"><a href="mailto:info@elkgrovewaterboy.com">info@elkgrovewaterboy.com</a></div>
-        <div class="footer-contact-item"><a href="https://maps.google.com/?q=7119+Elk+Grove+Blvd,+Elk+Grove,+CA+95758" target="_blank" rel="noopener">7119 Elk Grove Blvd, Elk Grove CA 95758</a></div>
-        <a href="/order" class="footer-order-btn">ORDER NOW</a>
-      </div>
+      <div><h3>Order</h3><ul><li><a href="/order">Order water</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/dispensers">Dispensers</a></li><li><a href="/my-orders">My orders and plan</a></li></ul></div>
+      <div><h3>Water</h3><ul><li><a href="/reverse-osmosis-water">RO water</a></li><li><a href="/alkaline-water">Alkaline water</a></li><li><a href="/hydrogen-water">Hydrogen water</a></li><li><a href="/water-test">Free water test</a></li><li><a href="/softener-quote">Softener quote</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+19167533866">(916) 753-3866</a></li><li>7119 Elk Grove Blvd<br>Elk Grove, CA 95758</li><li>Deliveries Mon to Sat, 8 AM to 6 PM</li><li><a href="/contact">Send a message</a></li></ul></div>
     </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">&copy; 2024 Water Boy Delivery. All rights reserved.</span>
-      <div class="footer-legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
-    </div>
+    <div class="ftr-bottom"><span>© 2026 Water Boy Delivery LLC</span><span><a href="/delivery-areas">Delivery area</a> · <a href="/faq">FAQ</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div>
   </div>
 </footer>
-
-<div id="left-drawer-overlay" class="left-drawer-overlay"></div>
-<aside id="left-drawer" class="left-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div class="left-drawer-header">
-    <span class="left-drawer-title">Navigation</span>
-    <button class="left-drawer-close" id="left-drawer-close" aria-label="Close menu"><svg width="20" height="20" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div class="sbar" id="sbar" aria-hidden="true"><div class="t"><b>5-gallon water, <span data-price="water.ro5.price">$8.99</span></b>First delivery free</div><a class="btn btn-primary btn-sm" href="/order" tabindex="-1">Order</a></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-drawer-close></div>
+  <div class="drawer-panel" role="dialog" aria-label="Menu">
+    <div class="drawer-top"><a class="brand" href="/"><img src="/img/logo-96.webp" width="42" height="42" alt=""><b>Water Boy</b></a><button class="icon-btn" type="button" aria-label="Close menu" data-drawer-close><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></span></button></div>
+    <a class="dl" href="/order">Order water <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/pricing">Pricing <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/dispensers">Dispensers <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/delivery-areas">Delivery area <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/water-test">Free water test <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/faq">FAQ <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/about">About <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/contact">Contact <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <a class="dl" href="/my-orders">My orders and plan <span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg></span></a>
+    <div class="drawer-foot">
+      <a class="btn btn-ghost btn-block" href="tel:+19167533866"><span class="ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg></span>Call (916) 753-3866</a>
+      <span>Mon to Sat, 8 AM to 6 PM · 7119 Elk Grove Blvd, Elk Grove</span>
+    </div>
   </div>
-  <nav class="left-drawer-nav">
-    <a href="/" class="left-drawer-link">Home</a>
-    <div class="left-drawer-section-label">Shop &amp; Services</div>
-    <a href="/water-delivery" class="left-drawer-link">Water Delivery</a>
-    <a href="/dispensers" class="left-drawer-link">Dispensers</a>
-    <a href="/bottle-pickup" class="left-drawer-link">Bottle Pickup</a>
-    <a href="/shop" class="left-drawer-link">Shop Products</a>
-    <a href="/alkaline-water" class="left-drawer-link">Alkaline Water</a>
-    <a href="/reverse-osmosis-water" class="left-drawer-link">RO Water</a>
-    <div class="left-drawer-section-label">Company</div>
-    <a href="/about" class="left-drawer-link">About</a>
-    <a href="/contact" class="left-drawer-link">Contact</a>
-    <a href="/faq" class="left-drawer-link">FAQ</a>
-  </nav>
-</aside>
-<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="m18 15-6-6-6 6"/></svg></button>
-
-<script>
-  document.getElementById('hamburger-btn').addEventListener('click',function(){document.getElementById('mobile-menu').classList.add('open');lockBodyScroll();});
-  document.getElementById('mobile-menu-close').addEventListener('click',function(){document.getElementById('mobile-menu').classList.remove('open');unlockBodyScroll();});
-  window.addEventListener('scroll',function(){var b=document.getElementById('back-to-top');if(b)b.classList.toggle('visible',window.scrollY>400);});
-</script>
-<script src="left-menu.js"></script>
-<script src="shared.js"></script>
-<a href="/order" class="sticky-order-btn">ORDER WATER</a>
-</body>
-</html>
-
-
+</div>
+<script src="/prices.js" defer></script><script src="/assets/wb.js" defer></script></body></html>

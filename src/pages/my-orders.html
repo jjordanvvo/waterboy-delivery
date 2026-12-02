@@ -1,0 +1,47 @@
+<!--{"title":"My Orders | Water Boy Delivery","desc":"Sign in to see your Water Boy Delivery order history and upcoming deliveries.","path":"/my-orders","robots":"noindex,follow","head":"<link rel=\"stylesheet\" href=\"/assets/account.css\">","scripts":["/assets/account-pages.js"]}-->
+<section class="phero">
+  <div class="wrap">
+    <h1>My orders</h1>
+    <p class="lead">See what we've delivered and what's coming up.</p>
+  </div>
+</section>
+<section class="band tight" data-page="my-orders" data-nosbar>
+  <div class="wrap acct">
+    <div class="note hidden" data-subscribed style="margin-bottom:24px">{{i:check}}<div><b>Your plan is set up.</b> It can take a minute for your first order to show here. You'll also get a receipt from Stripe by email.</div></div>
+
+    <div data-gate class="acct-card hidden">
+      <h2>Sign in to see your orders</h2>
+      <p>Use the email you ordered with. New here? Create an account and your orders will show up under that email.</p>
+      <div class="seg acct-tabs" role="group" aria-label="Sign in or create account">
+        <button type="button" data-mode="signin" aria-pressed="true">Sign in</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+      <form class="acct-form" data-auth novalidate>
+        <div class="frow two hidden" data-signup-only>
+          <div class="field"><label for="fn">First name</label><input class="input" id="fn" name="firstName" autocomplete="given-name"></div>
+          <div class="field"><label for="ln">Last name</label><input class="input" id="ln" name="lastName" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label for="em">Email</label><input class="input" id="em" name="email" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="field hidden" data-signup-only><label for="ph">Phone <span class="hint">(optional)</span></label><input class="input" id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="pw">Password</label><input class="input" id="pw" name="password" type="password" autocomplete="current-password"><span class="hint hidden" data-signup-only>At least 8 characters.</span></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" data-auth-submit>Sign in</button>
+        <div class="acct-msg" data-auth-msg aria-live="polite"></div>
+      </form>
+      <p class="muted" style="margin:20px 0 0;font-size:15px">Ordered without an account? Call <a href="tel:{{store.phoneHref}}">{{store.phone}}</a> and we'll look it up.</p>
+    </div>
+
+    <div data-view class="hidden">
+      <div class="acct-bar">
+        <p data-who></p>
+        <button class="btn btn-ghost btn-sm" type="button" data-logout>Sign out</button>
+      </div>
+      <div class="note" style="margin-bottom:24px">{{i:phone}}<div>Need to change a delivery? Call <a href="tel:{{store.phoneHref}}">{{store.phone}}</a>. Plans can be paused or cancelled on <a href="/manage-subscription">Manage plan</a>.</div></div>
+      <div class="olist" data-list aria-live="polite"></div>
+      <div class="acct-card hidden" data-empty>
+        <h2>No orders yet</h2>
+        <p>Nothing is saved under this email. If you ordered with a different email, sign in with that one.</p>
+        <a class="btn btn-primary" href="/order">Order water</a>
+      </div>
+    </div>
+  </div>
+</section>
