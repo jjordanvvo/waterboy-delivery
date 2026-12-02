@@ -1,45 +1,52 @@
 <!--{"title":"Waterboy | 5-Gallon Water Delivery on a Schedule in Elk Grove, CA","desc":"RO and alkaline water delivered to your door in Elk Grove every week, two weeks or four. $8.99 a 5-gallon bottle, no deposit, no contract, first delivery free.","path":"/","nav":"home","body":"page-home","head":"<link rel=\"stylesheet\" href=\"/assets/home.css\">","scripts":["/assets/home.js"],"schema":[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a delivery plan work?","acceptedAnswer":{"@type":"Answer","text":"Pick your water, how many bottles and how often: every week, every 2 weeks or every 4 weeks. We deliver the same order on the same weekday and in the same window each time, and you're charged once per delivery."}},{"@type":"Question","name":"Is there a bottle deposit?","acceptedAnswer":{"@type":"Answer","text":"No. Your first order includes the bottles. Leave the empties out on your next delivery and we swap them."}},{"@type":"Question","name":"How much is delivery?","acceptedAnswer":{"@type":"Answer","text":"{{$$delivery.tiers.0.1}} close to the store, up to {{$$delivery.tiers.8.1}} at 9 miles. Your first delivery is free."}},{"@type":"Question","name":"Where do you deliver?","acceptedAnswer":{"@type":"Answer","text":"Within 9 miles of 7119 Elk Grove Blvd: Elk Grove, Laguna, Franklin, Vineyard, Valley Hi, Florin, Meadowview, Pocket and most of Wilton."}}]}]}-->
 <section class="h-hero" aria-labelledby="h1">
-  <div class="h-grain" aria-hidden="true"></div>
-  <div class="wrap h-grid">
-    <div class="h-copy">
-      <h1 id="h1"><span>Clean water,</span><br><em><span>on a schedule.</span></em></h1>
-      <p class="lead">Elk Grove tap water carries chlorine and the byproducts it leaves behind. Ours runs through carbon and reverse osmosis first. Then we bring it to your door, every week, two weeks or four.</p>
-      <ul class="h-proof"><li>Locally owned</li><li>Mon to Sat, 8 to 6</li><li>No deposit, no contract</li></ul>
-    </div>
-
-    <div class="h-stage">
-      <div class="jug" id="jug" aria-hidden="true">
-        <img class="jug-empty" src="/img/jug-empty.webp" width="720" height="964" alt="" fetchpriority="high">
-        <div class="jug-water" id="jugWater"><img src="/img/jug-full.webp" width="720" height="964" alt=""></div>
-        <div class="jug-bubbles" id="jugBubbles"></div>
-        <div class="jug-shadow"></div>
-      </div>
-
-      <form class="h-panel" id="heroOrder" aria-label="Start your delivery">
-        <fieldset class="hp-row"><legend class="sr">Water</legend>
-          <div class="seg hp-water">
-            <button type="button" data-hw="ro" aria-pressed="true">RO</button>
-            <button type="button" data-hw="alkaline" aria-pressed="false">Alkaline</button>
-            <button type="button" data-hw="hydrogen" aria-pressed="false">Hydrogen</button>
-          </div>
-        </fieldset>
-        <div class="hp-row hp-split">
-          <span class="flabel" id="hpqty">5-gallon bottles</span>
-          <div class="stepper" aria-labelledby="hpqty"><button type="button" data-hq="-1" aria-label="One fewer bottle">{{i:minus}}</button><output id="hpQty" aria-live="polite">3</output><button type="button" data-hq="1" aria-label="One more bottle">{{i:plus}}</button></div>
+  <div class="wrap">
+    <div class="hx-card">
+      <div class="hx-copy">
+        <h1 id="h1">Clean water,<br><em>on a schedule.</em></h1>
+        <p class="hx-lead">Filtered through carbon and reverse osmosis here in Elk Grove, then brought to your door every week, two weeks or four.</p>
+        <div class="hx-ctas">
+          <a class="btn btn-primary" id="hxGo" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly">Start delivery</a>
+          <a class="btn btn-ghost hx-ghost" href="#how">How it works</a>
         </div>
-        <fieldset class="hp-row"><legend class="flabel">How often</legend>
-          <div class="hp-plans">
-            <button type="button" data-hp="biweekly" aria-pressed="true" class="is-rec">Every 2 weeks<span class="hp-badge">Recommended</span></button>
-            <button type="button" data-hp="weekly" aria-pressed="false">Every week</button>
-            <button type="button" data-hp="every4" aria-pressed="false">Every 4 weeks</button>
-            <button type="button" data-hp="once" aria-pressed="false">One time</button>
-          </div>
-        </fieldset>
-        <div class="hp-offer" id="hpOffer" aria-live="polite"><b>Your first delivery is free</b><span id="hpOfferText">when you start a plan. Prices are on the next step.</span></div>
-        <a class="btn btn-primary btn-lg btn-block" id="hpGo" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly">Start delivery</a>
-      </form>
+      </div>
+      <picture class="hx-photo">
+        <source media="(max-width:700px)" srcset="/img/hero-m.webp">
+        <img src="/img/hero-1600.webp" srcset="/img/hero-1000.webp 1000w, /img/hero-1600.webp 1600w, /img/hero-2400.webp 2400w" sizes="(max-width:700px) 100vw, 1300px" width="2048" height="1360" alt="A full Waterboy 5-gallon jug, and a hand offering a glass of water" fetchpriority="high">
+      </picture>
     </div>
+
+    <form class="h-panel hx-bar" id="heroOrder" aria-label="Start your delivery">
+      <fieldset class="hx-f hx-f-water"><legend class="flabel">Water</legend>
+        <div class="seg hp-water">
+          <button type="button" data-hw="ro" aria-pressed="true">RO</button>
+          <button type="button" data-hw="alkaline" aria-pressed="false">Alkaline</button>
+          <button type="button" data-hw="hydrogen" aria-pressed="false">Hydrogen</button>
+        </div>
+      </fieldset>
+      <div class="hx-f hx-f-qty">
+        <span class="flabel" id="hpqty">5-gallon bottles</span>
+        <div class="stepper" aria-labelledby="hpqty"><button type="button" data-hq="-1" aria-label="One fewer bottle">{{i:minus}}</button><output id="hpQty" aria-live="polite">3</output><button type="button" data-hq="1" aria-label="One more bottle">{{i:plus}}</button></div>
+      </div>
+      <fieldset class="hx-f hx-f-plan"><legend class="flabel">How often</legend>
+        <div class="seg hp-plans">
+          <button type="button" data-hp="biweekly" aria-pressed="true" class="is-rec">Every 2 weeks<span class="hp-badge">Recommended</span></button>
+          <button type="button" data-hp="weekly" aria-pressed="false">Every week</button>
+          <button type="button" data-hp="every4" aria-pressed="false">Every 4 weeks</button>
+          <button type="button" data-hp="once" aria-pressed="false">One time</button>
+        </div>
+      </fieldset>
+      <div class="hx-f hx-f-go">
+        <div class="hp-offer" id="hpOffer" aria-live="polite"><b>First delivery free</b> <span id="hpOfferText">when you start a plan. Prices are on the next step.</span></div>
+        <a class="btn btn-primary btn-lg" id="hpGo" href="/order?sku=ro5&amp;qty=3&amp;plan=biweekly">Start delivery</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="h-statement" aria-label="What we do">
+  <div class="wrap">
+    <p>Tap water, minus the chlorine. Filtered through <span class="c-blue">carbon and reverse osmosis</span>, brought to your door <span class="c-sand">on your schedule</span>, and swapped before you run dry.</p>
   </div>
 </section>
 

@@ -1,4 +1,4 @@
-/* Waterboy homepage: live jug + order panel, sticky order pill, zig-zag
+/* Waterboy homepage: hero photo + order bar, sticky order pill, zig-zag
    water path, delivery route with the van, expandable services. */
 (function () {
   'use strict';
@@ -8,81 +8,43 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  /* ---------------- hero order + jug ---------------- */
+  /* ---------------- hero order bar ---------------- */
   var st = { type: 'ro', qty: 3, plan: 'biweekly' };
   var LABEL = { weekly: 'every week', biweekly: 'every 2 weeks', every4: 'every 4 weeks', once: 'one time' };
   var NAME = { ro: 'RO', alkaline: 'alkaline', hydrogen: 'hydrogen' };
-  var water = $('#jugWater'), bubbles = $('#jugBubbles');
-  var BOTTOM = 95.5, TOP = 21; // % of image height: jug base and shoulder
-  var level = 0, target = 0, amp = 0, phase = 0, raf = 0, visible = true;
-
-  function frac(n) { return [0, .34, .55, .7, .82, .9, .95][Math.min(n, 6)]; }
-  function drawWater() {
-    var top = BOTTOM - level * (BOTTOM - TOP), pts = [], N = 16;
-    for (var i = 0; i <= N; i++) {
-      var x = i / N * 100;
-      var y = top + Math.sin(i / N * Math.PI * 2.2 + phase) * amp + Math.sin(i / N * Math.PI * 5 + phase * 1.7) * amp * .35;
-      pts.push(x.toFixed(2) + '% ' + y.toFixed(2) + '%');
-    }
-    water.style.clipPath = 'polygon(0% 100%, 100% 100%, ' + pts.reverse().join(', ') + ')';
-  }
-  function tick() {
-    raf = 0;
-    level += (target - level) * 0.06;
-    amp += ((Math.abs(target - level) > .002 ? 1.6 : .28) - amp) * 0.05;
-    phase += 0.06;
-    drawWater();
-    if (visible) raf = requestAnimationFrame(tick);
-  }
-  function pour() {
-    if (reduce || !bubbles) return;
-    for (var i = 0; i < 7; i++) {
-      var b = document.createElement('i');
-      b.style.left = (10 + Math.random() * 80) + '%';
-      b.style.width = b.style.height = (3 + Math.random() * 6) + 'px';
-      b.style.animationDelay = (Math.random() * .6) + 's';
-      b.style.setProperty('--dx', (Math.random() * 20 - 10) + 'px');
-      bubbles.appendChild(b);
-      setTimeout(function (el) { el.remove(); }.bind(null, b), 3400);
-    }
-  }
   function sku() { return st.type === 'hydrogen' ? 'hyd1' : (st.type === 'alkaline' ? 'alk' : 'ro') + '5'; }
-  function paintHero(changedQty) {
+  function paintHero() {
     var hyd = st.type === 'hydrogen';
     if (hyd) st.plan = 'once';
     $$('[data-hw]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hw') === st.type)); });
     $$('[data-hp]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hp') === st.plan)); b.disabled = hyd && b.getAttribute('data-hp') !== 'once'; });
     $('#hpqty').textContent = hyd ? 'Gallons' : '5-gallon bottles';
     $('#hpQty').textContent = st.qty;
-    var unit = hyd ? (st.qty === 1 ? ' gallon' : ' gallons') : (st.qty === 1 ? ' bottle' : ' bottles');
     $('#hpOfferText').textContent = hyd ? 'Hydrogen is filled to order and comes one time. Prices are on the next step.'
-      : st.plan === 'once' ? 'Start a plan instead and it keeps coming, no reordering. Prices are on the next step.'
+      : st.plan === 'once' ? 'when you start a plan instead. Prices are on the next step.'
       : 'when you start a plan. Prices are on the next step.';
     $('#hpOffer').classList.toggle('is-plan', !hyd && st.plan !== 'once');
     var href = '/order?sku=' + sku() + '&qty=' + st.qty + '&plan=' + st.plan;
-    $('#hpGo').href = href; $('#hsGo').href = href;
+    ['#hpGo', '#hsGo', '#hxGo'].forEach(function (id) { var el = $(id); if (el) el.href = href; });
     $('#hsText').textContent = st.qty + (hyd ? ' gal hydrogen, ' : ' × 5-gal ' + NAME[st.type] + ', ') + LABEL[st.plan];
-    target = frac(Math.min(st.qty, 6));
-    if (changedQty) pour();
-    if (reduce) { level = target; amp = 0; drawWater(); }
-    else if (!raf) raf = requestAnimationFrame(tick);
   }
   var hero = $('#heroOrder');
-  if (hero && water) {
+  if (hero) {
     hero.addEventListener('click', function (e) {
       var t;
       if ((t = e.target.closest('[data-hw]'))) { var was = st.type; st.type = t.getAttribute('data-hw'); if (was === 'hydrogen' && st.type !== 'hydrogen') st.plan = 'biweekly'; paintHero(); }
       else if ((t = e.target.closest('[data-hp]'))) { if (!t.disabled) { st.plan = t.getAttribute('data-hp'); paintHero(); } }
-      else if ((t = e.target.closest('[data-hq]'))) { var n = clamp(st.qty + parseInt(t.getAttribute('data-hq'), 10), 1, WB.delivery.maxQty); if (n !== st.qty) { st.qty = n; paintHero(true); } }
+      else if ((t = e.target.closest('[data-hq]'))) { var n = clamp(st.qty + parseInt(t.getAttribute('data-hq'), 10), 1, WB.delivery.maxQty); if (n !== st.qty) { st.qty = n; paintHero(); } }
     });
-    drawWater();
-    setTimeout(function () { paintHero(true); }, reduce ? 0 : 350);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible && !raf && !reduce) raf = requestAnimationFrame(tick);
-      }).observe($('#jug'));
-    }
+    paintHero();
+  }
+  /* photo drifts up slightly as you scroll past (no pinning) */
+  var photo = $('.hx-photo img');
+  function onPhoto() {
+    if (!photo || reduce) return;
+    var r = photo.parentNode.getBoundingClientRect();
+    if (r.bottom < 0) return;
+    photo.style.transform = 'scale(' + (1 + Math.min(0.05, Math.max(0, -r.top) / 6000)).toFixed(4) + ')';
   }
 
   /* ---------------- sticky order pill ---------------- */
@@ -161,7 +123,7 @@
   var ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; onStickyScroll(); onZz(); onRoute(); });
+    requestAnimationFrame(function () { ticking = false; onStickyScroll(); onZz(); onRoute(); onPhoto(); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { buildPath(); onRoute(); }, 120); });

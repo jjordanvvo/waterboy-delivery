@@ -308,7 +308,7 @@
     if (mounted === 'once' && elements) { try { elements.update({ amount: cents(total) }); } catch (e) {} return; }
     if (!window.Stripe) { setTimeout(function () { update(); }, 300); return; }
     stripe = stripe || window.Stripe(PK);
-    elements = stripe.elements({ mode: 'payment', paymentMethodTypes: ['card'], amount: cents(total), currency: 'usd', appearance: { theme: 'stripe', variables: { colorPrimary: '#0D47A1', borderRadius: '10px', fontFamily: 'Manrope, system-ui, sans-serif' } }, fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&display=swap' }] });
+    elements = stripe.elements({ mode: 'payment', paymentMethodTypes: ['card'], amount: cents(total), currency: 'usd', appearance: { theme: 'stripe', variables: { colorPrimary: '#0D47A1', borderRadius: '10px', fontFamily: 'Geist, system-ui, sans-serif' } }, fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap' }] });
     $('#payel').innerHTML = '';
     payEl = elements.create('payment', { layout: 'tabs', fields: { billingDetails: { name: 'never', email: 'never', phone: 'never', address: 'never' } } });
     payEl.mount('#payel');
