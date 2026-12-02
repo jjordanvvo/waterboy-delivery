@@ -62,9 +62,9 @@
 
     /* Recurring delivery. Billed per delivery, same bottle price. */
     plans: {
-      weekly:   { label: 'Every week',    interval: 'week', count: 1 },
-      biweekly: { label: 'Every 2 weeks', interval: 'week', count: 2 },
-      every4:   { label: 'Every 4 weeks', interval: 'week', count: 4 }
+      weekly:   { label: 'Weekly',    interval: 'week', count: 1 },
+      biweekly: { label: 'Bi-weekly', interval: 'week', count: 2 },
+      every4:   { label: 'Monthly',  interval: 'week', count: 4 }
     },
 
     /* Delivery fee by straight-line miles from the store. */
