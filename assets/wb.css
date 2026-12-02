@@ -294,3 +294,15 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 .brand .logo-drop{width:auto;height:52px;display:block}
 @media(max-width:420px){.brand .logo-drop{height:46px}}
+
+/* ZIP result card */
+.zipres{flex-basis:100%;display:none}
+.zipres.show{display:grid;gap:6px;justify-items:start;margin-top:12px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;animation:zipIn .35s cubic-bezier(.2,.8,.2,1)}
+.zipres b{font:400 24px/1.15 var(--display);color:var(--navy)}
+.zipres p{margin:0;color:var(--ink-2);font-size:15.5px}
+.zipres .btn{margin-top:6px}
+.zipres.ok{border-color:var(--accent);background:var(--cream)}
+.zipres.ok b::before,.zipres.bad b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:4px}
+.zipres.ok b::before{background:var(--ok)}
+.zipres.bad b::before{background:var(--bad)}
+@keyframes zipIn{from{opacity:0;transform:translateY(6px)}}

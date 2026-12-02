@@ -24,7 +24,8 @@
 .opt-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opt-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:700px){.opt-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.co-card{container-type:inline-size}
+@container (min-width:640px){.opt-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.opt-grid.three{grid-template-columns:1fr}.opt-grid.three .opt{grid-template-columns:1fr auto;align-items:center}.opt-grid.three .opt-p{grid-row:1/3;grid-column:2}}
 .opt{position:relative;display:grid;gap:2px;align-content:start;padding:14px 14px 13px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;min-height:72px}
 .opt:hover{border-color:var(--blue-300)}
@@ -100,3 +101,13 @@
 .co-done-card .totals{border-top:1px solid var(--line)}
 #waterPane,#dispPane{display:grid;gap:20px}
 .co-qty .stepper{justify-self:start}
+
+/* small phones: keep every label inside its tile */
+@media(max-width:380px){
+  .opt{padding:13px 10px 12px}
+  .opt-t{font-size:15px}
+  .opt-badge{left:8px}
+  .co-pay{white-space:normal;line-height:1.2;padding-inline:18px;font-size:16px}
+}
+.opt-img>span{min-width:0}
+@container (max-width:420px){.opt-grid.two:has(.opt-img){grid-template-columns:minmax(0,1fr)}}

@@ -71,15 +71,52 @@
     zip = String(zip || '').trim();
     if (!/^\d{5}$/.test(zip)) return { cls: '', text: '' };
     var r = WB.estimateForZip(zip);
-    if (r.unknown) return { cls: '', text: 'We price delivery from your exact address at checkout. Most of Elk Grove is under $6.' };
+    if (r.unknown) return { cls: '', text: 'We price delivery from your exact street address at checkout.' };
     if (r.outside) return { cls: 'bad', text: zip + ' is about ' + Math.round(r.miles) + ' miles out, past our 9-mile area. Call ' + WB.store.phone + ' to ask.' };
     return { cls: 'ok', fee: r.fee, text: 'We deliver to ' + zip + '. Delivery is about ' + WB.money(r.fee) + ', and free on your first order.' };
   };
+  /* ZIP checker: result card + pin on the map. data-zipcheck="fees" also shows the fee (delivery page only). */
+  function zipCoords(zip) {
+    var c = WB.zips[zip];
+    if (c) return Promise.resolve({ lat: c[0], lng: c[1] });
+    return fetch('https://photon.komoot.io/api/?limit=5&osm_tag=place:postcode&q=' + zip + '%20California')
+      .then(function (r) { return r.json(); })
+      .then(function (d) { var f = (d.features || []).filter(function (x) { return x.properties && (x.properties.postcode === zip || x.properties.name === zip) && /^(California|CA)$/.test(x.properties.state || ''); })[0]; return f ? { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] } : null; })
+      .catch(function () { return null; });
+  }
   $$('[data-zipcheck]').forEach(function (form) {
-    var inp = $('input', form), out = $('.zipmsg', form);
-    function run(e) { if (e) e.preventDefault(); var m = window.wbZipMessage(inp.value); out.className = 'zipmsg ' + m.cls; out.textContent = m.text || 'Enter a 5-digit ZIP.'; }
+    var inp = $('input', form), btn = $('button', form), old = $('.zipmsg', form), showFees = form.getAttribute('data-zipcheck') === 'fees';
+    var card = document.createElement('div'); card.className = 'zipres'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
+    if (old) old.replaceWith(card); else form.appendChild(card);
+    var lastZip = '';
+    function show(kind, title, text, cta) {
+      card.className = 'zipres show ' + kind;
+      card.innerHTML = '';
+      var h = document.createElement('b'); h.textContent = title; card.appendChild(h);
+      var p = document.createElement('p'); p.textContent = text; card.appendChild(p);
+      if (cta) { var a = document.createElement('a'); a.className = 'btn ' + (kind === 'ok' ? 'btn-primary' : 'btn-ghost') + ' btn-sm'; a.href = cta[1]; a.textContent = cta[0]; card.appendChild(a); }
+    }
+    function run(e) {
+      if (e) e.preventDefault();
+      var zip = String(inp.value || '').replace(/\D/g, '').slice(0, 5); inp.value = zip;
+      if (zip.length !== 5) { show('bad', 'Enter a 5-digit ZIP', 'For example 95758.'); inp.focus(); return; }
+      if (zip === lastZip && card.classList.contains('show') && !e) return;
+      lastZip = zip;
+      btn.disabled = true; var label = btn.textContent; btn.textContent = 'Checking';
+      zipCoords(zip).then(function (c) {
+        btn.disabled = false; btn.textContent = label;
+        if (!c) { show('maybe', 'We couldn\'t place ' + zip, 'Put your street address in at checkout and we\'ll price it exactly, or call or text ' + WB.store.phone + '.', ['Start your order', '/order?zip=' + zip]); return; }
+        var r = WB.feeForLatLng(c.lat, c.lng), mi = Math.max(1, Math.round(r.miles));
+        if (r.outside) {
+          show('bad', zip + ' is about ' + mi + ' miles out', 'That\'s past our 9-mile area. Call or text ' + WB.store.phone + ' and we\'ll see what we can do.', ['Call or text us', 'tel:' + WB.store.phoneHref]);
+        } else {
+          show('ok', 'Yes, we deliver to ' + zip, 'About ' + mi + (mi === 1 ? ' mile' : ' miles') + ' from us. ' + (showFees ? 'Delivery is about ' + WB.money(r.fee) + ', and your first one is free.' : 'Your first delivery is free.'), ['Start delivery', '/order?sku=ro5&qty=3&plan=biweekly&zip=' + zip]);
+        }
+        document.dispatchEvent(new CustomEvent('wb:zip', { detail: { zip: zip, lat: c.lat, lng: c.lng, inside: !r.outside } }));
+      });
+    }
     form.addEventListener('submit', run);
-    inp.addEventListener('input', function () { if (inp.value.length === 5) run(); });
+    inp.addEventListener('input', function () { var z = inp.value.replace(/\D/g, ''); if (z.length === 5) run(); });
   });
 
   /* ---- quick order card ---- */
@@ -235,6 +272,15 @@
       new g.Marker({ map: map, position: c, title: 'Waterboy, ' + WB.store.street,
         icon: { path: g.SymbolPath.CIRCLE, scale: 9, fillColor: '#0B2350', fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 3 } });
       gmapEl.classList.add('live');
+      var pin = null;
+      document.addEventListener('wb:zip', function (e) {
+        var d = e.detail, pos = { lat: d.lat, lng: d.lng };
+        if (pin) pin.setMap(null);
+        pin = new g.Marker({ map: map, position: pos, title: d.zip, label: { text: d.zip, color: '#0B2350', fontWeight: '700', fontSize: '12px' },
+          icon: { path: g.SymbolPath.CIRCLE, scale: 7, fillColor: d.inside ? '#2384E3' : '#B3261E', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3, labelOrigin: new g.Point(0, -2.6) } });
+        var bnd = new g.LatLngBounds(); bnd.extend(c); bnd.extend(pos); map.fitBounds(bnd, 70);
+        if (map.getZoom() > 12) map.setZoom(12);
+      });
     };
     window.gm_authFailure = function () { gmapEl.classList.remove('live'); gmapEl.classList.add('failed'); gmapEl.innerHTML = ''; };
     var ms = document.createElement('script');
