@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
       currency: 'usd',
       receipt_email: v.email,
       description: 'Water Boy Delivery order ' + orderId + ' for ' + v.name,
-      automatic_payment_methods: { enabled: true, allow_redirects: 'never' },
+      payment_method_types: ['card'],  // matches the card-only Payment Element (wallets ride on card)
       // wb_order:'1' tells /api/stripe-webhook to record, calendar and notify.
       metadata: {
         wb_order: '1',
