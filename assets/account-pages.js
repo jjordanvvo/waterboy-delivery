@@ -86,7 +86,7 @@
       card.appendChild(dl);
       if (upcoming) {
         var chg = el('div', 'chg');
-        chg.appendChild(document.createTextNode('Need to change this delivery? Call '));
+        chg.appendChild(document.createTextNode('Need to change this delivery? Call or text '));
         chg.appendChild(callLink());
         chg.appendChild(document.createTextNode('.'));
         if (o.source === 'subscription') {
@@ -184,7 +184,7 @@
         }
         var p = el('p', 'muted');
         p.style.marginTop = '14px';
-        p.appendChild(document.createTextNode('To change a delivery day or window, call '));
+        p.appendChild(document.createTextNode('To change a delivery day or window, call or text '));
         p.appendChild(callLink());
         p.appendChild(document.createTextNode('.'));
         act.appendChild(p);
