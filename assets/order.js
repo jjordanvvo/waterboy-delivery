@@ -183,7 +183,14 @@
     else if (e.key === 'Enter' && sel >= 0) { pick(sel); e.preventDefault(); }
     else if (e.key === 'Escape') sugg.hidden = true;
   });
-  $('#street').addEventListener('blur', function () { setTimeout(function () { sugg.hidden = true; }, 150); checkServer(); });
+  $('#street').addEventListener('blur', function () {
+    setTimeout(function () {
+      sugg.hidden = true;
+      // Typed without picking a suggestion: use the top one so delivery is priced from an exact location.
+      if (!st.addr.placeId && st.addr.lat == null && items.length && st.addr.street.trim().length > 5) pick(0);
+      else checkServer();
+    }, 160);
+  });
   sugg.addEventListener('mousedown', function (e) { var b = e.target.closest('[data-i]'); if (b) { e.preventDefault(); pick(parseInt(b.getAttribute('data-i'), 10)); } });
   $('#apt').addEventListener('input', function () { st.addr.apt = this.value; });
   $('#city').addEventListener('input', function () { st.addr.city = this.value; });
