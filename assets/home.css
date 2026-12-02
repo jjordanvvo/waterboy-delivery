@@ -24,7 +24,7 @@
 /* light through water: two caustic layers drifting the same way at different speeds, on the backdrop only */
 .hx-light{position:absolute;inset:0;pointer-events:none;
   background-image:url(/img/caustics.webp),url(/img/caustics.webp);background-size:960px 960px,1380px 1380px;
-  mix-blend-mode:soft-light;opacity:.42;filter:blur(1.5px);
+  mix-blend-mode:soft-light;opacity:.62;filter:blur(1.2px);
   -webkit-mask:url(/img/hero-wall.webp) 50% 100%/cover no-repeat;mask:url(/img/hero-wall.webp) 50% 100%/cover no-repeat;
   animation:wbDrift 90s linear infinite}
 @keyframes wbDrift{from{background-position:0 0,0 0}to{background-position:960px 0,1380px 0}}
