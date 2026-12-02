@@ -65,7 +65,7 @@ module.exports = async (req, res) => {
     } catch (_) { /* fall through */ }
   }
 
-  let sent = false;
+  let sent = false, crmReason = 'not_configured';
   const noteLines = [lead.message, 'Form: ' + type, lead.page ? 'Page: ' + lead.page : '']
     .concat(Object.keys(lead.utm).filter((k) => lead.utm[k]).map((k) => 'utm_' + k + ': ' + lead.utm[k]));
   if (hasApi()) {
@@ -74,12 +74,12 @@ module.exports = async (req, res) => {
       source: 'Website: ' + type, tags: [type, 'website'],
       note: lead.message ? noteLines.filter(Boolean).join('\n') : ''
     });
-    sent = r.ok;
+    sent = r.ok; crmReason = r.ok ? 'ok' : r.reason;
   }
   if (!sent && hasWebhook()) sent = (await sendWebhook(lead)).ok;
 
   await smsOwner('Water Boy lead (' + type + '): ' + name + (phone ? ' ' + phone : '') + (lead.zip ? ' ' + lead.zip : '') + (lead.message ? ' - ' + lead.message.slice(0, 120) : ''));
 
   if (!saved && !sent) return res.status(500).json({ error: FAIL });
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, crm: sent, crmReason });
 };
